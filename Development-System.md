@@ -1,0 +1,4 @@
+For all the development work I do on the front end food project I use a laptop with Ubuntu 14.04 LTS as operating system.
+
+All tweaks, tips and tricks that make my life nicer and easier on my Linux system will be collected on this wiki page. This will include new keyboard shortcuts I discover while using Ubuntu, very handy command line tools I come across, ...  
+I will try to keep track of all general Linux/Ubuntu stuff that could come in handy in the future. This way I can come back over here to find out how for instance I installed the solarized color set in my terminal or what keyboard shortcut to use to maximize a window.
