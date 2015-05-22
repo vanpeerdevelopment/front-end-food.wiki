@@ -3,6 +3,9 @@ For all the development work I do on the front end food project I use a laptop w
 All tweaks, tips and tricks that make my life nicer and easier on my Linux system will be collected on this wiki page. This will include new keyboard shortcuts I discover while using Ubuntu, very handy command line tools I come across, ...  
 I will try to keep track of all general Linux/Ubuntu stuff that could come in handy in the future. This way I can come back over here to find out how for instance I installed the solarized colour set in my terminal or what keyboard shortcut to use to maximize a window.
 
+## Shortcuts
+* `CTRL + ALT + T`: open terminal
+
 ## Solarized
 One of the first things I changed on my machine is the colour set used in the terminal. The standard colour set isn't that bad but I like the [Solarized color set](http://ethanschoonover.com/solarized) developed by Ethan Schoonovers. I mainly use the Solarized dark colour set, so the instructions below will be to install this colour set.
 ### Terminal
