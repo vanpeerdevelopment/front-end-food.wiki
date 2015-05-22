@@ -1,4 +1,37 @@
 For all the development work I do on the front end food project I use a laptop with Ubuntu 14.04 LTS as operating system.
 
 All tweaks, tips and tricks that make my life nicer and easier on my Linux system will be collected on this wiki page. This will include new keyboard shortcuts I discover while using Ubuntu, very handy command line tools I come across, ...  
-I will try to keep track of all general Linux/Ubuntu stuff that could come in handy in the future. This way I can come back over here to find out how for instance I installed the solarized color set in my terminal or what keyboard shortcut to use to maximize a window.
+I will try to keep track of all general Linux/Ubuntu stuff that could come in handy in the future. This way I can come back over here to find out how for instance I installed the solarized colour set in my terminal or what keyboard shortcut to use to maximize a window.
+
+## Solarized
+One of the first things I changed on my machine is the colour set used in the terminal. The standard colour set isn't that bad but I like the [Solarized color set](http://ethanschoonover.com/solarized) developed by Ethan Schoonovers. I mainly use the Solarized dark colour set, so the instructions below will be to install this colour set.
+### Terminal
+#### Colour set
+The code and the elaborate instructions to set the colour set of the terminal to the Solarized colour set can be found [here](https://github.com/Anthony25/gnome-terminal-colors-solarized). In short this is what you need to do:
+
+1. Create a new terminal profile  
+`Terminal window -> Edit -> Profiles.. -> New (name:solarized-dark) -> close`
+2. Set new terminal profile as default  
+`Terminal window -> Edit -> Profiles.. -> Profile used when launching a new terminal: solarized-dark -> close`
+3. Clone the git repository containing the install scripts  
+`git clone https://github.com/Anthony25/gnome-terminal-colors-solarized`
+4. Run the installation script  
+`./gnome-terminal-colors-solarized/install.sh`
+5. Select the colour scheme and the terminal profile you want to adapt  
+`1. dark, 2. solarized-dark, YES`
+6. Remove the cloned git repository  
+`rm -rf gnome-terminal-colors-solarized/`
+
+#### Directory listings
+Setting the colour set of the terminal alone isn't enough, to get nicely coloured directory listings [some extra configuration](https://github.com/seebi/dircolors-solarized) needs to be done.
+
+1. Clone the git repository containing the directory colours database file  
+`git clone https://github.com/seebi/dircolors-solarized`
+2. Copy the directory colours database file to `~/.dircolors`  
+`mv dircolors-solarized/dircolors.ansi-dark ~/.dircolors`
+3. Remove the cloned git repository  
+`rm -rf dircolors-solarized/`
+4. Disable bold text  
+`Terminal -> Edit -> Profiles.. -> Edit solarized-dark -> Uncheck 'allow bold text'`
+
+A statement in `~/.bashrc` on Ubuntu 14.04 will use the file to set the directory listing colours
