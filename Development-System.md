@@ -5,6 +5,7 @@ I will try to keep track of all general Linux/Ubuntu stuff that could come in ha
 
 ## Shortcuts
 * `CTRL + ALT + T`: open terminal
+* `CTRL + SHIFT + T`: open terminal tab
 
 ## Solarized
 One of the first things I changed on my machine is the colour set used in the terminal. The standard colour set isn't that bad but I like the [Solarized color set](http://ethanschoonover.com/solarized) developed by Ethan Schoonovers. I mainly use the Solarized dark colour set, so the instructions below will be to install this colour set.
