@@ -43,10 +43,10 @@ A statement in `~/.bashrc` on Ubuntu 14.04 will use the file to set the director
 ##f.lux
 [f.lux](https://justgetflux.com/) is handy application that adapts your screen brightness depending on the time of day, warm at night and like sunlight during the day.
 
-1. Add the repository containing f.lux to apt-get
-`sudo add-apt-repository ppa:kilian/f.lux
-2. Update apt-get
+1. Add the repository containing f.lux to apt-get  
+`sudo add-apt-repository ppa:kilian/f.lux`
+2. Update apt-get  
 `sudo apt-get update`
-3. Install f.lux gui
+3. Install f.lux gui  
 `sudo apt-get install fluxgui`
 4. Run f.lux the first time and configure your longitude and latitude and your preferred nightie colour temperature and you're all set.
