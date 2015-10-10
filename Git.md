@@ -3,10 +3,27 @@
 ## Installation
 Installing git on Ubuntu is very simple. Just execute `sudo apt-get install git` and you're ready to get going.
 
-## Initialization
+## Configuration
+### General
 * Username  
 `git config --global user.name "vanpeerdevelopment"`
 * Email address  
 `git config --global user.email "dieter@vanpeerdevelopment.be"`
-* Default push strategy, if this strategy is not set git will give a warning every time you push that the default value is going to change in a newer version. Setting the strategy to simple will push the current branch to its upstream branch if they have the same name.  
+* Default push strategy: if this strategy is not configured git will give a warning every time you push. Git will tell you that the default push strategy is going to change in a newer version. Setting the strategy to simple will only push the current branch to its upstream branch if they have the same name.  
 `git config --global push.default simple`
+
+### Credentials
+Entering your credentials every time you want to push some changes is a bit cumbersome. There are [several solutions](http://blog.iqandreas.com/git/storing-https-authentication-in-ubuntu-and-arch-linux/) to avoid this.
+
+1. Caching your credentials. By default your credentials will be cached for 900 seconds, but you can also configure this duration.  
+`git config --global credential.helper cache`  
+`git config --global credential.helper 'cache --timeout=300'`  
+Clearing this cache before the timeout is also possible  
+`git credential-cache exit`
+2. Storing your credentials. You can store your credentials on disk, they are however stored unencrypted so it's important to set the file permissions correctly to secure it.  
+`git config --global credential.helper store`
+3. Storing credentials using `gnome-keyring`. This way your credentials will be stored more securely.   
+`sudo apt-get install libgnome-keyring-dev`  
+`sudo make --directory=/usr/share/doc/git/contrib/credential/gnome-keyring`  
+`git config --global credential.helper /usr/share/doc/git/contrib/credential/gnome-keyring/git-credential-gnome-keyring`
+4. Instead of connecting with GitHub over `https` it is also possible to connect using `ssh`. This way you can use generated public and private keypairs to authenticate instead of user name password combinations. How to generate keys and use them with GitHub can be found [here](https://help.github.com/articles/generating-ssh-keys/).
