@@ -28,7 +28,7 @@ Clearing this cache before the timeout is also possible
 4. Instead of connecting with GitHub over `https` it is also possible to connect using `ssh`. This way you can use generated public and private keypairs to authenticate instead of user name password combinations. How to generate keys and use them with GitHub can be found [here](https://help.github.com/articles/generating-ssh-keys/). Don't forget to [update your repositories remote urls](https://help.github.com/articles/changing-a-remote-s-url/) to use ssh.
 
 ## Git branch in command prompt
-By adding the git branch in the command prompt you'll always immediatly know which branch you're working on. The bash script doing this can be found [here](https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh)
+By adding the git branch in the command prompt you'll always immediatly know which branch you're working on. The bash script doing this can be found [here](https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh).
 
 1. Download the script  
 `curl https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh -o ~/.git-prompt.sh`
