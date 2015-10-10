@@ -3,8 +3,7 @@
 ## Installation
 Installing git on Ubuntu is very simple. Just execute `sudo apt-get install git` and you're ready to get going.
 
-## Configuration
-### General
+## General Configuration
 * Username  
 `git config --global user.name "vanpeerdevelopment"`
 * Email address  
@@ -12,7 +11,7 @@ Installing git on Ubuntu is very simple. Just execute `sudo apt-get install git`
 * Default push strategy: if this strategy is not configured git will give a warning every time you push. Git will tell you that the default push strategy is going to change in a newer version. Setting the strategy to simple will only push the current branch to its upstream branch if they have the same name.  
 `git config --global push.default simple`
 
-### Credentials
+## Credentials
 Entering your credentials every time you want to push some changes is a bit cumbersome. There are [several solutions](http://blog.iqandreas.com/git/storing-https-authentication-in-ubuntu-and-arch-linux/) to avoid this.
 
 1. Caching your credentials. By default your credentials will be cached for 900 seconds, but you can also configure this duration.  
