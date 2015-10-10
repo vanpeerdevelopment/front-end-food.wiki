@@ -11,10 +11,10 @@ I will try to keep track of all general Linux/Ubuntu stuff that could come in ha
 * `CTRL + SUPER + LEFT`: maximize window left
 * `CTRL + SUPER + RIGHT`: maximize window right
 * `CTRL + SUPER + D`: show desktop
-* `SUPER + W`: show all windows
 
 ## Solarized
-One of the first things I changed on my machine is the colour set used in the terminal. The standard colour set isn't that bad but I like the [Solarized color set](http://ethanschoonover.com/solarized) developed by Ethan Schoonovers. I mainly use the Solarized dark colour set, so the instructions below will be to install this colour set.
+One of the first things I changed on my machine is the colour set used in the terminal. The standard colour set isn't that bad but I like the [Solarized colour set](http://ethanschoonover.com/solarized) developed by Ethan Schoonovers. I mainly use the Solarized dark colour set, so the instructions below will be to install this colour set.
+
 ### Terminal
 #### Colour set
 The code and the elaborate instructions to set the colour set of the terminal to the Solarized colour set can be found [here](https://github.com/Anthony25/gnome-terminal-colors-solarized). In short this is what you need to do:
@@ -37,7 +37,7 @@ Setting the colour set of the terminal alone isn't enough, to get nicely coloure
 
 1. Clone the git repository containing the directory colours database file  
 `git clone https://github.com/seebi/dircolors-solarized`
-2. Copy the directory colours database file to `~/.dircolors`  
+2. Move the directory colours database file to `~/.dircolors`  
 `mv dircolors-solarized/dircolors.ansi-dark ~/.dircolors`
 3. Remove the cloned git repository  
 `rm -rf dircolors-solarized/`
@@ -46,7 +46,20 @@ Setting the colour set of the terminal alone isn't enough, to get nicely coloure
 
 A statement in `~/.bashrc` on Ubuntu 14.04 will use the file to set the directory listing colours
 
-##f.lux
+### Editors
+On the [Solarized homepage](http://ethanschoonover.com/solarized) an overview of a bunch of editors and IDEs supporting the Solarized colour set are listed.
+#### vim
+Vim is a command line tool I tend to use to quickly view or edit a file. Having the Solarized colour set in vim not only makes it just nicer for the eyes, but also makes the structure and syntax in a file clearer. The installation instructions can be found [here](http://ethanschoonover.com/solarized/vim-colors-solarized). In short this is what you have to do:
+
+1. Clone the git repository containing the colour set for vim  
+`git clone https://github.com/altercation/vim-colors-solarized`
+2. Move `solarized.vim` to your vim colors  
+`mv vim-colors-solarized/colors/solarized.vim ~/.vim/colors`
+3. Remove the cloned git repository  
+`rm -rf vim-colors-solarized/`
+
+
+## f.lux
 [f.lux](https://justgetflux.com/) is handy application that adapts your screen brightness depending on the time of day, warm at night and like sunlight during the day.
 
 1. Add the repository containing f.lux to apt-get  
