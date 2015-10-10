@@ -49,7 +49,7 @@ A statement in `~/.bashrc` on Ubuntu 14.04 will use the file to set the director
 `sudo apt-get update`
 3. Install f.lux gui  
 `sudo apt-get install fluxgui`
-4. Run f.lux the first time and configure your longitude and latitude and your preferred nightie colour temperature and you're all set.  
+4. Run f.lux the first time and configure your longitude and latitude and your preferred nighttime colour temperature and you're all set.  
 
 There's a open [issue](https://github.com/Kilian/f.lux-indicator-applet/issues/33) that prevents you from opening the preferences page on certain systems. It can be solved by overwriting the f.lux binary manually.
 
