@@ -4,7 +4,9 @@
 Installing git on Ubuntu is very simple. Just execute `sudo apt-get install git` and you're ready to get going.
 
 ## Initialization
-* Configure your username  
+* Username  
 `git config --global user.name "vanpeerdevelopment"`
-* Configure youre email address  
+* Email address  
 `git config --global user.email "dieter@vanpeerdevelopment.be"`
+* Default push strategy, if this strategy is not set git will give a warning every time you push that the default value is going to change in a newer version. Setting the strategy to simple will push the current branch to its upstream branch if they have the same name.  
+`git config --global push.default simple`
