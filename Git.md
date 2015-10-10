@@ -26,4 +26,4 @@ Clearing this cache before the timeout is also possible
 `sudo apt-get install libgnome-keyring-dev`  
 `sudo make --directory=/usr/share/doc/git/contrib/credential/gnome-keyring`  
 `git config --global credential.helper /usr/share/doc/git/contrib/credential/gnome-keyring/git-credential-gnome-keyring`
-4. Instead of connecting with GitHub over `https` it is also possible to connect using `ssh`. This way you can use generated public and private keypairs to authenticate instead of user name password combinations. How to generate keys and use them with GitHub can be found [here](https://help.github.com/articles/generating-ssh-keys/).
+4. Instead of connecting with GitHub over `https` it is also possible to connect using `ssh`. This way you can use generated public and private keypairs to authenticate instead of user name password combinations. How to generate keys and use them with GitHub can be found [here](https://help.github.com/articles/generating-ssh-keys/). Don't forget to [update your repositories remote urls](https://help.github.com/articles/changing-a-remote-s-url/) to use ssh.
