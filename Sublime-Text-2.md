@@ -49,7 +49,7 @@ To configure the package to parse your files as GitHub Flavored Markdown using t
     }
 
 ### [Live Reload](https://packagecontrol.io/packages/LiveReload)
-Live reload will make your life a whole lot easier by automatically reloading files in the browser when you have edited and saved them in Sublime Text. It works well together with the [Markdown Preview package](#markdown-preview).
+Live reload will make your life a whole lot easier by automatically reloading files in the browser when you have edited and saved them in Sublime Text. It works well together with the Markdown Preview package.
 
 ## Shortcuts
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
