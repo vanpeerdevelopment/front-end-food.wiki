@@ -54,5 +54,8 @@ Live reload will make your life a whole lot easier by automatically reloading fi
 ### [Solarized Color Scheme](https://packagecontrol.io/packages/Solarized%20Color%20Scheme)
 The solarized color scheme will make the solarized color set available in Sublime Text. Install it and select it as color scheme in the preferences.
 
+### [Git](https://packagecontrol.io/packages/Git)
+The Git package will provide Git integration for your projects. It will adapt the status bar in Sublime Text to show the status of your local repository and will make a bunch of git commands available in the command palette.
+
 ## Shortcuts
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
