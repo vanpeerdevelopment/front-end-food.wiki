@@ -27,13 +27,12 @@ On the [package control website](https://packagecontrol.io/search) you can searc
 4. Restart Sublime Text
 
 ## Packages
-### [MarkdownEditing](https://packagecontrol.io/packages/MarkdownEditing)
-This package adds markdown syntax highlighting and editing features. To enable a different colour theme search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.
+### [Markdown Editing](https://packagecontrol.io/packages/MarkdownEditing)
+This package adds markdown syntax highlighting and editing features to markdown files. To enable a different colour theme search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.
 
 ### [Markdown Preview](https://packagecontrol.io/packages/Markdown%20Preview)
 Markdown Preview allows you to build your markdown file and show the result locally in the browser. 
-
-To preview the current markdown search `Markdown Preview` in the command palette and select the preview style of your liking. You can also bind a certain key combination for faster access. This can be done by adding the following in the `Preferences: Key Binding - User` file:
+To preview the current markdown search `Markdown Preview` in the command palette and select the preview style of your liking. You can also bind a certain key combination for faster access. This can be done by adding the following in the `Preferences: Key Binding - User` file.
 
     { 
         "keys": ["alt+m"],
@@ -41,13 +40,16 @@ To preview the current markdown search `Markdown Preview` in the command palette
         "args": {"target": browser", "parser": "github"} 
     }
 
-To configure the package to parse your files as GitHub Flavored Markdown using the GitHub API add the following settings to your Markdown Preview user settings:
+To configure the package to parse your files as GitHub Flavored Markdown using the GitHub API add the following settings to your Markdown Preview user settings.
 
     {
         "parser": "github",
         "github_mode": "gfm",
         "github_oauth_token": "generated token"
     }
+
+### [Live Reload](https://packagecontrol.io/packages/LiveReload)
+Live reload will make your life a whole lot easier by automatically reloading files in the browser when you have edited and saved them in Sublime Text. It works well together with the [Markdown Preview package](#Markdown Preview).
 
 ## Shortcuts
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
