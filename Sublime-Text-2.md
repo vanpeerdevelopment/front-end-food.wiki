@@ -9,7 +9,7 @@
 `sudo apt-get install sublime-text`
 
 ## Package Manager
-Sublime Text has a bunch of extra packages that can be added to extends its functionality. An overview of all those packages can be found [here](https://packagecontrol.io/)
+Sublime Text has a bunch of extra packages that can be added to extends its functionality. An overview of all those packages can be found [here](https://packagecontrol.io/).
 
 ### Installation
 Before it is possible to install and use all these new packages it is necessary to [install the package manager](https://packagecontrol.io/installation#st2) in Sublime Text.
@@ -17,6 +17,37 @@ Before it is possible to install and use all these new packages it is necessary 
 1. Open the Sublime Text console: `CTRL + ²`
 2. Paste the command in the console
 3. Restart Sublime Text (a couple of times)
+
+### Package Installation
+On the [package control website](https://packagecontrol.io/search) you can search for packages and sort them the way you want to search what you're looking for. When you found the package you want to install you go back to Sublime Text.
+
+1. Open command palette `CTRL + SHIFT + P`
+2. Search `Install Package`
+3. Search the package you want to install
+4. Restart Sublime Text
+
+## Packages
+### [MarkdownEditing](https://packagecontrol.io/packages/MarkdownEditing)
+This package adds markdown syntax highlighting and editing features. To enable a different colour theme search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.
+
+### [Markdown Preview](https://packagecontrol.io/packages/Markdown%20Preview)
+Markdown Preview allows you to build your markdown file and show the result locally in the browser. 
+
+To preview the current markdown search `Markdown Preview` in the command palette and select the preview style of your liking. You can also bind a certain key combination for faster access. This can be done by adding the following in the `Preferences: Key Binding - User` file:
+
+    { 
+        "keys": ["alt+m"],
+        "command": "markdown_preview", 
+        "args": {"target": browser", "parser": "github"} 
+    }
+
+To configure the package to parse your files as GitHub Flavored Markdown using the GitHub API add the following settings to your Markdown Preview user settings:
+
+    {
+        "parser": "github",
+        "github_mode": "gfm",
+        "github_oauth_token": "generated token"
+    }
 
 ## Shortcuts
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
