@@ -7,3 +7,16 @@
 `sudo apt-get update`
 3. Install Sublime Text 2  
 `sudo apt-get install sublime-text`
+
+## Package Manager
+Sublime Text has a bunch of extra packages that can be added to extends its functionality. An overview of all those packages can be found [here](https://packagecontrol.io/)
+
+### Installation
+Before it is possible to install and use all these new packages it is necessary to [install the package manager](https://packagecontrol.io/installation#st2) in Sublime Text.
+
+1. Open the Sublime Text console: `CTRL + ²`
+2. Paste the command in the console
+3. Restart Sublime Text (a couple of times)
+
+## Shortcuts
+* `CTRL + SHIFT + P`: open command palette to search for certain functionality
