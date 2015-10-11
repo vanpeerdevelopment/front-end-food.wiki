@@ -1,4 +1,4 @@
-[Sublime Text](http://www.sublimetext.com/) is an advanced text editor that supports many programming languages. It has a big community and a bunch of plugins available for download to extend it to be much more than just a text editor. I was doubting between using [WebStorm](https://www.jetbrains.com/webstorm/) and [Sublime Text](http://www.sublimetext.com/) for this project. In the end I choose to use Sublime Text 2 because WebStorm only has a free 30-day trial and because I am currently already using [IntelliJ](https://www.jetbrains.com/idea/) at work. So I want to try Sublime Text 2 and check out it possibilities for front-end development.
+[Sublime Text](http://www.sublimetext.com/) is an advanced text editor that supports many programming languages. It has a big community and a bunch of plugins available for download to extend it to be much more than just a text editor. I was doubting between using [WebStorm](https://www.jetbrains.com/webstorm/) and [Sublime Text](http://www.sublimetext.com/) for this project. In the end I choose to use Sublime Text 2 because WebStorm only has a free 30-day trial and because I am currently already using [IntelliJ](https://www.jetbrains.com/idea/) at work. So I want to try Sublime Text 2 and check out its possibilities for front-end development.
 
 ## Installation
 1. Add the repository containing Sublime Text 2 to apt-get  
@@ -9,17 +9,17 @@
 `sudo apt-get install sublime-text`
 
 ## Package Manager
-Sublime Text has a bunch of extra packages that can be added to extends its functionality. An overview of all those packages can be found [here](https://packagecontrol.io/).
+Sublime Text has a bunch of extra packages that can be added to extend its functionality. An overview of all those packages can be found [here](https://packagecontrol.io/).
 
 ### Installation
 Before it is possible to install and use all these new packages it is necessary to [install the package manager](https://packagecontrol.io/installation#st2) in Sublime Text.
 
 1. Open the Sublime Text console: `CTRL + ²`
-2. Paste the command in the console
+2. Paste the installation command in the console
 3. Restart Sublime Text (a couple of times)
 
 ### Package Installation
-On the [package control website](https://packagecontrol.io/search) you can search for packages and sort them the way you want to search what you're looking for. When you found the package you want to install you go back to Sublime Text.
+On the [package control website](https://packagecontrol.io/search) you can search for packages and sort them the way you want to, in order to find what you're looking for. When you found the package you want to install you go back to Sublime Text.
 
 1. Open command palette `CTRL + SHIFT + P`
 2. Search `Install Package`
@@ -28,7 +28,7 @@ On the [package control website](https://packagecontrol.io/search) you can searc
 
 ## Packages
 ### [Markdown Editing](https://packagecontrol.io/packages/MarkdownEditing)
-This package adds markdown syntax highlighting and editing features to markdown files. To enable a different colour theme search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.
+This package adds markdown syntax highlighting and editing features to markdown files. To enable a different colour theme, search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.
 
 ### [Markdown Preview](https://packagecontrol.io/packages/Markdown%20Preview)
 Markdown Preview allows you to build your markdown file and show the result locally in the browser. 
@@ -40,7 +40,7 @@ To preview the current markdown search `Markdown Preview` in the command palette
         "args": {"target": browser", "parser": "github"} 
     }
 
-To configure the package to parse your files as GitHub Flavored Markdown using the GitHub API add the following settings to your Markdown Preview user settings.
+To configure the package to parse your files as GitHub Flavored Markdown using the GitHub API add the following settings to your Markdown Preview user settings. It is necessary to add a GitHub token linked to your account if you want to use the GitHub API more than sixty times per day. You can create a token that just has public access to your account.
 
     {
         "parser": "github",
@@ -49,13 +49,14 @@ To configure the package to parse your files as GitHub Flavored Markdown using t
     }
 
 ### [Live Reload](https://packagecontrol.io/packages/LiveReload)
-Live reload will make your life a whole lot easier by automatically reloading files in the browser when you have edited and saved them in Sublime Text. It works well together with the Markdown Preview package.
+Live reload will make your life a whole lot easier by automatically reloading files in the browser when you have edited and saved them in Sublime Text. It works well together with Markdown Preview.
 
 ### [Solarized Color Scheme](https://packagecontrol.io/packages/Solarized%20Color%20Scheme)
-The solarized color scheme will make the solarized color set available in Sublime Text. Install it and select it as color scheme in the preferences.
+The solarized color scheme will make the solarized colour set available in Sublime Text. Install it and select it as colour scheme in the preferences.
 
 ### [Git](https://packagecontrol.io/packages/Git)
 The Git package will provide Git integration for your projects. It will adapt the status bar in Sublime Text to show the status of your local repository and will make a bunch of git commands available in the command palette.
 
 ## Shortcuts
+* `CTRL + P`: go to anything, type part of the file name to open it, type `@` to jump to symbols, `#` to search within the file and `:` to go to a line number
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
