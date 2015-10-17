@@ -23,6 +23,13 @@ On the [package control website](https://packagecontrol.io/search) you can searc
 
 1. Open command palette `CTRL + SHIFT + P`
 2. Search `Install Package`
+3. Search the package you want to uninstall
+4. Restart Sublime Text
+
+Uninstalling a package is very similar.
+
+1. Open command palette `CTRL + SHIFT + P`
+2. Search `Remove Package`
 3. Search the package you want to install
 4. Restart Sublime Text
 
