@@ -74,3 +74,4 @@ The Git package will provide Git integration for your projects. It will adapt th
 ## Shortcuts
 * `CTRL + P`: go to anything, type part of the file name to open it, type `@` to jump to symbols, `#` to search within the file and `:` to go to a line number
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
+* `CTRL + K, CTRL + B`: toggle side panel
