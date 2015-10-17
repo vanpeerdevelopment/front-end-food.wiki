@@ -33,6 +33,13 @@ Uninstalling a package is very similar.
 3. Search the package you want to install
 4. Restart Sublime Text
 
+## Settings
+### Spell Checking
+[Spell checking](https://www.sublimetext.com/docs/2/spell_checking.html) is disabled by default in Sublime Text. There are two settings the can be used to configure spell checking. You can add them to your user settings file to enable spell checking.
+
+* `"spell_check": true`: enable/disable spell checking
+* `"dictionary": "Packages/Language - English/en_US.dic"`: choose the dictionary to use
+
 ## Packages
 ### [Markdown Editing](https://packagecontrol.io/packages/MarkdownEditing)
 This package adds markdown syntax highlighting and editing features to markdown files. To enable a different colour theme, search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.
