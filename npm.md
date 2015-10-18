@@ -12,10 +12,66 @@ Execute `npm config get prefix` to get the current value of `{prefix}`. On my ma
 1. Create and set the default directory  
 `cd`  
 `mkdir .npm_global`  
-`npm config set prefix=~/.npm_global`  
-2. `which npm` still returns `/usr/bin/npm` as the location of npm, this can be fixed by reinstalling npm in the new default directory and adding this directory to the path in the .bashrc file  
+`npm config set prefix=$HOME/.npm_global`  
+2. `which npm` still returns `/usr/bin/npm` as the location of npm, this can be fixed by reinstalling npm in the new default directory and adding this directory to the path in the `.bashrc` file  
 `npm install npm -g`  
 `export PATH="$HOME/.npm_global/bin:$PATH"`
+
+## Global vs. Local
+Node packages can be installed globally and locally. When installing packages globally they will be installed in the folder that was configured in the previous paragraph. The packages installed in global mode can be used on the command line because they are automatically added to he path. Packages which are installed locally will be installed in the folder `node_modules` in your current project directory. They won't be accessible on the command line, but their binaries will be available in `node_modules/.bin`. If you want to use a package from the command line, install it globally. If you define a `require` on the package somewhere in your code, install it locally. 
+
+## [package.json](https://docs.npmjs.com/files/package.json)
+At the root level of your project a `package.json` file can be defined to keep track of all project dependencies. This way everyone working on the project can easily share and install the correct version of all dependencies. An initial `package.json` file can be created with `npm init`. Dependencies can manually be added:
+
+    "dependencies": {
+        "package": "version",
+        "other_package": "version"
+    }
+
+Dependencies can also be added by installing them on the command line with the `--save` flag.
+
+When `npm install` is executed in a project directory containing a `package.json` all latest versions satisfying the version rules will be installed in the `node_modules` directory. If a package was already installed locally before it will not be updated. This can lead to some differences between different environments. Cleaning the `node_modules` directory and running `npm install` might result in newer version of the dependencies.
+
+More on defining which versions are allowed for your project in the `package.json` can be found [here](https://docs.npmjs.com/getting-started/semantic-versioning).
+
+## [Configuration](https://docs.npmjs.com/misc/config)
+Configuration parameters for npm can be defined on different places (listed highest priority first)
+
+1. command line flags: `--foo bar`
+2. environment variables: `npm_config_foo=bar`
+3. [npmrc files](https://docs.npmjs.com/misc/config#npmrc-files)
+  1. per-project `./.npmrc`
+  2. per-user `~/.npmrc`
+  3. global `{prefix}/etc/npmrc`
+  4. builtin `{prefix}/lib/node_modules/npm/npmrc`
+4. default configuration
+
+## Cache
+When a version of a package is downloaded it will be cached in `~/.npm`. If the same version of the package is installed again the package will be retrieved from the cache. Over time the cache might get quite large, clearing it with `npm cache clean` occasionally might be useful.
+
+## Shortcuts
+
+* `npm search {package}`: search a package
+
+### Local
+* `npm list`: list locally installed packages
+* `npm list --depth=0`: list locally installed packages, without transitive dependencies
+* `npm install {package}`: install package locally, latest version unless defined otherwise in package.json
+* `npm install {package[@version]} --save`: install package locally, add to `package.json`
+* `npm uninstall {package}`: uninstall package locally
+* `npm uninstall {package} --save`: uninstall package locally, remove from `package.json`
+* `npm outdated`: list local packages that can be updated
+* `npm outdated {package}`: list possible updates for local package
+* `npm update`: update local packages to the latest version satisfying the version in `package.json` 
+* `npm update {package}`: update a local package to the latest version satisfying the version in `package.json` 
+
+### Global
+* `npm list -g`: list globally installed packages
+* `npm list -g --depth=0`: list golbally installed packages, without transitive dependencies
+* `npm install -g {package[@version]}`: install/update package globally
+* `npm uninstall -g {package}`: uninstall package globally
+* `npm outdated -g`: list global packages that can be updated
+* `npm outdated -g {package}`: list possible updates for global package
 
 ## Sites
 * [Docs](https://docs.npmjs.com/)
