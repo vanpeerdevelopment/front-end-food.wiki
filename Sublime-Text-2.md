@@ -72,7 +72,7 @@ The solarized color scheme will make the solarized colour set available in Subli
 The Git package will provide Git integration for your projects. It will adapt the status bar in Sublime Text to show the status of your local repository and will make a bunch of git commands available in the command palette.
 
 ### [EditorConfig](https://packagecontrol.io/packages/EditorConfig)
-EditorConfig will read the `.editorconfig` file in your project and apply the configurations to your files.
+EditorConfig will read the `.editorconfig` file in your project and apply the configurations to your files automatically.
 
 ## Tips
 ### Multiple Folder Project
