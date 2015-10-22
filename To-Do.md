@@ -42,6 +42,3 @@
 
 ## GitHub
 * [Integrations](https://github.com/integrations)
-
-## EditorConfig
-* [EditorConfig](http://editorconfig.org/)
