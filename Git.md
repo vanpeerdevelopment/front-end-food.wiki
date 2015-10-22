@@ -3,6 +3,15 @@
 ## Installation
 Installing git on Ubuntu is very simple. Just execute `sudo apt-get install git` and you're ready to get going.
 
+## Git branch in command prompt
+By adding the git branch in the command prompt you'll always immediatly know which branch you're working on. The bash script doing this can be found [here](https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh).
+
+1. Download the script  
+`curl https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh -o ~/.git-prompt.sh`
+2. Load it when you start a terminal and define how to show the branch information by adapting your `.bashrc`  
+`source ~/.git-prompt.sh`  
+`PROMPT_COMMAND='__git_ps1 "\u@\h:\w" "\\\$ "'`
+
 ## General Configuration
 * Username  
 `git config --global user.name "vanpeerdevelopment"`
@@ -29,14 +38,12 @@ Clearing this cache before the timeout is also possible
 `git config --global credential.helper /usr/share/doc/git/contrib/credential/gnome-keyring/git-credential-gnome-keyring`
 4. Instead of connecting with GitHub over `https` it is also possible to connect using `ssh`. This way you can use generated public and private keypairs to authenticate instead of user name password combinations. How to generate keys and use them with GitHub can be found [here](https://help.github.com/articles/generating-ssh-keys/). Don't forget to [update your repositories remote urls](https://help.github.com/articles/changing-a-remote-s-url/) to use ssh.
 
-## Git branch in command prompt
-By adding the git branch in the command prompt you'll always immediatly know which branch you're working on. The bash script doing this can be found [here](https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh).
+## [.gitignore](http://git-scm.com/docs/gitignore)
+In the .gitignore file at the root of your project you can configure which files and directories you do not want to commit. Typically you don't commit files that are automatically generated. The .gitignore file is committed into the git repository in order to share these settings with all contributors. Sometimes you have some generated files you don't want to commit that you don't expect other contributors will have, such as editor specific files. You can ignore them by adding them to the file `.git/info/exclude` in your project. These rules will be checked but not committed.
 
-1. Download the script  
-`curl https://raw.githubusercontent.com/git/git/master/contrib/completion/git-prompt.sh -o ~/.git-prompt.sh`
-2. Load it when you start a terminal and define how to show the branch information by adapting your `.bashrc`  
-`source ~/.git-prompt.sh`  
-`PROMPT_COMMAND='__git_ps1 "\u@\h:\w" "\\\$ "'`
+If you have added a file or directory you want to ignore but already committed it previously, git will not ignore this file or directory. You must untrack the file or directory first with the command `git rm --cached`.
+
+More information about the patterns to use in the .gitignore file can be found in the [git documentation](http://git-scm.com/docs/gitignore). If you need some inspiration you can also take a look at this [list of commonly used .gitignore settings](https://github.com/github/gitignore) or at [these generic ignore settings](https://gist.github.com/octocat/9257657).
 
 ## Tips
 ### Commit Messages
