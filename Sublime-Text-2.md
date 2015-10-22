@@ -71,6 +71,10 @@ The solarized color scheme will make the solarized colour set available in Subli
 ### [Git](https://packagecontrol.io/packages/Git)
 The Git package will provide Git integration for your projects. It will adapt the status bar in Sublime Text to show the status of your local repository and will make a bunch of git commands available in the command palette.
 
+## Tips
+### Multiple Folder Project
+Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
+
 ## Shortcuts
 * `CTRL + P`: go to anything, type part of the file name to open it, type `@` to jump to symbols, `#` to search within the file and `:` to go to a line number
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
