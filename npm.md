@@ -35,7 +35,7 @@ When `npm install` is executed in a project directory containing a `package.json
 More on defining which versions are allowed for your project in the `package.json` can be found [here](https://docs.npmjs.com/getting-started/semantic-versioning).
 
 ## [Configuration](https://docs.npmjs.com/misc/config)
-Configuration parameters for npm can be defined on different places (listed highest priority first)
+Configuration parameters for npm can be defined on different places (listed highest priority first).
 
 1. command line flags: `--foo bar`
 2. environment variables: `npm_config_foo=bar`
@@ -43,7 +43,7 @@ Configuration parameters for npm can be defined on different places (listed high
   1. per-project `./.npmrc`
   2. per-user `~/.npmrc`
   3. global `{prefix}/etc/npmrc`
-  4. builtin `{prefix}/lib/node_modules/npm/npmrc`
+  4. built-in `{prefix}/lib/node_modules/npm/npmrc`
 4. default configuration
 
 ## Cache
