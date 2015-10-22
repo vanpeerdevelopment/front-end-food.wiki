@@ -42,3 +42,6 @@
 
 ## GitHub
 * [Integrations](https://github.com/integrations)
+
+## Front-end Project Directory
+* Description of structure of front-end project
