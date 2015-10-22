@@ -37,3 +37,15 @@ By adding the git branch in the command prompt you'll always immediatly know whi
 2. Load it when you start a terminal and define how to show the branch information by adapting your `.bashrc`  
 `source ~/.git-prompt.sh`  
 `PROMPT_COMMAND='__git_ps1 "\u@\h:\w" "\\\$ "'`
+
+## Tips
+### Commit Messages
+Commit messages can be very useful to quickly find out what recently changed in a project or to get an idea which commit to inspect a little more closely to check out some recent changes. That's why it is very important to have concise, precise and uniform commit messages. Chris Beams describes in his post [the seven rules of a great commit message](http://chris.beams.io/posts/git-commit/) seven guidelines which can help you to write better commit messages. A good commit message should be able to complete the following sentence: if applied, this commit will ...
+
+1. Separate subject from body with a blank line
+2. Limit the subject line to 50 characters
+3. Capitalize the subject line
+4. Do not end the subject line with a period
+5. Use the imperative mood in the subject line
+6. Wrap the body at 72 characters
+7. Use the body to explain what and why vs. how
