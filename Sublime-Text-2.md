@@ -76,6 +76,25 @@ The Git package will provide Git integration for your projects. It will adapt th
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
 
 ## Shortcuts
+An overview of the default key bindings can be found in `Preferences: Key Binding - Default`. You can add your own key bindings in `Preferences: Key Binding - User`.
+
+### Default
 * `CTRL + P`: go to anything, type part of the file name to open it, type `@` to jump to symbols, `#` to search within the file and `:` to go to a line number
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
 * `CTRL + K, CTRL + B`: toggle side panel
+
+### User
+`ALT + M`: show markdown preview
+
+    { 
+        "keys": ["alt+m"], 
+        "command": "markdown_preview", 
+        "args": {"target": "browser", "parser": "github"} 
+    }
+
+`CTRL + K, CTRL + M`: toggle minimap  
+
+    { 
+        "keys": ["ctrl+k", "ctrl+m"], 
+        "command": "toggle_minimap" 
+    }
