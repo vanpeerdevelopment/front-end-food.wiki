@@ -4,6 +4,6 @@
 1. Download and execute the node v4.x setup script  
 `curl --silent --location https://deb.nodesource.com/setup_4.x | sudo bash-`
 2. Install Node.js using apt-get  
-`sudo apt-get install --yes nodejs`
+`sudo apt-get install nodejs`
 3. Test the installation by requesting the version  
 `node -v`
