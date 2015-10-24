@@ -24,7 +24,7 @@ Since gulp seems to have quite some interesting advantages over grunt, I'm givin
 3. Create a `gulpfile` in your project root  
 `touch gulpfile.js`
 
-### ES2015 Gulpfile
+### [ES2015 Gulpfile](https://markgoodyear.com/2015/06/using-es6-with-gulp/)
 Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gulp will automatically transpile the `gulpfile` to ES5 using [babel](https://babeljs.io/).
 
 1. Make sure you've got gulp v3.9.0 installed globally and locally  
