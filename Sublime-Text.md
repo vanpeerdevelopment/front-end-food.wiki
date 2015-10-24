@@ -1,6 +1,7 @@
-[Sublime Text](http://www.sublimetext.com/) is an advanced text editor that supports many programming languages. It has a big community and a bunch of plugins available for download to extend it to be much more than just a text editor. I was doubting between using [WebStorm](https://www.jetbrains.com/webstorm/) and [Sublime Text](http://www.sublimetext.com/) for this project. In the end I choose to use Sublime Text 2 because WebStorm only has a free 30-day trial and because I am currently already using [IntelliJ](https://www.jetbrains.com/idea/) at work. So I want to try Sublime Text 2 and check out its possibilities for front-end development.
+[Sublime Text](http://www.sublimetext.com/) is an advanced text editor that supports many programming languages. It has a big community and a bunch of plugins available for download to extend it to be much more than just a text editor. I was doubting between using [WebStorm](https://www.jetbrains.com/webstorm/) and [Sublime Text](http://www.sublimetext.com/) for this project. In the end I choose to use Sublime Text because WebStorm only has a free 30-day trial and because I am currently already using [IntelliJ](https://www.jetbrains.com/idea/) at work. So I want to try Sublime Text and check out its possibilities for front-end development.
 
 ## Installation
+### Sublime Text 2
 1. Add the repository containing Sublime Text 2 to apt-get  
 `sudo add-apt-repository ppa:webupd8team/sublime-text-2`
 2. Update apt-get  
@@ -8,11 +9,25 @@
 3. Install Sublime Text 2  
 `sudo apt-get install sublime-text`
 
+### Upgrade to Sublime Text 3
+After a couple of weeks of using Sublime Text 2 I couldn't open it anymore because it kept crashing on startup. That's when I decided to upgrade to Sublime Text 3.
+
+1. Remove Sublime Text 2  
+`sudo apt-get remove sublime-text`
+2. Remove the repository containing Sublime Text 2 from apt-get  
+`sudo add-apt-repository --remove ppa:webupd8team/sublime-text-2`
+3. Add the repository containing Sublime Text 3 to apt-get  
+`sudo add-apt-repository ppa:webupd8team/sublime-text-3`
+4. Update apt-get  
+`sudo apt-get update`
+5. Install Sublime Text 3  
+`sudo apt-get install sublime-text-installer`
+
 ## Package Manager
 Sublime Text has a bunch of extra packages that can be added to extend its functionality. An overview of all those packages can be found [here](https://packagecontrol.io/).
 
 ### Installation
-Before it is possible to install and use all these new packages it is necessary to [install the package manager](https://packagecontrol.io/installation#st2) in Sublime Text.
+Before it is possible to install and use all these new packages it is necessary to [install the package manager](https://packagecontrol.io/installation) in Sublime Text.
 
 1. Open the Sublime Text console: `CTRL + ²`
 2. Paste the installation command in the console
@@ -42,7 +57,13 @@ Uninstalling a package is very similar.
 
 ## Packages
 ### [Markdown Editing](https://packagecontrol.io/packages/MarkdownEditing)
-This package adds markdown syntax highlighting and editing features to markdown files. To enable a different colour theme, search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.
+This package adds markdown syntax highlighting and editing features to markdown files. To enable a different colour theme, search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.  
+When you've installed Markdown Editing and restart Sublime Text it is possible you get following [error](https://github.com/SublimeText-Markdown/MarkdownEditing/issues/205):
+
+    Error loading syntax file
+    "Package/Markdown/Markdown.tmLanguage": Unable to open Package/Markdown/Markdown.tmLanguage
+
+The reason for this error is that there is a default package called Markdown in Sublime Text which is disabled when you install Markdown Editing. If you already opened a markdown file before installing Markdown Editing, Sublime Text will still try to use the cached syntax parser which is now disabled. To solve this issue simply reopen the markdown file.
 
 ### [Markdown Preview](https://packagecontrol.io/packages/Markdown%20Preview)
 Markdown Preview allows you to build your markdown file and show the result locally in the browser. 
@@ -62,14 +83,11 @@ To configure the package to parse your files as GitHub Flavored Markdown using t
         "github_oauth_token": "generated token"
     }
 
-### [Live Reload](https://packagecontrol.io/packages/LiveReload)
+### [Live Reload](https://packagecontrol.io/packages/LiveReload) (ST2 only)
 Live reload will make your life a whole lot easier by automatically reloading files in the browser when you have edited and saved them in Sublime Text. It works well together with Markdown Preview.
 
 ### [Solarized Color Scheme](https://packagecontrol.io/packages/Solarized%20Color%20Scheme)
 The solarized color scheme will make the solarized colour set available in Sublime Text. Install it and select it as colour scheme in the preferences.
-
-### [Git](https://packagecontrol.io/packages/Git)
-The Git package will provide Git integration for your projects. It will adapt the status bar in Sublime Text to show the status of your local repository and will make a bunch of git commands available in the command palette.
 
 ### [EditorConfig](https://packagecontrol.io/packages/EditorConfig)
 EditorConfig will read the `.editorconfig` file in your project and apply the configurations to your files automatically.

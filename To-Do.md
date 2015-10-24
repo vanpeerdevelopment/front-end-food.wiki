@@ -15,8 +15,6 @@
 * [Angular Material Design](https://material.angularjs.org/)
 
 ## Tools
-* [Gulp](http://gulpjs.com/)
-* [Grunt](http://gruntjs.com/)
 * [Bower](http://bower.io/)
 * [Yeoman](http://yeoman.io/)
 

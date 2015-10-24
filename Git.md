@@ -12,7 +12,7 @@ By adding the git branch in the command prompt you'll always immediatly know whi
 `source ~/.git-prompt.sh`  
 `PROMPT_COMMAND='__git_ps1 "\u@\h:\w" "\\\$ "'`
 
-## General Configuration
+## General configuration
 * Username  
 `git config --global user.name "vanpeerdevelopment"`
 * Email address  
