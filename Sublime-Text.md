@@ -92,7 +92,7 @@ To configure the package to parse your files as GitHub Flavored Markdown using t
 ### [Live Reload](https://packagecontrol.io/packages/LiveReload) (ST2 only)
 Live reload will make your life a whole lot easier by automatically reloading files in the browser when you have edited and saved them in Sublime Text. It works well together with Markdown Preview.
 
-### [Solarized Color Scheme](https://packagecontrol.io/packages/Solarized%20Color%20Scheme)
+### [Solarized Color Scheme](https://packagecontrol.io/packages/Solarized%20Color%20Scheme) (Default in ST3)
 The solarized color scheme will make the solarized colour set available in Sublime Text. Install it and select it as colour scheme in the preferences.
 
 ### [EditorConfig](https://packagecontrol.io/packages/EditorConfig)
@@ -100,6 +100,9 @@ EditorConfig will read the `.editorconfig` file in your project and apply the co
 
 ### [SideBarEnhancements](https://packagecontrol.io/packages/SideBarEnhancements)
 This plug-in does exactly what its name tels us. It enhances the sidebar by adding a bunch of new options when you right click on a file or folder.
+
+### [GitGutter](https://packagecontrol.io/packages/GitGutter)
+GitGutter is a great package which will show small icons in the gutter indication which lines changed in your working copy compared to the remote repository.
 
 ## Tips
 ### Multiple Folder Project
