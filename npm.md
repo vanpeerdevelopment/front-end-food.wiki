@@ -54,24 +54,48 @@ When a version of a package is downloaded it will be cached in `~/.npm`. If the 
 * `npm search {package}`: search a package
 
 ### Local
-* `npm list`: list locally installed packages
-* `npm list --depth=0`: list locally installed packages, without transitive dependencies
-* `npm install {package}`: install package locally, latest version unless defined otherwise in package.json
-* `npm install {package[@version]} --save`: install package locally, add to `package.json`
-* `npm uninstall {package}`: uninstall package locally
-* `npm uninstall {package} --save`: uninstall package locally, remove from `package.json`
-* `npm outdated`: list local packages that can be updated
-* `npm outdated {package}`: list possible updates for local package
-* `npm update`: update local packages to the latest version satisfying the version in `package.json` 
-* `npm update {package}`: update a local package to the latest version satisfying the version in `package.json` 
+* `npm list`  
+List locally installed packages
+* `npm list --depth=0`  
+List locally installed packages, without transitive dependencies
+* `npm install {package}`  
+Install package locally, latest version unless defined otherwise in package.json
+* `npm install {package[@version]} --save`  
+`npm install {package[@version]} -S`   
+Install package locally, add to `dependencies` in `package.json`
+* `npm install {package[@version]} --save-dev`  
+`npm install {package[@version]} -D`   
+Install package locally, add to `devDependencies` in `package.json`
+* `npm uninstall {package}`  
+Uninstall package locally
+* `npm uninstall {package} --save`  
+`npm uninstall {package} -S`  
+Uninstall package locally, remove from `dependencies` in `package.json`
+* `npm uninstall {package} --save-dev`  
+`npm uninstall {package} -D`  
+Uninstall package locally, remove from `devDependencies` in `package.json`
+* `npm outdated`  
+List local packages that can be updated
+* `npm outdated {package}`  
+List possible updates for local package
+* `npm update` 
+Update local packages to the latest version satisfying the version in `package.json` 
+* `npm update {package}`  
+Update a local package to the latest version satisfying the version in `package.json` 
 
 ### Global
-* `npm list -g`: list globally installed packages
-* `npm list -g --depth=0`: list golbally installed packages, without transitive dependencies
-* `npm install -g {package[@version]}`: install/update package globally
-* `npm uninstall -g {package}`: uninstall package globally
-* `npm outdated -g`: list global packages that can be updated
-* `npm outdated -g {package}`: list possible updates for global package
+* `npm list -g`  
+List globally installed packages
+* `npm list -g --depth=0`  
+List golbally installed packages, without transitive dependencies
+* `npm install -g {package[@version]}`  
+Install/update package globally
+* `npm uninstall -g {package}`  
+Uninstall package globally
+* `npm outdated -g`  
+List global packages that can be updated
+* `npm outdated -g {package}`  
+List possible updates for global package
 
 ## Sites
 * [Docs](https://docs.npmjs.com/)
