@@ -37,7 +37,7 @@
 * [Codacy](https://www.codacy.com/)
 * [Coveralls](https://coveralls.io/)
 
-## Continous Integration
+## Continuous Integration
 * [Travis](https://travis-ci.org/)
 
 ## GitHub
