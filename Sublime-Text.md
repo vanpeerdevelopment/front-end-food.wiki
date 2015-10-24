@@ -57,7 +57,13 @@ Uninstalling a package is very similar.
 
 ## Packages
 ### [Markdown Editing](https://packagecontrol.io/packages/MarkdownEditing)
-This package adds markdown syntax highlighting and editing features to markdown files. To enable a different colour theme, search `MarkdownEditing Settings - User` in the command palette and add `"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme"`.  
+This package adds markdown syntax highlighting and editing features to markdown files. You can set your user settings in `MarkdownEditing Settings - User`. I prefer the dark colour scheme and line numbers in the gutter.  
+
+	{
+		"color_scheme": "Packages/MarkdownEditing/MarkdownEditor-Dark.tmTheme",  
+		"line_numbers": true
+	}
+
 When you've installed Markdown Editing and restart Sublime Text it is possible you get following [error](https://github.com/SublimeText-Markdown/MarkdownEditing/issues/205):
 
     Error loading syntax file
