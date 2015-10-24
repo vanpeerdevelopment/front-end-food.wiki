@@ -1,7 +1,17 @@
-[Gulp](http://gulpjs.com/), [Grunt](http://gruntjs.com/), [Brocolli](http://broccolijs.com/), [Mimosa](http://mimosa.io/), [Jake](http://jakejs.com/), [Brunch](http://brunch.io/) are just some of the task runners out there which you could use to automate your front-end workflow. Choosing between them isn't really easy and often just a matter of taste. The two most popular task runners with the biggest community are gulp and grunt. 
+[Gulp](http://gulpjs.com/), [Grunt](http://gruntjs.com/), [Brocolli](http://broccolijs.com/), [Mimosa](http://mimosa.io/), [Jake](http://jakejs.com/), [Brunch](http://brunch.io/) are just some of the task runners out there which you could use to automate your front-end workflow. Choosing between them isn't really easy and often just a matter of taste. The two most popular task runners with the biggest community at the moment are gulp and grunt. 
 
 ## Gulp vs. Grunt
+There are [many](https://medium.com/@preslavrachev/gulp-vs-grunt-why-one-why-the-other-f5d3b398edc4#.d89f7xl7d), [many](http://jaysoo.ca/2014/01/27/gruntjs-vs-gulpjs/), [many](http://markdalgleish.github.io/presentation-build-wars-gulp-vs-grunt/#1) grunt vs. gulp blog posts. The recurring differences that are mentioned in the different posts are the following.
 
+### Configuration vs. Code
+Grunt values configuration over code. The major part of the [Gruntfile](http://gruntjs.com/sample-gruntfile) is configuration of plug-ins. This is the opposite of the gulpfile. Gulp values code over configuration, you don't just configure plug-ins, you write code which streams results from one function to the other to define the task at hand. 
+
+### Built-in Tasks vs. Micro-tasks
+Grunt has a bunch of built-in, commonly used tasks which you can configure and then use to compose your own tasks. Gulp has no built-in tasks, it just provides a way to combine micro-tasks into something you want to define as a task.
+
+### Task Definition
+In grunt a task is simply an array of several plug-in configurations which get executed independently and sequentially. The independent execution also has as effect that almost all plug-ins read their input from the file system and write their output to the file system.  It is not possible to pass the result from the one plug-in to the next one. This way of working requires quite a lot IO, which makes grunt a bit slower.  
+In gulp on the other hand tasks are defined by combining plug-ins and sending output of the one plug-in as input of the next using streams. No extra IO is needed. You can define composed tasks by defining task dependencies. Gulp uses [orchestrator](https://github.com/orchestrator/orchestrator) to run those dependencies with maximum concurrency. Less IO and running tasks in parallel makes gulp faster than grunt.
 
 ## Npm as Task Runner
 [Keith Cirkel](http://blog.keithcirkel.co.uk/) advocates to [stop using task runners such gulp and Grunt](http://blog.keithcirkel.co.uk/why-we-should-stop-using-grunt/). All task runners require you to install the task runner itself and plug-ins which are in fact just wrappers round other packages, e.g. `gulp-jshint` is a wrapper round `jshint`. So in the end you're always installing one more dependency than you really need: the task runner. Besides this you can only use packages with your task runner for which plug-ins exist. If a new linter is released you'll have to wait until a plug-in is created for it, to be able to use it in your task runner.
