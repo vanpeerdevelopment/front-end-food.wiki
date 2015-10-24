@@ -14,7 +14,7 @@ In grunt a task is simply an array of several plug-in configurations which get e
 In gulp on the other hand tasks are defined by combining plug-ins and sending output of the one plug-in as input of the next using streams. No extra IO is needed. You can define composed tasks by defining task dependencies. Gulp uses [orchestrator](https://github.com/orchestrator/orchestrator) to run those dependencies with maximum concurrency. Less IO and running tasks in parallel makes gulp faster than grunt.
 
 ## [gulp](http://gulpjs.com/)
-Since gulp seems to have quite some interesting advantages over grunt, I'm giving gulp a try.
+Since gulp seems to have quite some interesting advantages over grunt, I'm giving gulp a try. A list of available gulp plug-ins can be found [here](http://gulpjs.com/plugins/).
 
 ### [Installation](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
 1. Install gulp globally since you want to run it on the command line  
@@ -34,6 +34,19 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
 3. Rename `gulpfile.js` to `gulpfile.babel.js`  
 `mv gulpfile.js gulpfile.babel.js`
 4. Use ES2015 in the `gulpfile`
+
+### Shortcuts
+* `gulp -T`, `gulp --tasks`  
+Show the task dependency tree
+* `gulp --tasks-simple`  
+Show a list of available tasks
+
+### Links
+#### Incremental Builds
+* [gulp-changed](https://github.com/sindresorhus/gulp-changed)
+* [gulp-cached](https://github.com/contra/gulp-cached)
+* [gulp-remember](https://github.com/ahaurw01/gulp-remember)
+* [gulp-newer](https://github.com/tschaub/gulp-newer)
 
 ## Npm as Task Runner
 [Keith Cirkel](http://blog.keithcirkel.co.uk/) advocates to [stop using task runners such gulp and Grunt](http://blog.keithcirkel.co.uk/why-we-should-stop-using-grunt/). All task runners require you to install the task runner itself and plug-ins which are in fact just wrappers round other packages, e.g. `gulp-jshint` is a wrapper round `jshint`. So in the end you're always installing one more dependency than you really need: the task runner. Besides this you can only use packages with your task runner for which plug-ins exist. If a new linter is released you'll have to wait until a plug-in is created for it, to be able to use it in your task runner.
