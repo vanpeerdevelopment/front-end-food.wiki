@@ -10,7 +10,7 @@
 `sudo apt-get install sublime-text`
 
 ### Upgrade to Sublime Text 3
-After a couple of weeks of using Sublime Text 2 I couldn't open it anymore because it kept crashing on startup. That's when I decided to upgrade to Sublime Text 3.
+After a couple of weeks of using Sublime Text 2 I couldn't open it anymore because it kept crashing on startup. That's when I decided to upgrade to Sublime Text 3. You can enable formating on save in the settings `HtmlPrettify - Set Plugin options`. It is also possible to override the default formatting settings and to specify which file extensions to apply the formatting to.
 
 1. Remove Sublime Text 2  
 `sudo apt-get remove sublime-text`
@@ -104,6 +104,12 @@ This plug-in does exactly what its name tels us. It enhances the sidebar by addi
 ### [GitGutter](https://packagecontrol.io/packages/GitGutter)
 GitGutter is a great package which will show small icons in the gutter indication which lines changed in your working copy compared to the remote repository.
 
+### [JSONLint](https://packagecontrol.io/packages/JSONLint)
+JSONLint will annotate issues in your JSON files.
+
+### [HTML-CSS-JS Prettify](https://packagecontrol.io/packages/HTML-CSS-JS%20Prettify)
+This package adds a formatter for HTMJ, CSS, JavaScript and JSON to you Sublime Text. It makes use of some Node based packages so it is necessary to have Node.js installed. Use `CTRL + SHIFT + H` to prettify a file. 
+
 ## Tips
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
@@ -115,6 +121,7 @@ An overview of the default key bindings can be found in `Preferences: Key Bindin
 * `CTRL + P`: go to anything, type part of the file name to open it, type `@` to jump to symbols, `#` to search within the file and `:` to go to a line number
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
 * `CTRL + K, CTRL + B`: toggle side panel
+* `CTRL + SHIFT + H`: Prettify HTML, CSS, JavaScript or JSON file (HTML-CSS-JS Prettify)
 
 ### User
 `ALT + M`: show markdown preview
