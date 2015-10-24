@@ -92,6 +92,9 @@ The solarized color scheme will make the solarized colour set available in Subli
 ### [EditorConfig](https://packagecontrol.io/packages/EditorConfig)
 EditorConfig will read the `.editorconfig` file in your project and apply the configurations to your files automatically.
 
+### [SideBarEnhancements](https://packagecontrol.io/packages/SideBarEnhancements)
+This plug-in does exactly what its name tels us. It enhances the sidebar by adding a bunch of new options when you right click on a file or folder.
+
 ## Tips
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
