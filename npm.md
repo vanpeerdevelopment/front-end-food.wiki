@@ -4,7 +4,7 @@
 ### Install
 Node.js comes together with npm, so the only thing required to do is updating npm with the following command `sudo npm install npm -g`. You can check the installed version using `npm -v`
 
-### Configure default directory
+### Configure Default Directory
 To avoid [possible permission errors](https://docs.npmjs.com/getting-started/fixing-npm-permissions) when installing packages globally it is safest to change the default directory for global packages.
 When a package is installed globally it is downloaded into the directory `{prefix}/lib/node_modules`. The binary or a link to the binary is added in the directory `{prefix}/bin`. If this directory is on your path the installed package can immediately used from the command line.
 Execute `npm config get prefix` to get the current value of `{prefix}`. On my machine this was `/usr`. This directory is owned by root and that's why I had to use `sudo` to install packages globally. Let's change the default directory.

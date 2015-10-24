@@ -3,7 +3,7 @@
 ## Installation
 Installing git on Ubuntu is very simple. Just execute `sudo apt-get install git` and you're ready to get going.
 
-## Git branch in command prompt
+## Git Branch in Command Prompt
 By adding the git branch in the command prompt you'll always immediatly know which branch you're working on. The bash script doing this can be found [here](https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh).
 
 1. Download the script  

@@ -32,7 +32,7 @@ The code and the elaborate instructions to set the colour set of the terminal to
 6. Remove the cloned git repository  
 `rm -rf gnome-terminal-colors-solarized/`
 
-#### Directory listings
+#### Directory Listings
 Setting the colour set of the terminal alone isn't enough, to get nicely coloured directory listings [some extra configuration](https://github.com/seebi/dircolors-solarized) needs to be done.
 
 1. Clone the git repository containing the directory colours database file  
