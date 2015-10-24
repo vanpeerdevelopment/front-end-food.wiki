@@ -14,7 +14,7 @@ In grunt a task is simply an array of several plug-in configurations which get e
 In gulp on the other hand tasks are defined by combining plug-ins and sending output of the one plug-in as input of the next using streams. No extra IO is needed. You can define composed tasks by defining task dependencies. Gulp uses [orchestrator](https://github.com/orchestrator/orchestrator) to run those dependencies with maximum concurrency. Less IO and running tasks in parallel makes gulp faster than grunt.
 
 ## [gulp](http://gulpjs.com/)
-Since gulp seems to have quite some interesting advantages over grunt, I'm giving gulp a try. A list of available gulp plug-ins can be found [here](http://gulpjs.com/plugins/).
+Since gulp seems to have quite some interesting advantages over grunt, I'm giving gulp a try. A list of available gulp plug-ins can be found [here](http://gulpjs.com/plugins/). The [API](https://github.com/gulpjs/gulp/blob/master/docs/API.md) exists of only 5 methods: `src`, `dest`, `task`, `watch` and `run`.
 
 ### [Installation](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
 1. Install gulp globally since you want to run it on the command line  
@@ -42,7 +42,9 @@ Show the task dependency tree
 Show a list of available tasks
 
 ### Links
-#### Incremental Builds
+* [Getting started with gulp (Mark Goddyear)](https://markgoodyear.com/2014/01/getting-started-with-gulp/)
+* [Building with gulp (Callum Macrae)](http://www.smashingmagazine.com/2014/06/building-with-gulp/)
+* [cheatsheet](https://github.com/osscafe/gulp-cheatsheet)
 * [gulp-changed](https://github.com/sindresorhus/gulp-changed)
 * [gulp-cached](https://github.com/contra/gulp-cached)
 * [gulp-remember](https://github.com/ahaurw01/gulp-remember)
