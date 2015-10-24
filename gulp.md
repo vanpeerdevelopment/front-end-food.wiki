@@ -20,10 +20,20 @@ Since gulp seems to have quite some interesting advantages over grunt, I'm givin
 1. Install gulp globally since you want to run it on the command line  
 `npm install -g gulp`
 2. Add gulp to the dev dependencies of your project to use it in the gulpfile  
-`npm install --save-dev gulp`
+`npm install -D gulp`
 3. Create a `gulpfile` in your project root  
 `touch gulpfile.js`
 
+### ES2015 Gulpfile
+Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gulp will automatically transpile the `gulpfile` to ES5 using [babel](https://babeljs.io/).
+
+1. Make sure you've got gulp v3.9.0 installed globally and locally  
+`gulp -v`
+2. Install `babel` as a dev dependency  
+`npm install -D babel`
+3. Rename `gulpfile.js` to `gulpfile.babel.js`  
+`mv gulpfile.js gulpfile.babel.js`
+4. Use ES2015 in the `gulpfile`
 
 ## Npm as Task Runner
 [Keith Cirkel](http://blog.keithcirkel.co.uk/) advocates to [stop using task runners such gulp and Grunt](http://blog.keithcirkel.co.uk/why-we-should-stop-using-grunt/). All task runners require you to install the task runner itself and plug-ins which are in fact just wrappers round other packages, e.g. `gulp-jshint` is a wrapper round `jshint`. So in the end you're always installing one more dependency than you really need: the task runner. Besides this you can only use packages with your task runner for which plug-ins exist. If a new linter is released you'll have to wait until a plug-in is created for it, to be able to use it in your task runner.
