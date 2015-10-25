@@ -42,8 +42,10 @@ Show the task dependency tree
 Show a list of available tasks
 
 ### Links
-* [Getting started with gulp (Mark Goddyear)](https://markgoodyear.com/2014/01/getting-started-with-gulp/)
+* [Getting started with gulp (Mark Goodyear)](https://markgoodyear.com/2014/01/getting-started-with-gulp/)
 * [Building with gulp (Callum Macrae)](http://www.smashingmagazine.com/2014/06/building-with-gulp/)
+* [Glob syntax](https://github.com/isaacs/node-glob)
+* [Browsersync](http://www.browsersync.io/docs/gulp/)
 * [cheatsheet](https://github.com/osscafe/gulp-cheatsheet)
 * [gulp-changed](https://github.com/sindresorhus/gulp-changed)
 * [gulp-cached](https://github.com/contra/gulp-cached)
