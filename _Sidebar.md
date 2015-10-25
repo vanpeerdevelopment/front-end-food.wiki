@@ -7,4 +7,5 @@
   2. [Node.js](https://github.com/vanpeerdevelopment/front-end-food/wiki/Node.js)
   3. [npm](https://github.com/vanpeerdevelopment/front-end-food/wiki/npm)
   4. [gulp](https://github.com/vanpeerdevelopment/front-end-food/wiki/gulp)
+  5. [Travis CI](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI)
 3. [To Do](https://github.com/vanpeerdevelopment/front-end-food/wiki/To-Do)

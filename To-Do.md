@@ -35,9 +35,6 @@
 * [Codacy](https://www.codacy.com/)
 * [Coveralls](https://coveralls.io/)
 
-## Continuous Integration
-* [Travis](https://travis-ci.org/)
-
 ## GitHub
 * [Integrations](https://github.com/integrations)
 * [Node.js Dependencies](https://david-dm.org/)
