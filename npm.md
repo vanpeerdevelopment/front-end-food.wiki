@@ -32,7 +32,7 @@ Dependencies can also be added by installing them on the command line with the `
 
 When `npm install` is executed in a project directory containing a `package.json` all latest versions satisfying the version rules will be installed in the `node_modules` directory. If a package was already installed locally before it will not be updated. This can lead to some differences between different environments. Cleaning the `node_modules` directory and running `npm install` might result in newer version of the dependencies.
 
-More on defining which versions are allowed for your project in the `package.json` can be found [here](https://docs.npmjs.com/getting-started/semantic-versioning).
+More on defining which versions are allowed for your project in the `package.json` can be found [here](https://docs.npmjs.com/getting-started/semantic-versioning). [Best practice](https://scotch.io/tutorials/node-and-npm-version-numbering-guide-and-best-practices) currently is to define dependency version such as `~3.9.0`, `3.9.x`. This means that if there are patch versions you want them but if there are minor or major version updates you don't want them automatically because it might break the application. 
 
 ## [Configuration](https://docs.npmjs.com/misc/config)
 Configuration parameters for npm can be defined on different places (listed highest priority first).
