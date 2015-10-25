@@ -40,6 +40,10 @@
 
 ## GitHub
 * [Integrations](https://github.com/integrations)
+* [Node.js Dependencies](https://david-dm.org/)
+* [Gemnasium](https://gemnasium.com/)
+* [VersionEye](https://www.versioneye.com/)
+* [Shields.io](http://shields.io/)
 
 ## Front-end Project Directory
 * Description of structure of front-end project
