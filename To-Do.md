@@ -44,6 +44,3 @@
 
 ## Front-end Project Directory
 * Description of structure of front-end project
-
-## EditorConfig
-* Add yml settings (spacing instead of tabs)
