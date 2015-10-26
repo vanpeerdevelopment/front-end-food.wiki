@@ -110,6 +110,9 @@ JSONLint will annotate issues in your JSON files.
 ### [HTML-CSS-JS Prettify](https://packagecontrol.io/packages/HTML-CSS-JS%20Prettify)
 This package adds a formatter for HTMJ, CSS, JavaScript and JSON to you Sublime Text. It makes use of some Node based packages so it is necessary to have Node.js installed. Use `CTRL + SHIFT + H` to prettify a file. 
 
+### [Travis YML Lint](https://packagecontrol.io/packages/Travis%20YML%20Lint)
+This package adds functionality to validate your `.travis.yml` files against [http://lint.travis-ci.org/](http://lint.travis-ci.org/) using `CTRL + ALT + T`. This key binding however opens the terminal in linux so it's better to override it with a user defined one, e.g. `CTRL + ALT + Y`.
+
 ## Tips
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
@@ -137,4 +140,11 @@ An overview of the default key bindings can be found in `Preferences: Key Bindin
     { 
         "keys": ["ctrl+k", "ctrl+m"], 
         "command": "toggle_minimap" 
+    }
+
+`CTRL + ALT + Y`: validate `.travis.yml` file
+	
+	{
+        "keys": ["ctrl+alt+y"],
+        "command": "lint_travis_yml"
     }
