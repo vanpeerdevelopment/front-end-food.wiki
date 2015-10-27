@@ -30,17 +30,20 @@
 * [Protractor](https://angular.github.io/protractor/#/)
 
 ## Code Analysis
-* [Codeclimate](https://codeclimate.com/)
+* [Code Climate](https://codeclimate.com/)
 * [SonarQube](http://www.sonarqube.org/)
 * [Codacy](https://www.codacy.com/)
 * [Coveralls](https://coveralls.io/)
+* [Codecov](https://codecov.io/)
+
+## npm up to date
+* [Gemnasium](https://gemnasium.com/)
+* [VersionEye](https://www.versioneye.com/)
+* [David](https://david-dm.org/)
 
 ## GitHub
 * [Integrations](https://github.com/integrations)
-* [Node.js Dependencies](https://david-dm.org/)
-* [Gemnasium](https://gemnasium.com/)
-* [VersionEye](https://www.versioneye.com/)
-* [Shields.io](http://shields.io/)
+* [Codeship](https://codeship.com/documentation/languages/nodejs/)
 
 ## Front-end Project Directory
 * Description of structure of front-end project
