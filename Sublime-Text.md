@@ -113,6 +113,14 @@ This package adds a formatter for HTMJ, CSS, JavaScript and JSON to you Sublime 
 ### [Travis YML Lint](https://packagecontrol.io/packages/Travis%20YML%20Lint)
 This package adds functionality to validate your `.travis.yml` files against [http://lint.travis-ci.org/](http://lint.travis-ci.org/) using `CTRL + ALT + T`. This key binding however opens the terminal in linux so it's better to override it with a user defined one, e.g. `CTRL + ALT + Y`.
 
+### [Auto Save](https://packagecontrol.io/packages/auto-save)
+When the auto save package is enabled it will automatically save files when modified after a set interval. By default the package is disabled so you have to enable it in `Auto-save settings - User`.
+	
+	{
+	  "auto_save_on_modified": true,
+	  "auto_save_delay_in_seconds": 5
+	}
+
 ## Tips
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
