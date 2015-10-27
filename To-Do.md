@@ -38,6 +38,7 @@
 
 ## npm up to date
 * [Gemnasium](https://gemnasium.com/)
+* [Requires](https://requires.io/)
 * [VersionEye](https://www.versioneye.com/)
 * [David](https://david-dm.org/)
 
