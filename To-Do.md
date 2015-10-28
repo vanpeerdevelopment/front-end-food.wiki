@@ -31,8 +31,8 @@
 
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
-* [SonarQube](http://www.sonarqube.org/)
 * [Codacy](https://www.codacy.com/)
+* [Scrutinizer](https://scrutinizer-ci.com/)
 * [Coveralls](https://coveralls.io/)
 * [Codecov](https://codecov.io/)
 
