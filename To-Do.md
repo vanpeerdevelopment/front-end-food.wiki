@@ -43,7 +43,6 @@
 * [David](https://david-dm.org/)
 
 ## GitHub
-* [Integrations](https://github.com/integrations)
 * [Codeship](https://codeship.com/documentation/languages/nodejs/)
 
 ## Front-end Project Directory
