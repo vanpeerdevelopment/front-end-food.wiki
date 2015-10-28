@@ -9,4 +9,5 @@
   4. [gulp](https://github.com/vanpeerdevelopment/front-end-food/wiki/gulp)
 3. [GitHub Integrations](https://github.com/integrations)
   1. [Travis CI](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI)
+  2. [Dependency Management](https://github.com/vanpeerdevelopment/front-end-food/wiki/Dependency-Management)
 4. [To Do](https://github.com/vanpeerdevelopment/front-end-food/wiki/To-Do)
