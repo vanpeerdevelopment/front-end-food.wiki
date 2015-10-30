@@ -25,7 +25,7 @@ Since gulp seems to have quite some interesting advantages over grunt, I'm givin
 `touch gulpfile.js`
 
 ### [ES2015 Gulpfile](https://markgoodyear.com/2015/06/using-es6-with-gulp/)
-Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gulp will automatically transpile the `gulpfile` to ES5 using [babel](https://babeljs.io/).
+Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gulp will automatically transpile the `gulpfile` to ES5 using [Babel](https://babeljs.io/).
 
 1. Make sure you've got at least gulp v3.9.0 installed globally and locally  
 `gulp -v`
@@ -34,6 +34,16 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
 3. Rename `gulpfile.js` to `gulpfile.babel.js`  
 `mv gulpfile.js gulpfile.babel.js`
 4. Use ES2015 in the `gulpfile`
+
+[Babel v6](https://babeljs.io/blog/2015/10/29/6.0.0/) redefines the goal of Babel. Initially Babel was an ES2015 transpiler that was built out of a set of transformers which adapted your code. It was possibly to write plug-ins to hook into this transformation process. Since v6 Babel wants to be a platform, not just a ES2015 transpiler. When you install babel it will not transpile your JavaScript code by default. All original transformers are rewritten as plug-ins and all plug-ins are opt-in. Some presets are defined which group similar plug-ins so it is easy to configure them in [.babelrc](https://babeljs.io/docs/usage/babelrc/), e.g. the es2015 preset. To configure Babel v6 for ES2015 transpiling do the following.
+
+1. In `package.json` update the `babel-core` version  
+`"babel-core": "~6.0.0"`
+2. Install the es2015 plugin preset  
+`npm install -D babel-preset-es2015`
+3. Add the es2015 preset to `.babelrc` or in `package.json`  
+  1. package.json: `"babel": { "presets": ["es2015"] }`  
+  2. .babelrc: `{ "presets": ["es2015"] }`
 
 ### Shortcuts
 * `gulp -T`, `gulp --tasks`  
