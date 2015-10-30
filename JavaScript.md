@@ -14,3 +14,6 @@ ECMAScript 6 is the new version of JavaScript. It is currently not yet fully sup
 ### Books
 * [Understanding ECMAScript 6, by Nicholas C. Zakas](https://leanpub.com/understandinges6)  
 ECMAScript 6 is the new JavaScript version introducing interesting new functionalities such as classes and modules. The book gives a really nice overview of the new features in ECMAScript 6 and explains how these new features work. The book is not completely finished, but the most up to date version can be read for free [here](https://leanpub.com/understandinges6/read). It also has a [GitHub repository](https://github.com/nzakas/understandinges6) where the working copy can be found. ECMAScript 6
+
+### Links
+* [Luke Hoban ES6 Features](https://github.com/lukehoban/es6features)
