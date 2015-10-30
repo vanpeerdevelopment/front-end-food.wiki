@@ -35,12 +35,12 @@ If you only want the second command to run when the first succeeded you can achi
 	script: unit test && integration test
 
 ## [Node.js](http://docs.travis-ci.com/user/languages/javascript-with-nodejs/)
-If you want to build a Node based project set `language: node_js`. Define the version of Node you want to run your build with `node_js: 4.2`. The latest patch release of this version will be used. 
+If you want to build a Node based project set `language: node_js`. Define the version of Node you want to run your build with `node_js: 5.0`. The latest patch release of this version will be used. 
 The default command used in the install phase is `npm install`.
 The default command to run the build is `npm test`, you can specify in you `package.json` test script what to do. If you want to use gulp to run the build install gulp `before_script: npm install -g gulp`
 
 	language: node_js
-	node_js: 4.2
+	node_js: 5.0
 
 	[install: npm install]	<- default install commands
 
