@@ -13,10 +13,14 @@ Grunt has a bunch of built-in, commonly used tasks which you can configure and t
 In grunt a task is simply an array of several plug-in configurations which get executed independently and sequentially. The independent execution also has as effect that almost all plug-ins read their input from the file system and write their output to the file system.  It is not possible to pass the result from the one plug-in to the next one. This way of working requires quite a lot IO, which makes grunt a bit slower.  
 In gulp on the other hand tasks are defined by combining plug-ins and sending output of the one plug-in as input of the next using streams. No extra IO is needed. You can define composed tasks by defining task dependencies. Gulp uses [orchestrator](https://github.com/orchestrator/orchestrator) to run those dependencies with maximum concurrency. Less IO and running tasks in parallel makes gulp faster than grunt.
 
+## Npm as Task Runner
+[Keith Cirkel](http://blog.keithcirkel.co.uk/) advocates to [stop using task runners such gulp and Grunt](http://blog.keithcirkel.co.uk/why-we-should-stop-using-grunt/). All task runners require you to install the task runner itself and plug-ins which are in fact just wrappers round other packages, e.g. `gulp-jshint` is a wrapper round `jshint`. So in the end you're always installing one more dependency than you really need: the task runner. Besides this you can only use packages with your task runner for which plug-ins exist. If a new linter is released you'll have to wait until a plug-in is created for it, to be able to use it in your task runner.
+Instead Keith prefers to use [npm as a task runner](http://blog.keithcirkel.co.uk/how-to-use-npm-as-a-build-tool/) All tasks can be defined in the `scripts` object of npm's `package.json`. You can then simple run these scripts with th command `npm run task_name`.
+
 ## [gulp](http://gulpjs.com/)
 Since gulp seems to have quite some interesting advantages over grunt, I'm giving gulp a try. A list of available gulp plug-ins can be found [here](http://gulpjs.com/plugins/). The [API](https://github.com/gulpjs/gulp/blob/master/docs/API.md) exists of only 5 methods: `src`, `dest`, `task`, `watch` and `run`.
 
-### [Installation](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
+## [Installation](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md)
 1. Install gulp globally since you want to run it on the command line  
 `npm install -g gulp`
 2. Add gulp to the dev dependencies of your project to use it in the gulpfile  
@@ -24,7 +28,7 @@ Since gulp seems to have quite some interesting advantages over grunt, I'm givin
 3. Create a `gulpfile` in your project root  
 `touch gulpfile.js`
 
-### [ES2015 Gulpfile](https://markgoodyear.com/2015/06/using-es6-with-gulp/)
+## [ES2015 Gulpfile](https://markgoodyear.com/2015/06/using-es6-with-gulp/)
 Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gulp will automatically transpile the `gulpfile` to ES5 using [Babel](https://babeljs.io/).
 
 1. Make sure you've got at least gulp v3.9.0 installed globally and locally  
@@ -45,13 +49,13 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
   1. package.json: `"babel": { "presets": ["es2015"] }`  
   2. .babelrc: `{ "presets": ["es2015"] }`
 
-### Shortcuts
+## Shortcuts
 * `gulp -T`, `gulp --tasks`  
 Show the task dependency tree
 * `gulp --tasks-simple`  
 Show a list of available tasks
 
-### Links
+## Links
 * [Getting started with gulp (Mark Goodyear)](https://markgoodyear.com/2014/01/getting-started-with-gulp/)
 * [Building with gulp (Callum Macrae)](http://www.smashingmagazine.com/2014/06/building-with-gulp/)
 * [Glob syntax](https://github.com/isaacs/node-glob)
@@ -61,7 +65,3 @@ Show a list of available tasks
 * [gulp-cached](https://github.com/contra/gulp-cached)
 * [gulp-remember](https://github.com/ahaurw01/gulp-remember)
 * [gulp-newer](https://github.com/tschaub/gulp-newer)
-
-## Npm as Task Runner
-[Keith Cirkel](http://blog.keithcirkel.co.uk/) advocates to [stop using task runners such gulp and Grunt](http://blog.keithcirkel.co.uk/why-we-should-stop-using-grunt/). All task runners require you to install the task runner itself and plug-ins which are in fact just wrappers round other packages, e.g. `gulp-jshint` is a wrapper round `jshint`. So in the end you're always installing one more dependency than you really need: the task runner. Besides this you can only use packages with your task runner for which plug-ins exist. If a new linter is released you'll have to wait until a plug-in is created for it, to be able to use it in your task runner.
-Instead Keith prefers to use [npm as a task runner](http://blog.keithcirkel.co.uk/how-to-use-npm-as-a-build-tool/) All tasks can be defined in the `scripts` object of npm's `package.json`. You can then simple run these scripts with th command `npm run task_name`.
