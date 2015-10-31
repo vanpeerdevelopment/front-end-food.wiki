@@ -45,6 +45,26 @@ If you have added a file or directory you want to ignore but already committed i
 
 More information about the patterns to use in the .gitignore file can be found in the [git documentation](http://git-scm.com/docs/gitignore). If you need some inspiration you can also take a look at this [list of commonly used .gitignore settings](https://github.com/github/gitignore) or at [these generic ignore settings](https://gist.github.com/octocat/9257657).
 
+## Create an Empty Orphan Branch
+If you want to create a `gh-pages` branch on GitHub you want to create an empty branch which is not related to the master branch. This is called an orphan branch. 
+
+	git clone https://github.com/username/repo.git
+	
+	cd repo
+	git checkout --orphan branch_name
+	git rm -rf .
+	
+	touch temp
+	git add -A
+	git commit -m "Create branch_name"
+	rm temp
+	git add -A
+	git commit -m "Create empty branch_name"
+	
+	git push origin branch_name
+
+Creating and committing the temporary file and removing it again is necessary. Otherwise git is confused the new branch is empty and won't let you push.
+
 ## Tips
 ### Commit Messages
 Commit messages can be very useful to quickly find out what recently changed in a project or to get an idea which commit to inspect a little more closely to check out some recent changes. That's why it is very important to have concise, precise and uniform commit messages. Chris Beams describes in his post [the seven rules of a great commit message](http://chris.beams.io/posts/git-commit/) seven guidelines which can help you to write better commit messages. A good commit message should be able to complete the following sentence: if applied, this commit will ...

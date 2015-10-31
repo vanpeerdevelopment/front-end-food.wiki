@@ -53,24 +53,7 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
 gulp-gh-pages is a gulp plug-in that makes it possible to publish your static web pages to [GitHub pages](https://pages.github.com/) just by running a simple gulp task.  
 
 ### Configuration
-First you need to [create](https://help.github.com/articles/creating-project-pages-manually/) a `gh-pages` branch for your project. Creating and committing the temporary file and removing it again is necessary. Otherwise git is confused because the new branch is empty and won't let you push.
-
-	git clone https://github.com/username/repo.git
-	
-	cd repo
-	git checkout --orphan gh-pages
-	git rm -rf .
-	
-	touch temp
-	git add -A
-	git commit -m "Create gh-pages branch"
-	rm temp
-	git add -A
-	git commit -m "Create empty gh-pages branch"
-	
-	git push origin gh-pages
-
-Install `gulp-gh-pages` and save it in your dev dependencies `npm install -D gulp-gh-pages`. Next define a deploy task in the `gulpfile`.
+First [create](https://help.github.com/articles/creating-project-pages-manually/) an orphan `gh-pages` branch for your project. Next install `gulp-gh-pages` and save it in your dev dependencies `npm install -D gulp-gh-pages`. Then define a deploy task in the `gulpfile`.
 
 	import gulp from 'gulp';
 	import ghPages from 'gulp-gh-pages';
