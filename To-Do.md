@@ -22,6 +22,7 @@
 * [Thoughtram](http://blog.thoughtram.io/)
 * [Bootstrap angular](https://angular-ui.github.io/bootstrap/)
 * [Angular Material Design](https://material.angularjs.org/)
+* [Angular 2](https://angular.io)
 
 ## Tools
 * [Bower](http://bower.io/)
