@@ -34,6 +34,38 @@ If you only want the second command to run when the first succeeded you can achi
 
 	script: unit test && integration test
 
+## [Encrypting Variables](http://docs.travis-ci.com/user/encryption-keys/)
+Sometimes it is necessary to put some sensitive private data in the `.travis.yml` file, e.g. passwords or tokens for your GitHub account to be able to push to the repository from a Travis build. You don't want to put these variables unencrypted in the `.travis.yml` file. Travis generates a private-public key pair for each repository. You can encrypt the sensitive data using the public key and Travis will be able to decrypt it using the private key. This can be done with the travis Ruby gem. First you need to install [Ruby](http://stackoverflow.com/questions/26595620/how-to-install-ruby-2-1-4-on-ubuntu-14-04).
+	
+	sudo apt-get update
+	sudo apt-get install git-core curl zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev python-software-properties libffi-dev
+	
+	cd
+	git clone git://github.com/sstephenson/rbenv.git .rbenv
+	echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
+	echo 'eval "$(rbenv init -)"' >> ~/.bashrc
+	exec $SHELL
+
+	git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-build
+	echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bashrc
+	exec $SHELL
+
+	rbenv install 2.2.0
+	rbenv global 2.2.0
+	ruby -v
+
+1. Install the Travis gem  
+`gem install travis`
+2. Change directory to your project directory to use the correct public key  
+`cd project`
+3. Use the `ecntrypt` command  
+`travis encrypt PASSWORD=secret`
+4. Put the result in the `env` section of `.travis.yml`  
+`env:`  
+`    - secure: "..."`
+5. The PASSWORD will be available as [environment variable](http://docs.travis-ci.com/user/environment-variables) in the Travis build  
+`${PASSWORD}`
+
 ## [Node.js](http://docs.travis-ci.com/user/languages/javascript-with-nodejs/)
 If you want to build a Node based project set `language: node_js`. Define the version of Node you want to run your build with `node_js: 5.0`. The latest patch release of this version will be used. 
 The default command used in the install phase is `npm install`.
@@ -60,7 +92,6 @@ A [chrome add-on](https://chrome.google.com/webstore/detail/my-travis/ddlafmkcen
 * [Using docker in builds](http://docs.travis-ci.com/user/docker/)
 * [Language guides](http://docs.travis-ci.com/user/language-specific/)
 * [Deployment guides](http://docs.travis-ci.com/user/deployment/)
-* [Encrypting sensitive data](http://docs.travis-ci.com/user/encryption-keys/)
 * [Environment variables](http://docs.travis-ci.com/user/environment-variables/)
 * [Using Code Climate](http://docs.travis-ci.com/user/code-climate/)
 * [Using Sauce Labs](http://docs.travis-ci.com/user/sauce-connect/)
