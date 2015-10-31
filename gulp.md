@@ -14,7 +14,7 @@ In grunt a task is simply an array of several plug-in configurations which get e
 In gulp on the other hand tasks are defined by combining plug-ins and sending output of the one plug-in as input of the next using streams. No extra IO is needed. You can define composed tasks by defining task dependencies. Gulp uses [orchestrator](https://github.com/orchestrator/orchestrator) to run those dependencies with maximum concurrency. Less IO and running tasks in parallel makes gulp faster than grunt.
 
 ## Npm as Task Runner
-[Keith Cirkel](http://blog.keithcirkel.co.uk/) advocates to [stop using task runners such gulp and Grunt](http://blog.keithcirkel.co.uk/why-we-should-stop-using-grunt/). All task runners require you to install the task runner itself and plug-ins which are in fact just wrappers round other packages, e.g. `gulp-jshint` is a wrapper round `jshint`. So in the end you're always installing one more dependency than you really need: the task runner. Besides this you can only use packages with your task runner for which plug-ins exist. If a new linter is released you'll have to wait until a plug-in is created for it, to be able to use it in your task runner.
+[Keith Cirkel](http://blog.keithcirkel.co.uk/) advocates to [stop using task runners such gulp and Grunt](http://blog.keithcirkel.co.uk/why-we-should-stop-using-grunt/). All task runners require you to install the task runner itself and plug-ins which are in fact just wrappers round other packages, e.g. `gulp-jshint` is a wrapper round `jshint`. So in the end you're always installing one more dependency than you really need: the task runner. Besides this you can only use packages with your task runner for which plug-ins exist. If a new linter is released you'll have to wait until a plug-in is created for it, to be able to use it in your task runner.  
 Instead Keith prefers to use [npm as a task runner](http://blog.keithcirkel.co.uk/how-to-use-npm-as-a-build-tool/) All tasks can be defined in the `scripts` object of npm's `package.json`. You can then simple run these scripts with th command `npm run task_name`.
 
 ## [gulp](http://gulpjs.com/)
@@ -48,6 +48,60 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
 3. Add the es2015 preset to `.babelrc` or in `package.json`  
   1. package.json: `"babel": { "presets": ["es2015"] }`  
   2. .babelrc: `{ "presets": ["es2015"] }`
+
+## [gulp-gh-pages](https://www.npmjs.com/package/gulp-gh-pages)
+gulp-gh-pages is a gulp plug-in that makes it possible to publish your static web pages to [GitHub pages](https://pages.github.com/) just by running a simple gulp task.  
+
+### Configuration
+First you need to [create](https://help.github.com/articles/creating-project-pages-manually/) a `gh-pages` branch for your project. Creating and committing the temporary file and removing it again is necessary. Otherwise git is confused because the new branch is empty and won't let you push.
+
+	git clone https://github.com/username/repo.git
+	
+	cd repo
+	git checkout --orphan gh-pages
+	git rm -rf .
+	
+	touch temp
+	git add -A
+	git commit -m "Create gh-pages branch"
+	rm temp
+	git add -A
+	git commit -m "Create empty gh-pages branch"
+	
+	git push origin gh-pages
+
+Install `gulp-gh-pages` and save it in your dev dependencies `npm install -D gulp-gh-pages`. Next define a deploy task in the `gulpfile`.
+
+	import gulp from 'gulp';
+	import ghPages from 'gulp-gh-pages';
+
+	gulp.task("deploy", () => {
+	    return gulp
+        	.src('./dist/**/*')
+        	.pipe(ghPages());
+	})
+
+This is all you need to configure to publish the `dist` folder to GitHub pages with `gulp deploy`. The `gulp-gh-pages` plugin will do the work for you.
+
+### Travis Integration
+To make it possible to push the web pages to GitHub pages after each successful build on Travis, you need to pass some sort of credentials to Travis to be able to push to the gh-pages branch. It is best to generate an access token to your account for this in your GitHub settings. Encrypt it using the travis gem and put it in the travis environment variables. After a successful build configure the user name and email of the GitHub account you created the access token for. Also configure a [file store credential helper](https://git-scm.com/docs/git-credential-store) where git can search for credentials when `gulp-gh-pages` pushes. Store the user name and access token in there. It is important to configure these settings globally. It is not possible to do this on a project level because `gulp-gh-pages` will checkout the `gh-pages` branch later. Last but not least start the deploy task.
+
+	env:
+    	- secure: "travis_encrypt(DEPLOY_TOKEN=access_token)"
+    
+    after_success:
+    	- git config --global user.name "user_name"
+	    - git config --global user.email "user_email"
+	    - git config --global credential.helper "store --file=${TRAVIS_BUILD_DIR}/.git-credentials"
+	    - echo "https://user_name:${DEPLOY_TOKEN}@github.com" > ${TRAVIS_BUILD_DIR}/.git-credentials
+    	- gulp deploy
+
+### Links
+* [About custom domains for GitHub Pages](https://help.github.com/articles/about-custom-domains-for-github-pages-sites/)
+	- [Adding a CNAME file to your repo](https://help.github.com/articles/adding-a-cname-file-to-your-repository/)
+	- [Tips for configuring a CNAME record](https://help.github.com/articles/tips-for-configuring-a-cname-record-with-your-dns-provider/)
+	- [Tips for configuring an A record](https://help.github.com/articles/tips-for-configuring-an-a-record-with-your-dns-provider/)	
+* [Custom 404](https://help.github.com/articles/custom-404-pages/)
 
 ## Shortcuts
 * `gulp -T`, `gulp --tasks`  
