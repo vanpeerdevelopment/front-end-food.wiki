@@ -82,3 +82,13 @@ There's a open [issue](https://github.com/Kilian/f.lux-indicator-applet/issues/3
 5. Set the correct permissions for the f.lux binary  
 `sudo chmod 755 /usr/bin/xflux`  
 `sudo chown root:root /usr/bin/xflux`
+
+
+## Troubleshooting
+Sometimes after installing or updating Ubuntu, it doesn't want to boot anymore. When trying to boot in recovery mode, error messages mentioning several mounts failed appear. This is caused by some faulty GRUB configurations. To be able to boot press `e` in the startup menu and adapt all lines containing
+
+	linux ${dir}/${name} root=${root} loop=${loop} ro ${args} (read-only)  
+to  
+
+	linux ${dir}/${name} root=${root} loop=${loop} rw ${args}` (read-write)
+ Then press `CTRL + X` to continue booting. To avoid having to do this every time Ubuntu boots do the same changes in `/etc/grub.d/10_lupin`. Do `sudo update-grub` to persist these changes.
