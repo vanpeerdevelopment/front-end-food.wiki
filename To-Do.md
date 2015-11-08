@@ -12,7 +12,6 @@
 * [Animations](http://docs.webplatform.org/wiki/css/properties/animations)
 
 ## AngularJS
-* [AngularJS](https://angularjs.org/)
 * [Styleguide - Directory Structure](https://github.com/johnpapa/angular-styleguide)
 * [AngularJS ES6](http://blog.thoughtram.io/angularjs/es6/2015/01/23/exploring-angular-1.3-using-es6.html)
 * [Preparing for the future of AngularJS](https://www.airpair.com/angularjs/posts/preparing-for-the-future-of-angularjs)

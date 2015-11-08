@@ -2,18 +2,23 @@ While HTML is good for declaratively describing static web pages, it fails in de
 A good way to get to know AngularJS is to read the [introduction](https://docs.angularjs.org/guide/introduction) and [conceptual overview](https://docs.angularjs.org/guide/concepts) in order to get a general idea of what AngularJS has to offer. By following the [tutorial](https://docs.angularjs.org/tutorial) those general ideas are converted into hands-on experience. To get a more detailed insight of all the different features and how AngularJS internally works head over to the [developer guide](https://docs.angularjs.org/guide).
 
 ## AngularJS in Short
-
-1. when DOM content loaded and angular script in html loaded -> searches ng-app="app" directive
-2. Load the "app" module and all its dependencies
-3. config phase: (only providers, providers can be used to configure a service, and constants can be injected, to avoid instantiating of services before they're fully configured) first all config of dependencies is done, then all constants are handled, then all other config of this module is done, all services (recipes (injector has to know how to create it): values, constants, services, factories, providers) registered with injector, controllers, directives, filters, animations -> at the end of config injector is fully configured and ready to be used, all values, constants are registered and all provider factory functions are registered.  
-4. run phase: (services, values and constants can be injected, no providers can be injected to avoid system config during runtime) execute all run blocks, used to kickstart the application
-5. Compile the template that contains ng-app attribute using $compile and $rootScope
-6. compile phase: compiler will go over all the elements and save the corresponding directives to be applied on them, compiler then sorts the directives by priority, execute each directives compile function. The result of the compile function is the link function.
-7. linking phase: the compiler executes the link function, the injector will provide the necessary services and current scope, in this step it links the template to the scope creating a live two-way binding. In this step listening directives (ng-click) will setup listeners on the element and observing directives (ng-model, {{}}) setup watches on the scope.
-8. At this moment the view is initialized
-9. Model mutations in Angular world take place within he apply function. They can for instance occur by user interaction with the UI.
-10. At the end of each apply function a digest cycle is scheduled on the rootScope, all watched expression are checked for model mutations. If the model is mutated the watch function is executed. If this would lead to a new model mutation a new digest cycle is scheduled, until the model is stable.
-11. The browser re-renders the DOM.
+1. When the DOM and `<script src="angular.js"></script>` are loaded, [AngularJS searches for the `ng-app="app"` directive](https://docs.angularjs.org/guide/bootstrap).
+2. AngularJS then loads the `"app"` [module](https://docs.angularjs.org/guide/module). Loading of modules happens in two consecutive phases: `config` and `run`. Before the `config` phase of the `"app"` module is done, the `config` phase of the modules it depends on is done. The same is true for the `run` phase.
+  1. `angular.module('app', []).config((injectables) => {...})`  
+  In the `config` phase the angular app is totally configured. All [components](https://docs.angularjs.org/guide/providers) are registered with the [`injector`](https://docs.angularjs.org/guide/di). In the `config` phase only constants and providers can be injected. This is to avoid services are instantiated before they are fully configured. At the end of the `config` phase the `injector` is fully configured and ready for use.
+    1. registration of `specialized objects`: [controllers](https://docs.angularjs.org/guide/controller) (constructor), [directives](https://docs.angularjs.org/guide/directive) (factory), [filters](https://docs.angularjs.org/guide/filter) (factory), [animations](https://docs.angularjs.org/guide/animations) (factory)
+    2. registration of `services`: values, constants, [factories (factory), services (constructor)](https://docs.angularjs.org/guide/services), providers
+  2. `angular.module('app', []).run((injectables) => {...})`  
+  The `run` phase can be used to kick-start the application, e.g. registering some general event listeners. In he `run` phase services, values and constants can be injected. No providers can be injected to avoid further configuration of the system during runtime.
+3. The [template](https://docs.angularjs.org/guide/templates) which contains the `ng-app` directive is [compiled](https://docs.angularjs.org/guide/compiler) using `$compile` service and `$rootScope`.
+  1. `compile`  
+  The `$compile` service will parse the template and register for each element which directives need to be applied. Next the directives are sorted by priority. Then each directives `compile` function is executed. The actual compilation of the directive only happens the first time the `compile` function is called. The result is a `link` function for each directive.
+  2. `link`  
+  The `$compile` service links the template with the scope creating the [two-way data-binding](https://docs.angularjs.org/guide/databinding) by execution the `link` functions. The `injector` will provide the necessary services, current scope or create controllers, filters, ... In this step listening directives such as `ng-click` will set up listeners on the element and observing directives such as `ng-model` or `{{model}}` set up `watches` on the scope. At this point the view is initialized.
+4. When the user changes the values on the model or when values are changed within the controller, the view needs to be updated to represent these [model mutations](https://docs.angularjs.org/guide/scope).
+  1. For mutation to be seen by AngularJS these mutations need to happen within the `$apply` function. If a mutation is done from outside angular-world it is important to call this function to notify AngularJS the model could have changed.
+  2. At the of `$apply` a `digest cycle` is scheduled on `$rootScope`. All `watched` [expressions and functions](https://docs.angularjs.org/guide/expression) are checked for model mutations. If the model is mutated the `watch` listener is executed. It is possible his leads to another model mutation. The `digest cycle` continues until the model is stable.
+  3. The browser re-renders the DOM.
 
 ## Links
 * [AngularJS](https://angularjs.org/)
