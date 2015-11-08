@@ -9,6 +9,7 @@
 ## CSS
 * [Less](http://lesscss.org/)
 * [Sass](http://sass-lang.com/)
+* [Animations](http://docs.webplatform.org/wiki/css/properties/animations)
 
 ## AngularJS
 * [AngularJS](https://angularjs.org/)
@@ -38,6 +39,7 @@
 * [Karma](http://karma-runner.github.io/0.13/index.html)
 * [Jasmine](http://jasmine.github.io/)
 * [Protractor](https://angular.github.io/protractor/#/)
+* [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
 
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
