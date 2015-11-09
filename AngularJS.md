@@ -20,6 +20,8 @@ A good way to get to know AngularJS is to read the [introduction](https://docs.a
   2. At the of `$apply` a `digest cycle` is scheduled on `$rootScope`. All `watched` [expressions and functions](https://docs.angularjs.org/guide/expression) are checked for model mutations. If the model is mutated the `watch` listener is executed. It is possible his leads to another model mutation. The `digest cycle` continues until the model is stable.
   3. The browser re-renders the DOM.
 
+## [AngularJS Style Guide (John Papa)](https://github.com/johnpapa/angular-styleguide)
+
 ## AngularJS and ES2015
 * [Modules, Inheritance in AngularJS 1.x (thoughtram)](http://blog.thoughtram.io/angularjs/es6/2015/01/23/exploring-angular-1.3-using-es6.html)
 * [ES2015 Controllers, services and directives in AngularJS 1.x](http://www.sitepoint.com/writing-angularjs-apps-using-es6/)

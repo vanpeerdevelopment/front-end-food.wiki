@@ -97,7 +97,7 @@ List global packages that can be updated
 * `npm outdated -g {package}`  
 List possible updates for global package
 
-## Sites
+## Links
 * [Docs](https://docs.npmjs.com/)
 * [The npm blog](http://blog.npmjs.org)
 * [Installation](http://www.sitepoint.com/beginners-guide-node-package-manager/)
