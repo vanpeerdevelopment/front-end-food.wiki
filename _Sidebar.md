@@ -7,7 +7,7 @@
   2. [Node.js](https://github.com/vanpeerdevelopment/front-end-food/wiki/Node.js)
   3. [npm](https://github.com/vanpeerdevelopment/front-end-food/wiki/npm)
   4. [gulp](https://github.com/vanpeerdevelopment/front-end-food/wiki/gulp)
-  5. [Bower](http://bower.io/)
+  5. [Bower](https://github.com/vanpeerdevelopment/front-end-food/wiki/Bower)
   6. [AngularJS](https://github.com/vanpeerdevelopment/front-end-food/wiki/AngularJS)
 3. [GitHub Integrations](https://github.com/integrations)
   1. [Travis CI](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI)
