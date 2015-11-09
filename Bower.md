@@ -1,5 +1,9 @@
 [Bower](http://bower.io/) is created by Twitter and released in 2012 as part of [Twitter's open source effort](https://engineering.twitter.com/opensource). Bower is as a package manager for the web, it helps you manage all dependencies of your front-end web application. These dependencies are saved in the `bower.json` file. By default Bower will install these dependencies in the `./bower_components` folder when running `bower install`. How you use these dependencies is up to you. They can manually be added to `index.html` or some kind of [task runner can do something with them](http://bower.io/docs/tools/). A list of available packages can be found [here](http://bower.io/search/).
 
+## Bower vs. npm
+The big difference between Bower and npm is the way they handle transitive dependencies. Npm installs a dependency together with all its transitive dependencies. Each dependency can have its own version of a certain transitive dependency. Bower just installs the dependency, not the transitive dependencies. Installing transitive dependencies and choosing the one version to be used is up to the developer.
+The way npm installs dependencies is great if space and latency is no issue, e.g. for developer tools such as gulp, grunt,... For the front-end this doesn't really work well, imagine loading 4 different versions of jQuery on a website. Bower is optimized for the front-end, requiring only one version for each package, reducing page load to a minimum.
+
 ## Installation
 `npm install -g bower`
 
@@ -17,10 +21,6 @@ Bower can be configured in different places. An overview of all possible configu
 4. `.bowerrc` higher in the directory tree
 5. `.bowerrc` in user's home folder
 6. `.bowerrc` in global folder
-
-## Bower vs. npm
-The big difference between Bower and npm is the way they handle transitive dependencies. Npm installs a dependency together with all its transitive dependencies. Each dependency can have its own version of a certain transitive dependency. Bower just installs the dependency, not the transitive dependencies. Installing transitive dependencies and choosing the one version to be used is up to the developer.
-The way npm installs dependencies is great if space and latency is no issue, e.g. for developer tools such as gulp, grunt,... For the front-end this doesn't really work well, imagine loading 4 different versions of jQuery on a website. Bower is optimized for the front-end, requiring only one version for each package, reducing page load to a minimum.
 
 ## [Commands](http://bower.io/docs/api/)
 * `bower init`  
