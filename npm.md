@@ -49,7 +49,7 @@ Configuration parameters for npm can be defined on different places (listed high
 ## Cache
 When a version of a package is downloaded it will be cached in `~/.npm`. If the same version of the package is installed again the package will be retrieved from the cache. Over time the cache might get quite large, clearing it with `npm cache clean` occasionally might be useful.
 
-## Shortcuts
+## Commands
 
 * `npm search {package}`: search a package
 
