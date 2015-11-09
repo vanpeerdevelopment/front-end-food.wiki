@@ -12,7 +12,6 @@
 * [Animations](http://docs.webplatform.org/wiki/css/properties/animations)
 
 ## AngularJS
-* [Styleguide - Directory Structure](https://github.com/johnpapa/angular-styleguide)
 * [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)
 * [Thoughtram](http://blog.thoughtram.io/)
 * [Bootstrap angular](https://angular-ui.github.io/bootstrap/)
@@ -20,7 +19,6 @@
 * [Angular 2](https://angular.io)
 
 ## Tools
-* [Bower](http://bower.io/)
 * [Yeoman](http://yeoman.io/)
 
 ## Lint
