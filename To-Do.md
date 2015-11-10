@@ -22,11 +22,14 @@
 * [JSLint](http://www.jslint.com/)
 * [JSHint](http://jshint.com/)
 * [EsLint](http://eslint.org/)
+* [JSCS](http://jscs.info/)
 * [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
 
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)
+* [Mocha](https://mochajs.org/)
 * [Jasmine](http://jasmine.github.io/)
+* [Stubbing and Spying](http://sinonjs.org/)
 * [Protractor](https://angular.github.io/protractor/#/)
 * [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
 

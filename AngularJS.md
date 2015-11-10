@@ -21,6 +21,7 @@ A good way to get to know AngularJS is to read the [introduction](https://docs.a
   3. The browser re-renders the DOM.
 
 ## [AngularJS Style Guide (John Papa)](https://github.com/johnpapa/angular-styleguide)
+John Papa's AngularJS style guide is a very good source with best practices and guidelines concerning AngularJS. It is supported by the AngularJS team. An example project following he principles in the style guide can be found [here](https://github.com/johnpapa/ng-demos/tree/master/modular). 
 
 ## AngularJS and ES2015
 * [Modules, Inheritance in AngularJS 1.x (thoughtram)](http://blog.thoughtram.io/angularjs/es6/2015/01/23/exploring-angular-1.3-using-es6.html)
