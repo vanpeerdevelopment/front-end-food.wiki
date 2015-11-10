@@ -49,35 +49,96 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
   1. package.json: `"babel": { "presets": ["es2015"] }`  
   2. .babelrc: `{ "presets": ["es2015"] }`
 
+## [del](https://www.npmjs.com/package/del) and [run-sequence](https://www.npmjs.com/package/run-sequence)
+Before starting the gulp build task it is a good idea to first clean the `dist` output directory. This can be done using the [`del` plug-in](https://www.npmjs.com/package/del). The `del` function support the use of `globs` and returns a promise which it will resolve upon completion.
+
+``` js
+import gulp from 'gulp';
+import del from 'del';
+
+gulp.task('clean', () => {
+    return del('dist/');
+})
+```
+
+Cleaning the `dist` folder before running the build task is not possible the way shown below, because all dependent tasks will run in parallel.
+
+``` js
+import gulp from 'gulp';
+
+gulp.task('clean', ...)
+gulp.task('build', ...)
+
+gulp.task('default', ['clean', 'build'])
+```
+
+What is needed here is a way of running the tasks sequentially. We could try to define the `clean` task as a dependency and then start the `build` task, but there is no good way to start another task within a task function.
+
+``` js
+import gulp from 'gulp';
+
+gulp.task('clean', ...)
+gulp.task('build', ...)
+
+gulp.task('default', ['clean'], () => {
+	// start build task
+})
+```
+
+[Gulp 4](https://github.com/gulpjs/gulp/blob/4.0/CHANGELOG.md) will get rid of the dependencies in the task definition and support the separate definition of composing serial and parallel tasks. But [until then](https://github.com/gulpjs/gulp/issues/426#issuecomment-41208360) we can use the [`run-sequence` plug-in](https://www.npmjs.com/package/run-sequence).
+
+``` js
+import gulp from 'gulp';
+import del from 'del';
+import runSequence from 'run-sequence';
+
+gulp.task('clean', () => {
+    return del('dist/');
+})
+
+gulp.task('build', [...])
+
+gulp.task('default', (callback) => {
+    runSequence('clean', 'build', callback);
+});
+```
+
+## [main-bower-files](https://www.npmjs.com/package/main-bower-files)
+The `main-bower-files` plug-in will read the `bower.json` file, go through the dependencies and collect all main assets defined for each package. By default it will [ignore `devDependencies`](https://www.npmjs.com/package/main-bower-files#includedev). Interesting options are [`checkExistence`](https://www.npmjs.com/package/main-bower-files#checkexistence), when set to true the plug-in will fail when a main file can not be found The [`filter`](https://www.npmjs.com/package/main-bower-files#filter) option allows you to filter e.g. based on file extension.
+
 ## [gulp-gh-pages](https://www.npmjs.com/package/gulp-gh-pages)
 gulp-gh-pages is a gulp plug-in that makes it possible to publish your static web pages to [GitHub pages](https://pages.github.com/) just by running a simple gulp task.  
 
 ### Configuration
 First [create](https://help.github.com/articles/creating-project-pages-manually/) an orphan `gh-pages` branch for your project. Next install `gulp-gh-pages` and save it in your dev dependencies `npm install -D gulp-gh-pages`. Then define a deploy task in the `gulpfile`.
 
-	import gulp from 'gulp';
-	import ghPages from 'gulp-gh-pages';
+``` js
+import gulp from 'gulp';
+import ghPages from 'gulp-gh-pages';
 
-	gulp.task("deploy", () => {
-	    return gulp
-        	.src('./dist/**/*')
-        	.pipe(ghPages());
-	})
+gulp.task("deploy", () => {
+    return gulp
+       	.src('./dist/**/*')
+       	.pipe(ghPages());
+})
+```
 
 This is all you need to configure to publish the `dist` folder to GitHub pages with `gulp deploy`. The `gulp-gh-pages` plugin will do the work for you.
 
 ### Travis Integration
 To make it possible to push the web pages to GitHub pages after each successful build on Travis, you need to pass some sort of credentials to Travis to be able to push to the gh-pages branch. It is best to generate an access token to your account for this in your GitHub settings. Encrypt it using the travis gem and put it in the travis environment variables. After a successful build configure the user name and email of the GitHub account you created the access token for. Also configure a [file store credential helper](https://git-scm.com/docs/git-credential-store) where git can search for credentials when `gulp-gh-pages` pushes. Store the user name and access token in there. It is important to configure these settings globally. It is not possible to do this on a project level because `gulp-gh-pages` will checkout the `gh-pages` branch later. Last but not least start the deploy task.
 
-	env:
-    	- secure: "travis_encrypt(DEPLOY_TOKEN=access_token)"
-    
-    after_success:
-    	- git config --global user.name "user_name"
-	    - git config --global user.email "user_email"
-	    - git config --global credential.helper "store --file=${TRAVIS_BUILD_DIR}/.git-credentials"
-	    - echo "https://user_name:${DEPLOY_TOKEN}@github.com" > ${TRAVIS_BUILD_DIR}/.git-credentials
-    	- gulp deploy
+``` yml
+env:
+   	- secure: "travis_encrypt(DEPLOY_TOKEN=access_token)"
+   
+after_success:
+   	- git config --global user.name "user_name"
+    - git config --global user.email "user_email"
+    - git config --global credential.helper "store --file=${TRAVIS_BUILD_DIR}/.git-credentials"
+    - echo "https://user_name:${DEPLOY_TOKEN}@github.com" > ${TRAVIS_BUILD_DIR}/.git-credentials
+   	- gulp deploy
+```
 
 ### Links
 * [About custom domains for GitHub Pages](https://help.github.com/articles/about-custom-domains-for-github-pages-sites/)
