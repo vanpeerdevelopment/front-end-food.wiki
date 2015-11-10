@@ -18,9 +18,6 @@
 * [Angular Material Design](https://material.angularjs.org/)
 * [Angular 2](https://angular.io)
 
-## Tools
-* [Yeoman](http://yeoman.io/)
-
 ## Lint
 * [JSLint](http://www.jslint.com/)
 * [JSHint](http://jshint.com/)
