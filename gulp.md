@@ -106,6 +106,42 @@ gulp.task('default', (callback) => {
 ## [main-bower-files](https://www.npmjs.com/package/main-bower-files)
 The `main-bower-files` plug-in will read the `bower.json` file, go through the dependencies and collect all main assets defined for each package. By default it will [ignore `devDependencies`](https://www.npmjs.com/package/main-bower-files#includedev). Interesting options are [`checkExistence`](https://www.npmjs.com/package/main-bower-files#checkexistence), when set to true the plug-in will fail when a main file can not be found The [`filter`](https://www.npmjs.com/package/main-bower-files#filter) option allows you to filter e.g. based on file extension.
 
+## [browser-sync](https://www.npmjs.com/package/browser-sync)
+While developing it is very handy to have a local web server available where you can immediately see the changes you're making. [`gulp-connect`](https://www.npmjs.com/package/gulp-connect) and [`gulp-webserver`](https://www.npmjs.com/package/gulp-webserver) are examples of gulp plug-ins which provide this functionality. After searching a bit more I came across a [gulp recipe](https://github.com/gulpjs/gulp/blob/master/docs/recipes/server-with-livereload-and-css-injection.md) making use of [BrowserSync](http://www.browsersync.io/). It's not just a regular web server that can serve and reload your static files. BrowserSync starts a server that is accessible by all devices on the network. When accessing the content on multiple devices it is even capable of syncing clicks, scrolls and user input. BrowserSync can also simulate slow networks. All it needs is a `<body>` element in your `index.html` because it will inject a script at the end of the `<body>` element to add all these cool features.
+
+An overview of the API can be found [here](http://www.browsersync.io/docs/api/). The [`create`](http://www.browsersync.io/docs/api/#api-create) method lets you create a BrowserSync instance with a certain name, which can be started by calling [`init`](http://www.browsersync.io/docs/api/#api-init) with an options element. When invoking [`reload`](http://www.browsersync.io/docs/api/#api-reload) on the instance, depending on the argument, the entire instance or some content will be reloaded. [`stream`](http://www.browsersync.io/docs/api/#api-stream) can be used to inject new content such as css into the web page without reloading it. A list of all available options can be found [here](http://www.browsersync.io/docs/options/). The [`server`](http://www.browsersync.io/docs/options/#option-server) option can be used to indicate the root of the content.
+
+No separate [gulp](http://www.browsersync.io/docs/gulp/) plug-in exists for BrowserSync because you can simple use the API. The following example has a `dev` task which will `build` the application by moving all content from `src/app` to the `dist` folder. A watch will be added, if something in the `src/app` folder changes `build` will be executed again and when it is done the BrowserSync instance will be reloaded. `dev` will also start the `serve` task which will start the BrowserSync server in the `dist` folder.
+
+``` js
+import gulp from 'gulp';
+import browserSync from 'browser-sync';
+
+let browserSyncServer = browserSync.create('name');
+
+gulp.task('dev', ['build', 'watch', 'serve'])
+
+gulp.task('build', () => {
+    return gulp
+        .src('src/app/**/*')
+        .pipe(gulp.dest('dist/'));
+})
+
+gulp.task('watch', () => {
+    gulp.watch('src/app/**/*', ['watch:build']);
+})
+
+gulp.task('watch:build', ['build'], browserSyncServer.reload)
+
+gulp.task('serve', () => {
+    browserSyncServer.init({
+        server: {
+            baseDir: 'dist/'
+        }
+    });
+})
+```
+
 ## [gulp-gh-pages](https://www.npmjs.com/package/gulp-gh-pages)
 gulp-gh-pages is a gulp plug-in that makes it possible to publish your static web pages to [GitHub pages](https://pages.github.com/) just by running a simple gulp task.  
 
