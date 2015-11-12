@@ -124,6 +124,19 @@ When the auto save package is enabled it will automatically save files when modi
 ### [AngularJS](https://packagecontrol.io/packages/AngularJS)
 The AngularJS package will add auto-completion for all Angular keywords as well as for custom directives and components. The shortcut `WIN + CTRL + L` allows you to search for the file containing the definition of a component. 
 
+### [SublimeLinter](https://packagecontrol.io/packages/SublimeLinter)
+SublimeLinter is a linting framework for SublimeText 3. It doesn't contain any linter itself. These can be installed separately.
+#### [SublimeLinter-eslint](https://packagecontrol.io/packages/SublimeLinter-contrib-eslint)
+Make sure `eslint` is installed globally or locally using npm. If linting does not seem to work open the console using `CTRL + ²` to check for error messages. If Sublime can not find eslint on the path. Add the following to the user's SublimeLinter settings.
+
+``` json
+{
+	"paths": {
+		"linux": ["~/.npm_global/bin"]
+	}
+}
+```
+
 ## Tips
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
