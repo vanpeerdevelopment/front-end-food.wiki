@@ -24,6 +24,7 @@
 * [Bootstrap angular](https://angular-ui.github.io/bootstrap/)
 * [Angular Material Design](https://material.angularjs.org/)
 * [Angular 2](https://angular.io)
+* Post angulerNewRouter setup
 
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)

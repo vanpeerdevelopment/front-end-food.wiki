@@ -103,6 +103,21 @@ gulp.task('default', (callback) => {
 });
 ```
 
+## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
+`gulp-eslint` lets you lint your JavaScript code as part of your build. All JavaScript source code is piped through the `eslint` function. This way it will use the `.eslintrc` configuration file(s) of the project. Then the results are formatted using the default `eslint` formatter and sent to the `gulp` log. `eslint.failAfterError()` lets the build fail when a lint error occurred after linting all files. If you want faster feedback it is also possible to let the build fail after the first lint error with `eslint.failOnError()`.
+
+``` js
+import gulp from 'gulp';
+import eslint from 'gulp-eslint';
+
+gulp.task('lint', () => {
+    return gulp.src('src/app/**/*.js')
+        .pipe(eslint())
+        .pipe(eslint.format())
+        .pipe(eslint.failAfterError());
+})
+```
+
 ## [main-bower-files](https://www.npmjs.com/package/main-bower-files)
 The `main-bower-files` plug-in will read the `bower.json` file, go through the dependencies and collect all main assets defined for each package. By default it will [ignore `devDependencies`](https://www.npmjs.com/package/main-bower-files#includedev). Interesting options are [`checkExistence`](https://www.npmjs.com/package/main-bower-files#checkexistence), when set to true the plug-in will fail when a main file can not be found The [`filter`](https://www.npmjs.com/package/main-bower-files#filter) option allows you to filter e.g. based on file extension.
 
