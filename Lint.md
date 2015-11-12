@@ -9,6 +9,7 @@ All globals used in the JavaScript file can be listed in a globals directive to 
 * `/* jslint es6, maxerr: 10, ... */`  
 The jslint directive can be used to enable some options such as `es6` or the relax some rules.
 
+
 ## [JSHint](http://jshint.com/)
 JSHint is similar to JSLint in purpose but is much more configurable. You can easily adjust it to your coding guidelines and environment. Options are passed to JSHint as `json` file or as `json` object. This can be done in several ways, hereunder ordered by priority.
 
@@ -20,8 +21,143 @@ JSHint is similar to JSLint in purpose but is much more configurable. You can ea
 Three different kinds of JSHint options exists. The first kind are [enforcing options](http://jshint.com/docs/options/#enforcing-options), when enabled JSHint will produce more warnings than default. The second kind are [relaxing options](http://jshint.com/docs/options/#relaxing-options), when enabled JSHint will produce less warnings than default. The last sort are [environment options](http://jshint.com/docs/options/#environments). The environment options are helpers to inform JSHint of a predefined set of allowed globals. At last it is also possible to add JSHint [directives](http://jshint.com/docs/) directly in files to enable certain options. This can be done by adding comments.
 
 [ES2015](http://jshint.com/blog/new-lang-features/) will only be supported when all language expression proposals are ate stage 2.
-## [EsLint](http://eslint.org/)
+
+
+## [ESLint](http://eslint.org/)
+ESLint is both a linter and a style checker. It differs from JSLint and JSHint in its configurability. Every rule is completely pluggable and can be turned off or on, set to a warning or error. The default rules are written just like any other plug-in rule is. Next to the default rules you can easily load these plug-in rules too. ESLint even provides the possibility to [write your own rules](http://eslint.org/docs/developer-guide/working-with-rules).
+
+### Installation
+`npm install -g eslint`
+
+### [Project Setup](http://eslint.org/docs/user-guide/getting-started)
+Run `eslint --init` in the root of the project folder. ESLint will ask you a couple of questions about your project to generate an `.eslintrc` file. The generated file will look similar to the following JSON. Some rules and environments are configured with values you provided during `eslint --init`. The `.eslintrc` file is extending `eslint:recommended`. This means all recommended rules are enabled and will generate errors when violated.
+
+``` json
+{
+    "rules": {
+        "indent": [2, "tab"],
+        "quotes": [2, "double"],
+        "linebreak-style": [2, "unix"],
+        "semi": [2, "always"]
+    },
+    "env": {
+        "es6": true,
+        "browser": true
+    },
+    "extends": "eslint:recommended"
+}
+```
+
+### [.eslintrc](http://eslint.org/docs/user-guide/configuring)
+#### [ecmaFeatures](http://eslint.org/docs/user-guide/configuring#specifying-language-options)
+By default ESLint supports ECMAScript 5. To enable features of ECMAScript 6 or JSX add the `ecmaScript` object with a set of features to the `.eslintrc` file. Setting these language options helps ESLint determine what is a parsing error.
+
+``` json
+{
+	"ecmaFeatures": {
+        "arrowFunctions": true,
+        "classes": true
+    }	
+}
+```
+
+#### [Parser](http://eslint.org/docs/user-guide/configuring#specifying-parser)
+It is possible to configure the parser which will parse your JavaScript files and transform them into an AST for ESLint. Make sure you've got the parse installed as `npm` module. You can for instance use the babel parser.
+
+``` json
+{
+	"parser": "babel-eslint"
+}
+```
+
+#### [Environment](http://eslint.org/docs/user-guide/configuring#specifying-environments)
+By defining in which your environment your application works, ESLint will allow a predefined set of globals. For testing it might be interesting to create a separate `.eslintrc` file which inherits from the project file but which enables the `jasmine`, `mocha` or `protractor` environment to make the testing globals available. There is is also an `es6` environment which will enable all ECMAScript 6 features except modules so you don't have to enable them all using `ecmaFeatures`.
+
+``` json
+{
+	"env": {
+		"es6": true
+	}
+}
+```
+
+#### [Globals](http://eslint.org/docs/user-guide/configuring#specifying-globals)
+To avoid triggering the [`undef`](http://eslint.org/docs/rules/no-undef) rule when using global variables, you need to specify which globals are allowed. Setting `$` to `false` means the global can be used but not overwritten. Setting `d3` to `true` means the global can be used and overwritten.
+
+``` json
+{
+	"globals": {
+		"$": false,
+		"d3": true
+	}
+}
+```
+
+#### [Plug-ins](http://eslint.org/docs/user-guide/configuring#configuring-plugins)
+Extra rules can be defined in plug-ins. To be able to use a plug-in make sure it is installed using `npm`. [eslint-plugin-angular](https://github.com/Gillespie59/eslint-plugin-angular) adds a set of rules concerning angular.
+
+``` json
+{
+	"plugins": {
+		"angular"
+	}
+}
+```
+
+#### [Rules](http://eslint.org/docs/user-guide/configuring#configuring-rules)
+All bundled and custom [rules](http://eslint.org/docs/rules/) can be configured. You can configure whether a rule is switched on (`1`, `2`) or off (`0`), whether it generates warnings (`1`) or errors (`2`) and its options. Plug-in rules should be prefixed with `plugin-name/`.
+
+``` json
+{
+	"rules": {
+		"eqeqeq": 0,
+		"curly": 2,
+		"quotes": [1, "double"],
+		"angular/controller-as": 2
+	}
+}
+```
+
+#### [Extending](http://eslint.org/docs/user-guide/configuring#extending-configuration-files)
+It is possible to extend one ore more configuration files somewhere on the file system. 
+
+``` json
+{
+	"extends": "./path/to/config/.eslintrc"
+}
+```
+
+Besides this you can also extend a configuration which is installed using `npm`, e.g. [eslint-config-angular](https://github.com/dustinspecker/eslint-config-angular).
+
+``` json
+{
+	"extends": "angular"
+}
+```
+
+### [.eslintignore](http://eslint.org/docs/user-guide/configuring#ignoring-files-and-directories)
+In your project's root folder you can add a `.eslintignore` file. This is a plain text file where each line is a glob pattern which should be ignored.
+
+### [Configuration](http://eslint.org/docs/user-guide/configuring#using-configuration-files)
+Place `"root": true` in your project root `.eslintrc` file to avoid searching in higher directories for configuration files. Multiple configuration files will be combined to the configuration applicable to a file in a certain directory. This is the complete list of possible configurations from highest to lowest priority.
+
+1. Inline configuration
+  1. `/* eslint-disable */`, `/* eslint-enable */` and `// eslint-disable-line`
+  2. `/* global */`
+  3. `/* eslint <rulename:> <level, options> */`
+  4. `/* eslint-env */`
+2. Command line options
+  1. `--global`
+  2. `--rule`
+  3. `--env`
+  4. `-c`, `--config`
+3. Project-level
+  1. `.eslintrc` in same directory as file
+  2. `package.json` in same directory as file
+  3. `.eslintrc` and `package.json` files in ancestor directories until `"root": true` is encountered or root is reached
+  4. If 1 to 3 are not available `~/.eslintrc`
 
 ## [JSCS](http://jscs.info/)
- 
+
 ## [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
+[John Resig about strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/)
