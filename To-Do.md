@@ -18,13 +18,6 @@
 * [Angular Material Design](https://material.angularjs.org/)
 * [Angular 2](https://angular.io)
 
-## Lint
-* [JSLint](http://www.jslint.com/)
-* [JSHint](http://jshint.com/)
-* [EsLint](http://eslint.org/)
-* [JSCS](http://jscs.info/)
-* [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
-
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)
 * [Mocha](https://mochajs.org/)
