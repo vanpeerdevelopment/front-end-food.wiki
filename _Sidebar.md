@@ -9,7 +9,7 @@
   4. [Bower](https://github.com/vanpeerdevelopment/front-end-food/wiki/Bower)
   5. [gulp](https://github.com/vanpeerdevelopment/front-end-food/wiki/gulp)
   6. [AngularJS](https://github.com/vanpeerdevelopment/front-end-food/wiki/AngularJS)
-  7. [Lint](https://github.com/vanpeerdevelopment/front-end-food/wiki/Lint)
+  7. [Linting and Style Checking](https://github.com/vanpeerdevelopment/front-end-food/wiki/Linting-and-Style-Checking)
 3. [GitHub Integrations](https://github.com/integrations)
   1. [Travis CI](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI)
   2. [Dependency Management](https://github.com/vanpeerdevelopment/front-end-food/wiki/Dependency-Management)
