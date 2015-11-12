@@ -121,6 +121,9 @@ When the auto save package is enabled it will automatically save files when modi
 	  "auto_save_delay_in_seconds": 5
 	}
 
+### [AngularJS](https://packagecontrol.io/packages/AngularJS)
+The AngularJS package will add auto-completion for all Angular keywords as well as for custom directives and components. The shortcut `WIN + CTRL + L` allows you to jump to the file containing the definition of the component the cursor is on. 
+
 ## Tips
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
@@ -133,6 +136,7 @@ An overview of the default key bindings can be found in `Preferences: Key Bindin
 * `CTRL + SHIFT + P`: open command palette to search for certain functionality
 * `CTRL + K, CTRL + B`: toggle side panel
 * `CTRL + SHIFT + H`: Prettify HTML, CSS, JavaScript or JSON file (HTML-CSS-JS Prettify)
+* `WIN + CTRL + L`: go to angular definition
 
 ### User
 `ALT + M`: show markdown preview
