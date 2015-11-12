@@ -122,7 +122,7 @@ When the auto save package is enabled it will automatically save files when modi
 	}
 
 ### [AngularJS](https://packagecontrol.io/packages/AngularJS)
-The AngularJS package will add auto-completion for all Angular keywords as well as for custom directives and components. The shortcut `WIN + CTRL + L` allows you to jump to the file containing the definition of the component the cursor is on. 
+The AngularJS package will add auto-completion for all Angular keywords as well as for custom directives and components. The shortcut `WIN + CTRL + L` allows you to search for the file containing the definition of a component. 
 
 ## Tips
 ### Multiple Folder Project
