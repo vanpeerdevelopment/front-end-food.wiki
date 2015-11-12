@@ -121,6 +121,19 @@ gulp.task('lint', () => {
 ## [main-bower-files](https://www.npmjs.com/package/main-bower-files)
 The `main-bower-files` plug-in will read the `bower.json` file, go through the dependencies and collect all main assets defined for each package. By default it will [ignore `devDependencies`](https://www.npmjs.com/package/main-bower-files#includedev). Interesting options are [`checkExistence`](https://www.npmjs.com/package/main-bower-files#checkexistence), when set to true the plug-in will fail when a main file can not be found The [`filter`](https://www.npmjs.com/package/main-bower-files#filter) option allows you to filter e.g. based on file extension.
 
+``` js
+import gulp from 'gulp';
+import mainBowerFiles from 'main-bower-files';
+
+gulp.task('build:bower', () => {
+    return gulp
+        .src(mainBowerFiles({
+            checkExistence: true
+        }))
+        .pipe(gulp.dest('dist/vendor/'));
+})
+```
+
 ## [browser-sync](https://www.npmjs.com/package/browser-sync)
 While developing it is very handy to have a local web server available where you can immediately see the changes you're making. [`gulp-connect`](https://www.npmjs.com/package/gulp-connect) and [`gulp-webserver`](https://www.npmjs.com/package/gulp-webserver) are examples of gulp plug-ins which provide this functionality. After searching a bit more I came across a [gulp recipe](https://github.com/gulpjs/gulp/blob/master/docs/recipes/server-with-livereload-and-css-injection.md) making use of [BrowserSync](http://www.browsersync.io/). It's not just a regular web server that can serve and reload your static files. BrowserSync starts a server that is accessible by all devices on the network. When accessing the content on multiple devices it is even capable of syncing clicks, scrolls and user input. BrowserSync can also simulate slow networks. All it needs is a `<body>` element in your `index.html` because it will inject a script at the end of the `<body>` element to add all these cool features.
 
