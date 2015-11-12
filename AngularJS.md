@@ -23,7 +23,7 @@ A good way to get to know AngularJS is to read the [introduction](https://docs.a
 ## [AngularJS Style Guide (John Papa)](https://github.com/johnpapa/angular-styleguide)
 John Papa's AngularJS style guide is a very good source with best practices and guidelines concerning AngularJS. It is supported by the AngularJS team. An example project following he principles in the style guide can be found [here](https://github.com/johnpapa/ng-demos/tree/master/modular). 
 
-## [ngNewRouter](http://angular.github.io/router/)
+## Routing
 Several AngularJS modules exist which can be used to implement routing in your AngularJS app:
 * [`ngRoute`](https://docs.angularjs.org/api/ngRoute)  
 `ngRoute` is an Angular module providing [basic routing](http://blog.thoughtram.io/angularjs/2015/02/19/futuristic-routing-in-angular.html#the-routing-we-know). In the `config` phase of your app the `$routeProvider` is configured. For each url a template and controller are defined which need to be loaded when navigating to the url. The `ng-view` directive is used in `index.html` to indicate where the template needs to be loaded. It is possible to have parameters in urls such as `person/:personId`, these are accessible in the controller using the `$routeParams` service. It is also possible to resolve dependencies before the controller is loaded in the `resolve` property,  e.g. fetching a person from the backend. These dependencies can then be injected in the controller.
