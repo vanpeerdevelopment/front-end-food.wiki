@@ -1,4 +1,17 @@
-A linter will indicate the usage of certain features in a programming language which could lead to bugs or issues. For JavaScript there are several different linters available.
+Style checking and linting tools can help you maintain a consistent code base and warn you for certain bad practices which could lead to bugs. Style checkers focus more on enforcing a style guide, whereas linters will indicate the usage of certain features in a programming language which could lead to bugs or issues.
+
+
+## [JSCS](http://jscs.info/)
+JSCS is a style checking tool which you can use to enforce your style guide. To configure your style guide you can configure a whole lot of [rules](http://jscs.info/rules) or make use of a [preset](http://jscs.info/overview#presets). A preset preconfigures the rules according to a certain style guide, e.g. [google's style guide](https://google.github.io/styleguide/javascriptguide.xml). You can override some of the preset rules if you want to diverge from the standard. Configuration options are passed to JSCS using a `json` file or object. This can be done in following ways ordered by priority.
+
+1. `jscs --config ../path/to/config.json`
+2. `jscsConfig` attribute in `package.json`
+3. `.jscsrc` or `.jscs.json` in file directory or ancestor
+
+Interesting [options](http://jscs.info/overview#options) are [presets](http://jscs.info/overview#preset), [excludeFiles](http://jscs.info/overview#excludefiles), [fileExtensions](http://jscs.info/overview#fileextensions), [esnext](http://jscs.info/overview#esnext). With this last option it is possible to check ES2015 files. Any code that is valid according to the babel parser can be processed.
+
+Sometimes some (or all) rules are [not applicable](http://jscs.info/overview#error-suppression) or necessary. If a rule is never applicable you can omit it from your configuration file or explicitly set it to false. It is also possible to enable or disable some rules for specific parts of a certain file. This can be done using a combination of following comments: `// jscs: enable <rule, rule, ...>`, `// jscs: disable <rule rule ...>`, `// jscs:ignore <rule rule ...>`.
+
 
 ## [JSLint](http://www.jslint.com/)
 Douglas Crockford described in his book [JavaScript: The Good Parts](http://www.amazon.com/exec/obidos/ASIN/0596517742/wrrrldwideweb) a safe and good subset of JavaScript. Many of the features that were added to make JavaScript easier are often a source of bugs and unclarity. Douglas Crockford created [JSLint](http://www.jslint.com/help.html#what), a syntax checker and validator, which will notify you when you're using JavaScipt features outside the 'good parts'.
@@ -157,16 +170,6 @@ Place `"root": true` in your project root `.eslintrc` file to avoid searching in
   3. `.eslintrc` and `package.json` files in ancestor directories until `"root": true` is encountered or root is reached
   4. If 1 to 3 are not available `~/.eslintrc`
 
-## [JSCS](http://jscs.info/)
-JSCS is a style checking tool which you can use to enforce your style guide. To configure your style guide you can configure a whole lot of [rules](http://jscs.info/rules) or make use of a [preset](http://jscs.info/overview#presets). A preset preconfigures the rules according to a certain style guide, e.g. [google's style guide](https://google.github.io/styleguide/javascriptguide.xml). You can override some of the preset rules if you want to diverge from the standard. Configuration options are passed to JSCS using a `json` file or object. This can be done in following ways ordered by priority.
-
-1. `jscs --config ../path/to/config.json`
-2. `jscsConfig` attribute in `package.json`
-3. `.jscsrc` or `.jscs.json` in file directory or ancestor
-
-Interesting [options](http://jscs.info/overview#options) are [presets](http://jscs.info/overview#preset), [excludeFiles](http://jscs.info/overview#excludefiles), [fileExtensions](http://jscs.info/overview#fileextensions), [esnext](http://jscs.info/overview#esnext). With this last option it is possible to check ES2015 files. Any code that is valid according to the babel parser can be processed.
-
-Sometimes some (or all) rules are [not applicable](http://jscs.info/overview#error-suppression) or necessary. If a rule is never applicable you can omit it from your configuration file or explicitly set it to false. It is also possible to enable or disable some rules for specific parts of a certain file. This can be done using a combination of following comments: `// jscs: enable <rule, rule, ...>`, `// jscs: disable <rule rule ...>`, `// jscs:ignore <rule rule ...>`.
 
 ## [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
 [John Resig about strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/)
