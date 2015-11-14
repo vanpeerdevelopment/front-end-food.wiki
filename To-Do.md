@@ -2,7 +2,6 @@
 1. ESLint
   1. Go over list of rules to check which to [enable](http://eslint.org/docs/rules/)
   2. Enable [angular rules](https://github.com/Gillespie59/eslint-plugin-angular)
-3. Strict Mode
 
 ## HTML
 * [Bootstrap](http://getbootstrap.com/)

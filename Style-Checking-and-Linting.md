@@ -13,6 +13,26 @@ Interesting [options](http://jscs.info/overview#options) are [presets](http://js
 Sometimes some (or all) rules are [not applicable](http://jscs.info/overview#error-suppression) or necessary. If a rule is never applicable you can omit it from your configuration file or explicitly set it to false. It is also possible to enable or disable some rules for specific parts of a certain file. This can be done using a combination of following comments: `// jscs: enable <rule, rule, ...>`, `// jscs: disable <rule rule ...>`, `// jscs:ignore <rule rule ...>`.
 
 
+## [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
+By enabling `strict mode` the browser will run scripts in a restricted variant of JavaScript. Strict mode has different semantics from normal code, e.g. throwing exceptions in some cases. Not all browsers support `strict mode` so it is important to know which browsers you have to support before relying on strict mode. Make sure to have a set of automated tests that you can run against the different browsers.
+`strict mode` can be [enabled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode#Invoking_strict_mode) for an entire script by placing `"use strict";` as first line of the script. Everything in the script will be executed in `strict mode`. Enabling it for entire scripts can lead to problems when different scripts are concatenated. It is better to enable `strict mode` for functions by putting `"use strict";` as first line in the function.
+Enabling `strict mode` will do the following things.
+
+1. [Convert mistakes into errors](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode#Converting_mistakes_into_errors)  
+  1. when creating a global variable
+  2. when an assignment silently fails
+  3. when deleting an undeletable property
+  4. when defining duplicate parameter names
+  5. when using octals
+2. Prohibit certain features to improve [compiler optimizations](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode#Simplifying_variable_uses)
+3. Increase [security](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode#Securing_JavaScript) by prohibiting certain features
+4. Prohibits syntax to be defined in [future versions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode#Paving_the_way_for_future_ECMAScript_versions)
+
+`strict mode` prohibits certain JavaScript features. Some of them can be detected by doing static code analysis. Many linters have rules that cover what `strict mode` does partially. This way the code doesn't get even to the browser because the build will fail.
+
+In ES2015 the body of a class declaration/expression will automatically be executed in `strict mode`. Most of the code I write is encapsulated in classes and exported as part of ES2015 modules. Because of this I don't explicitly use `strict mode` myself in scripts or functions.
+
+
 ## [JSLint](http://www.jslint.com/)
 Douglas Crockford described in his book [JavaScript: The Good Parts](http://www.amazon.com/exec/obidos/ASIN/0596517742/wrrrldwideweb) a safe and good subset of JavaScript. Many of the features that were added to make JavaScript easier are often a source of bugs and unclarity. Douglas Crockford created [JSLint](http://www.jslint.com/help.html#what), a syntax checker and validator, which will notify you when you're using JavaScipt features outside the 'good parts'.
 JSLint exists of a [fixed set of rules](http://www.jslint.com/help.html#global) which will be checked. When a file violates one of these rules you'll be notified which lines are violations. These set of rules is fixed and is not really configurable. If you don't agree or want to disable a certain rule, you're out of luck. 
@@ -169,7 +189,3 @@ Place `"root": true` in your project root `.eslintrc` file to avoid searching in
   2. `package.json` in same directory as file
   3. `.eslintrc` and `package.json` files in ancestor directories until `"root": true` is encountered or root is reached
   4. If 1 to 3 are not available `~/.eslintrc`
-
-
-## [Strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
-[John Resig about strict mode](http://ejohn.org/blog/ecmascript-5-strict-mode-json-and-more/)
