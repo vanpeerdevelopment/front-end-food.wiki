@@ -1,4 +1,4 @@
-[Travis CI](https://travis-ci.org/) is an online continuous integration service which makes it possible to automatically build, test and deploy your code every time you push to GitHub. It is totally free for open source projects. All you have to do is adding a `.travis.yml` file to your GitHub repository containing the build configuration for the project.
+[Travis CI](https://travis-ci.org/) is an online continuous integration service which makes it possible to automatically build, test and deploy your code every time you push to GitHub. It is totally free for open source projects. All you have to do is adding a `.travis.yml` file to your GitHub repository containing the build configuration for the project. [Codeship](https://codeship.com/documentation/languages/nodejs/) provides a similar service.
 
 ### [Getting Started](http://docs.travis-ci.com/user/getting-started/)
 1. Sign in to Travis CI with your GitHub account and accept the GitHub access permissions.

@@ -46,3 +46,5 @@ Several AngularJS modules exist which can be used to implement routing in your A
 * [Error Docs](https://docs.angularjs.org/error)
 * [AngularJS YouTube](https://www.youtube.com/user/angularjs)
 * [Course](http://campus.codeschool.com/courses/shaping-up-with-angular-js/intro)
+* [Angular 2](https://angular.io)
+* [Thoughtram](http://blog.thoughtram.io/)
