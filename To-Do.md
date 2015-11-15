@@ -1,9 +1,10 @@
 ## Next
 * Check out ESLint [angular rules](https://github.com/Gillespie59/eslint-plugin-angular)
-* Post angulerNewRouter setup
 * Use ES2015 ([gulp-babel](https://www.npmjs.com/package/gulp-babel) + [modules](https://github.com/ModuleLoader/es6-module-loader))
 * Check out [babel-eslint](https://www.npmjs.com/package/babel-eslint) parser
+* Activate eslint-es6 rules
 * Extend gulp build (minification, concat, css, images, html, ...)
+* Post angulerNewRouter setup
 
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)
