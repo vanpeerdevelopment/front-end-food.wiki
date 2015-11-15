@@ -43,7 +43,7 @@ ESLint is both a linting and a style checking tool. It differs from JSLint and J
 `npm install -g eslint`
 
 ### [Project Setup](http://eslint.org/docs/user-guide/getting-started)
-Run `eslint --init` in the root of the project folder. ESLint will ask you a couple of questions about your project to generate an `.eslintrc` file. The generated file will look similar to the following JSON. Some rules and environments are configured with values you provided during `eslint --init`. The `.eslintrc` file is extending `eslint:recommended`. This means all recommended rules are enabled and will generate errors when violated.
+Run `eslint --init` in the root of the project folder. ESLint will ask you a couple of questions about your project to generate an `.eslintrc` file. The generated file will look similar to the following JSON. Some rules and environments are configured with values you provided during `eslint --init`. The `.eslintrc` file is extending `eslint:recommended`. This means all [recommended rules](https://github.com/eslint/eslint/blob/master/conf/eslint.json) are enabled and will generate errors when violated.
 
 ``` json
 {
