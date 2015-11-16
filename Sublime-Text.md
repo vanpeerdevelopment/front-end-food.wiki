@@ -141,6 +141,20 @@ Make sure `eslint` is installed globally or locally using npm. If linting does n
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.
 
+### Exclude Files/Folders from Goto Anything
+It is annoying when 'Goto Anything' (`CTRL + P`) list files in folders such as `bower_components`, `node_modules` and `dist`. To disable searching in these folders but still showing them in the sidebar you can make use of he `binary_file_patterns` options. You can configure both files and folders you don't want to search for in your `user settings`.
+
+``` json
+{
+	"binary_file_patterns": [	
+		"*.jar",
+		"bower_components/*",
+		"dist/*",
+		"node_modules/*"
+	]
+}
+```
+
 ## Shortcuts
 An overview of the default key bindings can be found in `Preferences: Key Binding - Default`. You can add your own key bindings in `Preferences: Key Binding - User`.
 
