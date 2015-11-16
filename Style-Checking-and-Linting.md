@@ -75,7 +75,7 @@ By default ESLint supports ECMAScript 5. To enable features of ECMAScript 6 or J
 ```
 
 #### [Parser](http://eslint.org/docs/user-guide/configuring#specifying-parser)
-It is possible to configure the parser which will parse your JavaScript files and transform them into an AST for ESLint. Make sure you've got the parse installed as `npm` module. You can for instance use the babel parser.
+It is possible to configure the parser which will parse your JavaScript files and transform them into an AST for ESLint. Make sure you've got the parser installed as `npm` module. You can for instance use the [`babel-eslint`](https://www.npmjs.com/package/babel-eslint) parser. Enabling this parser allows you to lint all valid babel code. Some of the syntax nodes babel supports aren't supported by ESLint. `babel-eslint` solves this by transforming these nodes into nodes ESLint does understand. Make sure to disable to `strict` rule when using the `babel-eslint` parser. It is best to use this parser in combination with the [`esling-plugin-babel`](https://www.npmjs.com/package/eslint-plugin-babel). This plug-in reimplements problematic rules so they work correctly with ES2015. Make sure to disable the corresponding default rules.
 
 ``` json
 {
@@ -107,7 +107,7 @@ To avoid triggering the [`undef`](http://eslint.org/docs/rules/no-undef) rule wh
 ```
 
 #### [Plug-ins](http://eslint.org/docs/user-guide/configuring#configuring-plugins)
-Extra rules can be defined in plug-ins. To be able to use a plug-in make sure it is installed using `npm`. [eslint-plugin-angular](https://github.com/Gillespie59/eslint-plugin-angular) adds a set of rules concerning angular.
+Extra rules can be defined in plug-ins. To be able to use a plug-in make sure it is installed using `npm`. [eslint-plugin-angular](https://github.com/Gillespie59/eslint-plugin-angular) adds a set of rules concerning angular. [`esling-plugin-babel`](https://www.npmjs.com/package/eslint-plugin-babel) reimplements some default rules to fix them for ES2015.
 
 ``` json
 {
