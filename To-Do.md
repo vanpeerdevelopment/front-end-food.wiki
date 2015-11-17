@@ -1,6 +1,5 @@
 ## Next
-* Use ES2015 [modules](https://github.com/ModuleLoader/es6-module-loader)
-* Activate eslint-es6 rules
+* Use ES2015 (ES2015-ify + [modules](https://github.com/ModuleLoader/es6-module-loader))
 * Extend gulp build (minification, concat, css, images, html, ...)
 * Post angulerNewRouter setup
 
