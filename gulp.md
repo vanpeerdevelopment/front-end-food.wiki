@@ -29,7 +29,7 @@ Since gulp seems to have quite some interesting advantages over grunt, I'm givin
 `touch gulpfile.js`
 
 ## [ES2015 Gulpfile](https://markgoodyear.com/2015/06/using-es6-with-gulp/)
-Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gulp will automatically transpile the `gulpfile` to ES5 using [Babel](https://babeljs.io/).
+Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gulp will automatically transpile the `gulpfile` to ES5 using [Babel](https://babeljs.io/). If you want to make us of new built-ins such as `Set`, `Symbol`, ... make sure to check out [this blog post](http://jamesknelson.com/teaching-gulp-es6-with-babel-6/).
 
 1. Make sure you've got at least gulp v3.9.0 installed globally and locally  
 `gulp -v`
