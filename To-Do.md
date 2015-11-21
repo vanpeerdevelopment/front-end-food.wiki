@@ -1,6 +1,5 @@
 ## Next
 * Use ES2015 [modules](https://github.com/ModuleLoader/es6-module-loader)
-* Enable ESLint angular/module-getter
 * Extend gulp build (minification, concat, css, images, html, ...)
 * Post angulerNewRouter setup
 
