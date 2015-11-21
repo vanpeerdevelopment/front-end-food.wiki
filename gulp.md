@@ -39,7 +39,7 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
 `mv gulpfile.js gulpfile.babel.js`
 4. Use ES2015 in the `gulpfile`
 
-[Babel v6](https://babeljs.io/blog/2015/10/29/6.0.0/) redefines the goal of Babel. Initially Babel was an ES2015 transpiler that was built out of a set of transformers which adapted your code. It was possibly to write plug-ins to hook into this transformation process. Since v6 Babel wants to be a platform, not just a ES2015 transpiler. When you install babel it will not transpile your JavaScript code by default. All original transformers are rewritten as plug-ins and all plug-ins are opt-in. Some presets are defined which group similar plug-ins so it is easy to configure them in [.babelrc](https://babeljs.io/docs/usage/babelrc/), e.g. the es2015 preset. To configure Babel v6 for ES2015 transpiling do the following.
+[Babel v6](https://babeljs.io/blog/2015/10/29/6.0.0/) redefines the goal of Babel. Initially Babel was an ES2015 transpiler that was built out of a set of transformers which adapted your code. It was possible to write plug-ins to hook into this transformation process. Since v6 Babel wants to be a [platform](http://jamesknelson.com/the-six-things-you-need-to-know-about-babel-6/), not just a ES2015 transpiler. When you install babel it will not transpile your JavaScript code by default. All original transformers are rewritten as plug-ins and all plug-ins are opt-in. Some presets are defined which group similar plug-ins so it is easy to configure them in [.babelrc](https://babeljs.io/docs/usage/babelrc/), e.g. the es2015 preset. To configure Babel v6 for ES2015 transpiling do the following.
 
 1. In `package.json` update the `babel-core` version  
 `"babel-core": "~6.0.0"`
