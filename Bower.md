@@ -9,8 +9,20 @@ The way npm installs dependencies is great if space and latency is no issue, e.g
 
 ## [bower.json](https://github.com/bower/spec/blob/master/json.md)
 A projects dependencies can be saved in a `bower.json` file. An initial `bower.json` file can be created using `bower init`. Besides `dependencies` and `devDevependencies` other interesting configurations are the following.
-* [resolutions](https://github.com/bower/spec/blob/master/json.md#resolutions): dependency versions to automatically resolve with in case of conflicts
-* [overrides](https://roots.io/using-bootstrap-with-bower-how-to-override-bower-packages/): when a package you install has no or an incorrect `main` configuration it is possible other tools depending on `bower-files` fail because they can't find the main entry point. It is possible to override the `main` of a package using `overrides` in your `bower.json`. 
+
+### [resolutions](https://github.com/bower/spec/blob/master/json.md#resolutions)
+Dependency versions to automatically resolve with in case of conflicts
+
+### [overrides](https://roots.io/using-bootstrap-with-bower-how-to-override-bower-packages/)
+When a package you install has no or an incorrect `main` configuration it is possible other tools depending on `bower-files` fail because they can't find the main entry point. It is possible to override the `main` of a package using `overrides` in your `bower.json`. 
+
+``` json
+"overrides": {
+        "es6-module-loader": {
+            "main": ["./dist/es6-module-loader.js"]
+        }
+    }
+```
 
 ## [Configuration](http://bower.io/docs/config/)
 Bower can be configured in different places. An overview of all possible configurations can be found [here](https://github.com/bower/spec/blob/master/config.md). By order of importance they are.
