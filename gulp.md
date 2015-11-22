@@ -53,53 +53,53 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
 Before starting the gulp build task it is a good idea to first clean the `dist` output directory. This can be done using the [`del` plug-in](https://www.npmjs.com/package/del). The `del` function support the use of `globs` and returns a promise which it will resolve upon completion.
 
 ``` js
-import gulp from 'gulp';
-import del from 'del';
+import gulp from "gulp";
+import del from "del";
 
-gulp.task('clean', () => {
-    return del('dist/');
-})
+gulp.task("clean", () => {
+    return del("dist/");
+});
 ```
 
 Cleaning the `dist` folder before running the build task is not possible the way shown below, because all dependent tasks will run in parallel.
 
 ``` js
-import gulp from 'gulp';
+import gulp from "gulp";
 
-gulp.task('clean', ...)
-gulp.task('build', ...)
+gulp.task("clean", ...);
+gulp.task("build", ...);
 
-gulp.task('default', ['clean', 'build'])
+gulp.task("default", ["clean", "build"]);
 ```
 
 What is needed here is a way of running the tasks sequentially. We could try to define the `clean` task as a dependency and then start the `build` task, but there is no good way to start another task within a task function.
 
 ``` js
-import gulp from 'gulp';
+import gulp from "gulp";
 
-gulp.task('clean', ...)
-gulp.task('build', ...)
+gulp.task("clean", ...);
+gulp.task("build", ...);
 
-gulp.task('default', ['clean'], () => {
+gulp.task("default", ["clean"], () => {
 	// start build task
-})
+});
 ```
 
 [Gulp 4](https://github.com/gulpjs/gulp/blob/4.0/CHANGELOG.md) will get rid of the dependencies in the task definition and support the separate definition of composing serial and parallel tasks. But [until then](https://github.com/gulpjs/gulp/issues/426#issuecomment-41208360) we can use the [`run-sequence` plug-in](https://www.npmjs.com/package/run-sequence).
 
 ``` js
-import gulp from 'gulp';
-import del from 'del';
-import runSequence from 'run-sequence';
+import gulp from "gulp";
+import del from "del";
+import runSequence from "run-sequence";
 
-gulp.task('clean', () => {
-    return del('dist/');
-})
+gulp.task("clean", () => {
+    return del("dist/");
+});
 
-gulp.task('build', [...])
+gulp.task("build", [...]);
 
-gulp.task('default', (callback) => {
-    runSequence('clean', 'build', callback);
+gulp.task("default", (callback) => {
+    runSequence("clean", "build", callback);
 });
 ```
 
@@ -107,21 +107,70 @@ gulp.task('default', (callback) => {
 `gulp-babel` allows you to write ES2015 code while browsers don't even fully support it yet. Babel will transpile your code to ES5 so browser understand your ES2015 scripts. To be able to transpile using gulp and Babel make sure you've got [`gulp-babel`](https://www.npmjs.com/package/gulp-babel) and [`babel-preset-es2015`](https://www.npmjs.com/package/babel-preset-es2015) installed as a project dependency using npm. In your `gulpfile` you can pipe all your JavaScript code through Babel, which is configured with the `es2015` preset. This will automatically enable all ES2015 babel plug-ins. 
 
 ``` js
-import gulp from 'gulp';
-import babel from 'gulp-babel';
+import gulp from "'"gulp"'";
+import babel from "'"gulp-babel"'";
 
-gulp.task('build:app:js', () => {
+gulp.task("'"build:app:js"'", () => {
     return gulp
-        .src(['src/app/**/*.js'])
+        .src(["'"src/app/**/*.js"'"])
         .pipe(babel({
-            presets: ['es2015']
+            presets: ["'"es2015"'"]
         }))
-        .pipe(gulp.dest('dist/'));
-})
+        .pipe(gulp.dest("'"dist/"'"));
+});
+```
+
+If you want to transpile modules using the [`System.register` strategy](https://github.com/vanpeerdevelopment/front-end-food/wiki/JavaScript#systemregister) instead of the default [CommonJS strategy](https://github.com/vanpeerdevelopment/front-end-food/wiki/JavaScript#commonjs), install the dependency [`babel-plugin-transform-es2015-modules-systemjs`](http://babeljs.io/docs/plugins/transform-es2015-modules-systemjs/). Configure Babel to use this plug-in and also enable moduleIds, this way every module gets a name based on its file path.
+
+``` js
+import gulp from "'"gulp"'";
+import babel from "'"gulp-babel"'";
+
+gulp.task("build:app:js", () => {
+    return gulp
+        .src(["src/app/**/*.js"])
+        .pipe(babel({
+            moduleIds: true,
+            presets: ["es2015"],
+            plugins: ["transform-es2015-modules-systemjs"]
+        }))
+        .pipe(gulp.dest("dist/"));
+});
+```
+
+## [gulp-concat](https://www.npmjs.com/package/gulp-concat)
+`gulp-concat` can be used to concatenate a stream of files into a single file. By default it will concatenate files using the system newline symbol and put the resulting file in the base directory of the first file it processes
+
+```js
+import gulp from "gulp";
+import concat from "gulp-concat";
+
+gulp.task("build:app:js", () => {
+    return gulp
+        .src(["src/app/**/*.js"])
+        .pipe(concat("app.js"))
+        .pipe(gulp.dest("dist/"));
+});
+```
+
+It is possible to define a path relative to the output destination by using the `path` option. The following snippet would put the concatenated file in `dist/app/app.js`.
+
+```js
+import gulp from "gulp";
+import concat from "gulp-concat";
+
+gulp.task("build:app:js", () => {
+    return gulp
+        .src(["src/app/**/*.js"])
+        .pipe(concat({
+        		path: "app/app.js"
+        	}))
+        .pipe(gulp.dest("dist/"));
+});
 ```
 
 ## [gulp-uglify](https://www.npmjs.com/package/gulp-uglify)
-Uglification and minification reduce the size of file which need to be send to the browser in order to speed up load times. The size can be reduced by removing new lines, shortening parameter names, removing comments, ... [`gulp-uglify`](https://github.com/terinjokes/gulp-uglify) is based on [`UglifyJS2`](https://github.com/mishoo/UglifyJS2). Simply pipe your files through the uglify plug-in to make it work.
+Uglification and minification reduces the size of the files which need to be send to the browser. This can drasictally speed up load times. The size can be reduced by removing new lines, shortening parameter names, removing comments, ... [`gulp-uglify`](https://github.com/terinjokes/gulp-uglify) is based on [`UglifyJS2`](https://github.com/mishoo/UglifyJS2). Simply pipe your files through the uglify plug-in to make it work.
 
 ```js
 import gulp from "gulp";
@@ -136,55 +185,61 @@ gulp.task("build:app:js", () => {
 ```
 
 ## [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps)
-[Source maps](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) make it possible to use the original non-minified/non-uglified, non concatenated source files for debugging without a performance impact on your application. Source maps can not only be generated for JavaScript, but also for css, ... By generating source maps your generated code will contain a reference to its source map, e.g. a comment. The source map will keep a mapping between the generated and the original file. This way it is possible to debug in the original files while the generated files are being executed. In chrome the source maps can be found in the `sources` tab in the `source` folder.
+[Source maps](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) make it possible to use the original non-minified/non-uglified, non concatenated source files for debugging without a performance impact on your application. Source maps can not only be generated for JavaScript, but also for css, ... By generating source maps your generated code will contain a reference to its source map, e.g. in the form of a comment. The source map will contain a mapping between the generated file and the original file. This way it is possible to debug in the original files while the generated files are being executed. In chrome the source maps can be found in the `sources` tab in the `source` folder.
+
 To generate source maps using `gulp-sourcemaps` pipe the files through `sourceMaps.init()` before doing transformations on the files. Then pipe the files through some plug-ins doing transformations such as uglification, transpiling, ... These plug-ins must have [`gulp-sourcemaps` support](https://github.com/floridoo/gulp-sourcemaps/wiki/Plugins-with-gulp-sourcemaps-support). After doing all transformations write the source maps to a location relative to the destination.
+
+`gulp-uglify` supports the creation of source maps but seems to be the cause of [problems](https://github.com/terinjokes/gulp-uglify/issues/105) when combined with other source map compatible plug-ins. `gulp-uglify` doesn't seem to load the source maps already created by previous plug-ins. It just uses the streams it receives as original files. In order make it work first concatenate all files into a single file using `gulp-concat`. Somehow this fixes the `gulp-gulify` problem. Don't use the `path` option for the `gulp-concat` plug-in to put the output file in a specific folder relative to the destination. Just change the destination itself. When using the `path` option, only one source map for all the concatenated code seems to be created.
 
 ```js
 import gulp from "gulp";
 import sourceMaps from "gulp-sourcemaps";
 import babel from "gulp-babel";
+import concat from "gulp-concat";
+import uglify from "gulp-uglify";
 
 gulp.task("build:app:js", () => {
     return gulp
         .src(["src/app/**/*.js"])
         .pipe(sourceMaps.init())
         .pipe(babel())
+        .pipe(concat("app.js"))
+        .pipe(uglify())
         .pipe(sourceMaps.write("./"))
-        .pipe(gulp.dest("dist/"));
+        .pipe(gulp.dest("dist/app/"));
 });
 ```
-
-`gulp-uglify` supports the creation of source maps but seems to be the cause of [problems](https://github.com/terinjokes/gulp-uglify/issues/105) when combined with other source map compatible plug-ins. `gulp-uglify` doesn't seem to load the source maps already created by previous plug-ins.
 
 ## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
 `gulp-eslint` lets you lint your JavaScript code as part of your build. All JavaScript source code is piped through the `eslint` function. This way it will use the `.eslintrc` configuration file(s) of the project. Then the results are formatted using the default `eslint` formatter and sent to the `gulp` log. `eslint.failAfterError()` lets the build fail when a lint error occurred after linting all files. If you want faster feedback it is also possible to let the build fail after the first lint error with `eslint.failOnError()`.
 
 ``` js
-import gulp from 'gulp';
-import eslint from 'gulp-eslint';
+import gulp from "gulp";
+import eslint from "gulp-eslint";
 
-gulp.task('lint', () => {
-    return gulp.src('src/app/**/*.js')
+gulp.task("lint", () => {
+    return gulp.src("src/app/**/*.js")
         .pipe(eslint())
         .pipe(eslint.format())
         .pipe(eslint.failAfterError());
-})
+});
 ```
 
 ## [main-bower-files](https://www.npmjs.com/package/main-bower-files)
 The `main-bower-files` plug-in will read the `bower.json` file, go through the dependencies and collect all main assets defined for each package. By default it will [ignore `devDependencies`](https://www.npmjs.com/package/main-bower-files#includedev). Interesting options are [`checkExistence`](https://www.npmjs.com/package/main-bower-files#checkexistence), when set to true the plug-in will fail when a main file can not be found The [`filter`](https://www.npmjs.com/package/main-bower-files#filter) option allows you to filter e.g. based on file extension.
 
 ``` js
-import gulp from 'gulp';
-import mainBowerFiles from 'main-bower-files';
-
-gulp.task('build:bower', () => {
+import gulp from "gulp";
+import mainBowerFiles from "main-bower-files";
+ 	
+gulp.task("build:vendor:js:bower", () => {
     return gulp
         .src(mainBowerFiles({
-            checkExistence: true
+            checkExistence: true,
+            filter: "**/*.js"
         }))
-        .pipe(gulp.dest('dist/vendor/'));
-})
+        .pipe(gulp.dest("dist/vendor/"));
+});
 ```
 
 ## [browser-sync](https://www.npmjs.com/package/browser-sync)
@@ -195,32 +250,32 @@ An overview of the API can be found [here](http://www.browsersync.io/docs/api/).
 No separate [gulp](http://www.browsersync.io/docs/gulp/) plug-in exists for BrowserSync because you can simple use the API. The following example has a `dev` task which will `build` the application by moving all content from `src/app` to the `dist` folder. A watch will be added, if something in the `src/app` folder changes `build` will be executed again and when it is done the BrowserSync instance will be reloaded. `dev` will also start the `serve` task which will start the BrowserSync server in the `dist` folder.
 
 ``` js
-import gulp from 'gulp';
-import browserSync from 'browser-sync';
+import gulp from "gulp";
+import browserSync from "browser-sync";
 
-let browserSyncServer = browserSync.create('name');
+const browserSyncServer = browserSync.create("name");
 
-gulp.task('dev', ['build', 'watch', 'serve'])
+gulp.task("dev", ["build", "watch", "serve"])
 
-gulp.task('build', () => {
+gulp.task("build", () => {
     return gulp
-        .src('src/app/**/*')
-        .pipe(gulp.dest('dist/'));
-})
+        .src("src/app/**/*")
+        .pipe(gulp.dest("dist/"));
+});
 
-gulp.task('watch', () => {
-    gulp.watch('src/app/**/*', ['watch:build']);
-})
+gulp.task("watch", () => {
+    gulp.watch("src/app/**/*", ["watch:build"]);
+});
 
-gulp.task('watch:build', ['build'], browserSyncServer.reload)
+gulp.task("watch:build", ["build"], browserSyncServer.reload)
 
-gulp.task('serve', () => {
+gulp.task("serve", () => {
     browserSyncServer.init({
         server: {
-            baseDir: 'dist/'
+            baseDir: "dist/"
         }
     });
-})
+});
 ```
 
 ## [gulp-gh-pages](https://www.npmjs.com/package/gulp-gh-pages)
@@ -230,14 +285,14 @@ gulp-gh-pages is a gulp plug-in that makes it possible to publish your static we
 First [create](https://help.github.com/articles/creating-project-pages-manually/) an orphan `gh-pages` branch for your project. Next install `gulp-gh-pages` and save it in your dev dependencies `npm install -D gulp-gh-pages`. Then define a deploy task in the `gulpfile`.
 
 ``` js
-import gulp from 'gulp';
-import ghPages from 'gulp-gh-pages';
+import gulp from "gulp";
+import ghPages from "gulp-gh-pages";
 
 gulp.task("deploy", () => {
     return gulp
-       	.src('./dist/**/*')
+       	.src("./dist/**/*")
        	.pipe(ghPages());
-})
+});
 ```
 
 This is all you need to configure to publish the `dist` folder to GitHub pages with `gulp deploy`. The `gulp-gh-pages` plugin will do the work for you.
