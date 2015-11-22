@@ -206,7 +206,7 @@ gulp.task("build:app:js", () => {
 ```
 
 ## [gulp-ext-replace](https://www.npmjs.com/package/gulp-ext-replace)
-`gulp-rename` lacks functionality to rename composite file extensions such as `.src.js`. With `gulp-ext-replace` it is possible to specify which extension you want to replace. E.g. when passing in a file with name `system.src.js`, `gulp-rename` will transform it into `system.src.min.js`. `gulp-ext-replace` will then transform it into `system.min.js`.
+`gulp-rename` lacks functionality to rename composite file extensions such as `.src.js`. With `gulp-ext-replace` it is possible to specify which extension you want to replace. E.g. when passing in a file with name `system.src.js`, `gulp-ext-replace` will transform it into `system.js`. `gulp-rename` will then transform it into `system.src.min.js`. .
 
 ``` js
 import gulp from "gulp";
@@ -218,11 +218,11 @@ import extReplace from "gulp-ext-replace";
 gulp.task("build:vendor:js:bower", () => {
     return gulp
         .src(mainBowerFiles(...)
+        .pipe(extReplace(".js", ".src.js"))
         .pipe(uglify())
         .pipe(rename({
             suffix: ".min"
         }))
-        .pipe(extReplace(".min.js", ".src.min.js"))
         .pipe(gulp.dest("dist/vendor/"));
 });
 ```
