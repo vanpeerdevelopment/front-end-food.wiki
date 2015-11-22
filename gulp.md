@@ -120,6 +120,25 @@ gulp.task('build:app:js', () => {
 })
 ```
 
+## [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps)
+[Source maps](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) make it possible to use the original non-minified/non-uglified, non concatenated source files for debugging without a performance impact on your application. Source maps can not only be generated for JavaScript, but also for css, ... By generating source maps your generated code will contain a reference to its source map, e.g. a comment. The source map will keep a mapping between the generated and the original file. This way it is possible to debug in the original files while the generated files are being executed. In chrome the source maps can be found in the `sources` tab in the `source` folder.
+To generate source maps using `gulp-sourcemaps` pipe the files through `sourceMaps.init()` before doing transformations on the files. Then pipe the files through some plug-ins doing transformations such as uglification, transpiling, ... These plug-ins must have [`gulp-sourcemaps` support](https://github.com/floridoo/gulp-sourcemaps/wiki/Plugins-with-gulp-sourcemaps-support). After doing all transformations write the source maps to a location relative to the destination.
+
+```js
+import gulp from "gulp";
+import sourceMaps from "gulp-sourcemaps";
+import babel from "gulp-babel";
+
+gulp.task("build:app:js", () => {
+    return gulp
+        .src(["src/app/**/*.js"])
+        .pipe(sourceMaps.init())
+        .pipe(babel())
+        .pipe(sourceMaps.write("./"))
+        .pipe(gulp.dest("dist/"));
+});
+```
+
 ## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
 `gulp-eslint` lets you lint your JavaScript code as part of your build. All JavaScript source code is piped through the `eslint` function. This way it will use the `.eslintrc` configuration file(s) of the project. Then the results are formatted using the default `eslint` formatter and sent to the `gulp` log. `eslint.failAfterError()` lets the build fail when a lint error occurred after linting all files. If you want faster feedback it is also possible to let the build fail after the first lint error with `eslint.failOnError()`.
 
