@@ -4,7 +4,7 @@
 	- possible to concatenate all JS because it uses names instead of locations
 	- CommonJS [not CSP compliant](https://github.com/systemjs/systemjs/blob/master/docs/module-formats.md#commonjs), [SystemJS - CSP](https://github.com/systemjs/systemjs/blob/master/docs/production-workflows.md#csp-compatible-production)
 * Extend gulp build 
-	- uglify/minify (app, vendor)
+	- uglify/minify -> fix sourcemaps
 	- concat (app)
 	- html
 	- css
