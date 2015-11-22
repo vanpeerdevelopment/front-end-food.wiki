@@ -2,6 +2,7 @@
 * Use ES2015 [modules](https://github.com/ModuleLoader/es6-module-loader/blob/master/docs/production-workflows.md) to SystemJS
 	- full support for circular dependencies
 	- possible to concatenate all JS because it uses names instead of locations
+	- CommonJS [not CSP compliant](https://github.com/systemjs/systemjs/blob/master/docs/module-formats.md#commonjs), [SystemJS - CSP](https://github.com/systemjs/systemjs/blob/master/docs/production-workflows.md#csp-compatible-production)
 * Extend gulp build (minification, concat, css, images, html, ...)
 * Post angulerNewRouter setup
 
