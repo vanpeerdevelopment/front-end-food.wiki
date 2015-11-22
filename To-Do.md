@@ -1,7 +1,3 @@
-## Next
-* Extend gulp build 
-	- [plumber](https://github.com/floatdrop/gulp-plumber)
-
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)
 * [Mocha](https://mochajs.org/)
