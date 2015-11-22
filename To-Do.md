@@ -1,7 +1,6 @@
 ## Next
 * Extend gulp build 
 	- [plumber](https://github.com/floatdrop/gulp-plumber)
-	- rename .min.js
 
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)

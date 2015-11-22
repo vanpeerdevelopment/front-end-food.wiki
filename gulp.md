@@ -184,6 +184,49 @@ gulp.task("build:app:js", () => {
 });
 ```
 
+## [gulp-rename](https://www.npmjs.com/package/gulp-rename)
+`gulp-rename` provides three different ways to change a filename. You can provide it a string which will be the new filename. It also accepts a function with as parameter path object. On this object you can change `dirname`, `basename` and `extname`. The last option is to pass an object on which you can set `dirname`, `basename`, `prefix`, `suffix` and `extname`.
+
+``` js
+import gulp from "gulp";
+import concat from "gulp-concat";
+import uglify from "gulp-uglify";
+import rename from "gulp-rename";
+
+gulp.task("build:app:js", () => {
+    return gulp
+        .src(["src/app/**/*.js"])
+        .pipe(concat("app.js"))
+        .pipe(uglify())
+        .pipe(rename({
+            suffix: ".min"
+        }))
+        .pipe(gulp.dest("dist/"));
+});
+```
+
+## [gulp-ext-replace](https://www.npmjs.com/package/gulp-ext-replace)
+`gulp-rename` lacks functionality to rename composite file extensions such as `.src.js`. With `gulp-ext-replace` it is possible to specify which extension you want to replace. E.g. when passing in a file with name `system.src.js`, `gulp-rename` will transform it into `system.src.min.js`. `gulp-ext-replace` will then transform it into `system.min.js`.
+
+``` js
+import gulp from "gulp";
+import mainBowerFiles from "main-bower-files";
+import uglify from "gulp-uglify";
+import rename from "gulp-rename";
+import extReplace from "gulp-ext-replace";
+
+gulp.task("build:vendor:js:bower", () => {
+    return gulp
+        .src(mainBowerFiles(...)
+        .pipe(uglify())
+        .pipe(rename({
+            suffix: ".min"
+        }))
+        .pipe(extReplace(".min.js", ".src.min.js"))
+        .pipe(gulp.dest("dist/vendor/"));
+});
+```
+
 ## [gulp-sourcemaps](https://www.npmjs.com/package/gulp-sourcemaps)
 [Source maps](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) make it possible to use the original non-minified/non-uglified, non concatenated source files for debugging without a performance impact on your application. Source maps can not only be generated for JavaScript, but also for css, ... By generating source maps your generated code will contain a reference to its source map, e.g. in the form of a comment. The source map will contain a mapping between the generated file and the original file. This way it is possible to debug in the original files while the generated files are being executed. In chrome the source maps can be found in the `sources` tab in the `source` folder.
 
@@ -197,6 +240,7 @@ import sourceMaps from "gulp-sourcemaps";
 import babel from "gulp-babel";
 import concat from "gulp-concat";
 import uglify from "gulp-uglify";
+import rename from "gulp-rename";
 
 gulp.task("build:app:js", () => {
     return gulp
@@ -205,6 +249,9 @@ gulp.task("build:app:js", () => {
         .pipe(babel())
         .pipe(concat("app.js"))
         .pipe(uglify())
+        .pipe(rename({
+            suffix: ".min"
+        }))
         .pipe(sourceMaps.write("./"))
         .pipe(gulp.dest("dist/app/"));
 });
