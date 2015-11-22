@@ -1,3 +1,7 @@
+## AngularJS
+* ngAnnotate + strict-di
+* Go through docs e.g. $location htmlMode
+
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)
 * [Mocha](https://mochajs.org/)
