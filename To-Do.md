@@ -1,5 +1,4 @@
 ## AngularJS
-* [Security](https://docs.angularjs.org/api/ng/directive/ngCsp)
 * [$location](https://docs.angularjs.org/guide/)
 
 ## Testing

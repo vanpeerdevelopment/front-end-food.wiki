@@ -86,6 +86,9 @@ AngularJS creates some debug data by default in the `html` files, e.g. css class
 app.config($compileProvider => $compileProvider.debugInfoEnabled(false))
 ```
 
+## [ngCsp](https://docs.angularjs.org/api/ng/directive/ngCsp)
+If you need to implement the [CSP rules](https://developer.mozilla.org/en-US/docs/Web/Security/CSP) make sure to add the `ng-csp` directive to your html's `body` tag. This will prevent Angular form using `eval` when parsing and will also stop injecting custom styles into the document. Make sure to manually add `angular-csp.css` to avoid stuff from breaking.
+
 ## AngularJS and ES2015
 * [Modules, Inheritance in AngularJS 1.x (thoughtram)](http://blog.thoughtram.io/angularjs/es6/2015/01/23/exploring-angular-1.3-using-es6.html)
 * [ES2015 Controllers, services and directives in AngularJS 1.x](http://www.sitepoint.com/writing-angularjs-apps-using-es6/)
