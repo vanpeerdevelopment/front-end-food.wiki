@@ -251,17 +251,6 @@ gulp.task("build:vendor:js:bower", () => {
 
 To generate source maps using `gulp-sourcemaps` pipe the files through `sourceMaps.init()` before doing transformations on the files. Then pipe the files through some plug-ins doing transformations such as uglification, transpiling, ... These plug-ins must have [`gulp-sourcemaps` support](https://github.com/floridoo/gulp-sourcemaps/wiki/Plugins-with-gulp-sourcemaps-support). After doing all transformations write the source maps to a location relative to the destination.
 
-`gulp-uglify` supports the creation of source maps but seems to be the cause of [problems](https://github.com/terinjokes/gulp-uglify/issues/105) when combined with other source map compatible plug-ins. `gulp-uglify` doesn't seem to load the source maps already created by previous plug-ins. It just uses the streams it receives as original files. In order make it work first concatenate all files into a single file using `gulp-concat`. Somehow this fixes the `gulp-gulify` problem. Don't use the `path` option for the `gulp-concat` plug-in to put the output file in a specific folder relative to the destination. Just change the destination itself. When using the `path` option, only one source map for all the concatenated code seems to be created.
-
-Add `gulp-ng-annotate` after concatenating all files. If you don't do this you'll get the following warning and the source maps won't work.
-
-```
-gulp-ng-annotate workaround for GH-26: change sourcemap `file` option from 
-core.config.js` to `core/core.config.js`; if it breaks your sourcemap setup 
-please comment at https://github.com/Kagami/gulp-ng-annotate/issues/26 
-(you can mute this warning with `gulpWarnings: false` option)
-```
-
 ```js
 import gulp from "gulp";
 import sourceMaps from "gulp-sourcemaps";
@@ -285,6 +274,17 @@ gulp.task("build:app:js", () => {
         .pipe(sourceMaps.write("./"))
         .pipe(gulp.dest("dist/app/"));
 });
+```
+
+`gulp-uglify` supports the creation of source maps but seems to be the cause of [problems](https://github.com/terinjokes/gulp-uglify/issues/105) when combined with other source map compatible plug-ins. `gulp-uglify` doesn't seem to load the source maps already created by previous plug-ins. It just uses the streams it receives as original files. In order make it work first concatenate all files into a single file using `gulp-concat`. Somehow this fixes the `gulp-gulify` problem. Don't use the `path` option for the `gulp-concat` plug-in to put the output file in a specific folder relative to the destination. Just change the destination itself. When using the `path` option, only one source map for all the concatenated code seems to be created.
+
+Add `gulp-ng-annotate` after concatenating all files. If you don't do this you'll get the following warning and the source maps won't work.
+
+```
+gulp-ng-annotate workaround for GH-26: change sourcemap `file` option from 
+core.config.js` to `core/core.config.js`; if it breaks your sourcemap setup 
+please comment at https://github.com/Kagami/gulp-ng-annotate/issues/26 
+(you can mute this warning with `gulpWarnings: false` option)
 ```
 
 ## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
