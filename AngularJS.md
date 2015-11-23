@@ -79,6 +79,13 @@ Angular will now fail with the following warning whenever implicit dependency an
 Error: [$injector:strictdi] function(e) is not using explicit annotation and cannot be invoked in strict mode
 ```
 
+## [Debug Data](https://docs.angularjs.org/guide/production#disabling-debug-data)
+AngularJS creates some debug data by default in the `html` files, e.g. css classes such as `ng-binding`, `ng-scope`, ... Tools like protractor will however need this debug information, so it can't be disabled for running tests.It can be disabled as follows.
+
+``` js
+app.config($compileProvider => $compileProvider.debugInfoEnabled(false))
+```
+
 ## AngularJS and ES2015
 * [Modules, Inheritance in AngularJS 1.x (thoughtram)](http://blog.thoughtram.io/angularjs/es6/2015/01/23/exploring-angular-1.3-using-es6.html)
 * [ES2015 Controllers, services and directives in AngularJS 1.x](http://www.sitepoint.com/writing-angularjs-apps-using-es6/)

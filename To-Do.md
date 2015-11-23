@@ -1,8 +1,6 @@
 ## AngularJS
-* [Disable Debug Data](https://docs.angularjs.org/guide/production)
 * [Security](https://docs.angularjs.org/api/ng/directive/ngCsp)
 * [$location](https://docs.angularjs.org/guide/)
-* John Papa
 
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)
