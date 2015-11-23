@@ -1,6 +1,3 @@
-## AngularJS
-* [$location](https://docs.angularjs.org/guide/)
-
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)
 * [Mocha](https://mochajs.org/)

@@ -32,6 +32,19 @@ Several AngularJS modules exist which can be used to implement routing in your A
 *	[`ngNewRouter`](http://angular.github.io/router/)  
 `ngNewRouter` is the new router for AngularJS 2 and is also available for AngularJS 1.x. It's AngularJS answer to the shortcomings in `ngRoute`. It offers much the same functionality as `ui-router` but is component-based instead of state-based. Applications are build with components, which can contain components, which can contain components, ... `ngNewRouter` can be configured at runtime. Just inject the `$router` service in a controller and configure which path matches which component using `$router.config`. The template name and controller name will be derived based on defaults, which can be overridden by configuring the [`$componentLoaderProvider`](http://angular.github.io/router/). The `ng-viewport` directive is used to indicate where template should go. Multiple `ui-viewports` can be added to support sibling views. When a component is loaded the controller will be constructed, injecting all necessary dependencies. `ngNewRouter` adds a couple activation an deacivation [lifecycle hooks](http://angular.github.io/router/lifecycle). Whenever a component is loaded a new child router is created which can be injected into the component's controller to add new routing configuration. This way it is also possible to create nested views. Using `ng-link` it is possible to generate hrefs to components, possibly including route parameters. These parameters can be accessed using the `$routeParams` service. Jurgen Van de Moere has written a very nice [blog post](http://www.jvandemo.com/a-10-minute-primer-to-the-new-angular-router/#child-routers) explaining the new router and how to set it up.
 
+# [$location.html5Mode](https://docs.angularjs.org/guide/#hashbang-and-html5-modes)
+It is possible to [get rid of the hashtag](https://scotch.io/quick-tips/pretty-urls-in-angularjs-removing-the-hashtag) in Angular's URLs by enabling `html5Mode`. In browsers which support the [HTML5 history API](https://html.spec.whatwg.org/multipage/browsers.html#the-history-interface), URLs without hashtags will be used. In other browser Angular will fall back on the hashbang strategy. Besides nicer URLs Angular will also rewrite the URLs instead of reloading the page to keep a nicer history. All relative links in your application can now be written without the hashtag. You can enable this by configuring the `$locationProvider` and by setting the base path the `<head>` of your main html.
+
+``` js
+app.config($locationProvider => $locationProvider.html5Mode(true));
+```
+
+``` html
+<head>
+    <base href="/" />
+</head>
+```
+
 ## Dependency Injection
 Angular's `$injector` has three different ways to know which services to [inject](https://docs.angularjs.org/guide/di#dependency-annotation) into functions.
 
@@ -83,7 +96,7 @@ Error: [$injector:strictdi] function(e) is not using explicit annotation and can
 AngularJS creates some debug data by default in the `html` files, e.g. css classes such as `ng-binding`, `ng-scope`, ... Tools like protractor will however need this debug information, so it can't be disabled for running tests.It can be disabled as follows.
 
 ``` js
-app.config($compileProvider => $compileProvider.debugInfoEnabled(false))
+app.config($compileProvider => $compileProvider.debugInfoEnabled(false));
 ```
 
 ## [ngCsp](https://docs.angularjs.org/api/ng/directive/ngCsp)
