@@ -169,6 +169,25 @@ gulp.task("build:app:js", () => {
 });
 ```
 
+## [gulp-ng-annotate](https://www.npmjs.com/package/gulp-ng-annotate/)
+`gulp-ng-annotate` will annotate all dependency inject Angular functions. It support ES5 as input, so make sure to use it after transpiling your code. It is also best to apply it on your concatenated scripts to avoid breaking the source maps.
+
+```js
+import gulp from "gulp";
+import babel from "gulp-babel";
+import concat from "gulp-concat";
+import ngAnnotate from "gulp-ng-annotate";
+
+gulp.task("build:app:js", () => {
+    return gulp
+        .src(["src/app/**/*.js"])
+        .pipe(babel())
+        .pipe(concat("app.js"))
+     	.pipe(ngAnnotate())
+        .pipe(gulp.dest("dist/"));
+});
+```
+
 ## [gulp-uglify](https://www.npmjs.com/package/gulp-uglify)
 Uglification and minification reduces the size of the files which need to be send to the browser. This can drasictally speed up load times. The size can be reduced by removing new lines, shortening parameter names, removing comments, ... [`gulp-uglify`](https://github.com/terinjokes/gulp-uglify) is based on [`UglifyJS2`](https://github.com/mishoo/UglifyJS2). Simply pipe your files through the uglify plug-in to make it work.
 
@@ -234,11 +253,21 @@ To generate source maps using `gulp-sourcemaps` pipe the files through `sourceMa
 
 `gulp-uglify` supports the creation of source maps but seems to be the cause of [problems](https://github.com/terinjokes/gulp-uglify/issues/105) when combined with other source map compatible plug-ins. `gulp-uglify` doesn't seem to load the source maps already created by previous plug-ins. It just uses the streams it receives as original files. In order make it work first concatenate all files into a single file using `gulp-concat`. Somehow this fixes the `gulp-gulify` problem. Don't use the `path` option for the `gulp-concat` plug-in to put the output file in a specific folder relative to the destination. Just change the destination itself. When using the `path` option, only one source map for all the concatenated code seems to be created.
 
+Add `gulp-ng-annotate` after concatenating all files. If you don't do this you'll get the following warning and the source maps won't work.
+
+```
+gulp-ng-annotate workaround for GH-26: change sourcemap `file` option from 
+core.config.js` to `core/core.config.js`; if it breaks your sourcemap setup 
+please comment at https://github.com/Kagami/gulp-ng-annotate/issues/26 
+(you can mute this warning with `gulpWarnings: false` option)
+```
+
 ```js
 import gulp from "gulp";
 import sourceMaps from "gulp-sourcemaps";
 import babel from "gulp-babel";
 import concat from "gulp-concat";
+import ngAnnotate from "gulp-ng-annotate";
 import uglify from "gulp-uglify";
 import rename from "gulp-rename";
 
@@ -248,6 +277,7 @@ gulp.task("build:app:js", () => {
         .pipe(sourceMaps.init())
         .pipe(babel())
         .pipe(concat("app.js"))
+        .pipe(ngAnnotate())
         .pipe(uglify())
         .pipe(rename({
             suffix: ".min"

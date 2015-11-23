@@ -1,6 +1,10 @@
 ## AngularJS
-* ngAnnotate + strict-di
-* Go through docs e.g. $location htmlMode
+gulp-ng-annotate workaround for GH-26: change sourcemap `file` option from `core.config.js` to `core/core.config.js`; if it breaks your sourcemap setup, please comment at https://github.com/Kagami/gulp-ng-annotate/issues/26 (you can mute this warning with `gulpWarnings: false` option)
+
+* [Disable Debug Data](https://docs.angularjs.org/guide/production)
+* [Security](https://docs.angularjs.org/api/ng/directive/ngCsp)
+* [$location](https://docs.angularjs.org/guide/)
+* John Papa
 
 ## Testing
 * [Karma](http://karma-runner.github.io/0.13/index.html)

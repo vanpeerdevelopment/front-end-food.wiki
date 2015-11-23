@@ -32,6 +32,53 @@ Several AngularJS modules exist which can be used to implement routing in your A
 *	[`ngNewRouter`](http://angular.github.io/router/)  
 `ngNewRouter` is the new router for AngularJS 2 and is also available for AngularJS 1.x. It's AngularJS answer to the shortcomings in `ngRoute`. It offers much the same functionality as `ui-router` but is component-based instead of state-based. Applications are build with components, which can contain components, which can contain components, ... `ngNewRouter` can be configured at runtime. Just inject the `$router` service in a controller and configure which path matches which component using `$router.config`. The template name and controller name will be derived based on defaults, which can be overridden by configuring the [`$componentLoaderProvider`](http://angular.github.io/router/). The `ng-viewport` directive is used to indicate where template should go. Multiple `ui-viewports` can be added to support sibling views. When a component is loaded the controller will be constructed, injecting all necessary dependencies. `ngNewRouter` adds a couple activation an deacivation [lifecycle hooks](http://angular.github.io/router/lifecycle). Whenever a component is loaded a new child router is created which can be injected into the component's controller to add new routing configuration. This way it is also possible to create nested views. Using `ng-link` it is possible to generate hrefs to components, possibly including route parameters. These parameters can be accessed using the `$routeParams` service. Jurgen Van de Moere has written a very nice [blog post](http://www.jvandemo.com/a-10-minute-primer-to-the-new-angular-router/#child-routers) explaining the new router and how to set it up.
 
+## Dependency Injection
+Angular's `$injector` has three different ways to know which services to [inject](https://docs.angularjs.org/guide/di#dependency-annotation) into functions.
+
+* Implicit using parameter names  
+``` js
+module.controller("Controller", (dependency) => {...});
+```
+* Inline array annotation  
+``` js
+module.controller("Controller", ["dependency", (dependency) => {...}]);
+```
+* `$inject` property annotation  
+``` js
+let Controller = (dependency) => {...};
+Controller.$inject = ["dependency"];
+module.controller("Controller", Controller);
+```
+
+The first method won't work when minifying or uglifying your code because the parameter names will be shortened and `$injector` will not recognize anymore what to inject. The other two option will keep working but have as disadvantage that you need to keep the dependency array in sync with the dependencies. 
+
+This is where [`ng-annotate`](https://github.com/olov/ng-annotate) comes into play. It will automatically add dependency annotations using the `$inject` property annotation technique. `ng-annotate` supports ES5 input so it needs to run on the output from Babel. When using Babel it is also necessary to put `"ngInject";` as first line of all methods that need to be annotated. It is not possible to use a comment `/* @ngInject */` because Babel seems to do something with it that makes `ng-annotate` not recognize it anymore.
+
+``` js
+export default class RouteController {
+
+    constructor($router) {
+        "ngInject";
+        $router.config([{
+            path: "/",
+            component: "home"
+        }]);
+    }
+}
+```
+
+It is best to use [strict dependency injection](https://docs.angularjs.org/guide/di#using-strict-dependency-injection) when relying on `ng-annotate`. You can enable it by adding `ng-strict-di` next to `ng-app`.
+
+``` html
+<html ng-app="app" ng-strict-di> ... </html>
+```
+
+Angular will now fail with the following warning whenever implicit dependency annotation is being used. This way you have fast feedback when `ng-annotate` forgets to annotate a certain function.
+
+```
+Error: [$injector:strictdi] function(e) is not using explicit annotation and cannot be invoked in strict mode
+```
+
 ## AngularJS and ES2015
 * [Modules, Inheritance in AngularJS 1.x (thoughtram)](http://blog.thoughtram.io/angularjs/es6/2015/01/23/exploring-angular-1.3-using-es6.html)
 * [ES2015 Controllers, services and directives in AngularJS 1.x](http://www.sitepoint.com/writing-angularjs-apps-using-es6/)
