@@ -9,10 +9,19 @@
 
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
+	- static code analysis
 * [Codacy](https://www.codacy.com/)
+	- static code analysis
+	- checks against a list of patterns
+	- JavaScript: most rules already covered by eslint
+	- CSS: could be interesting (csslint, scsslint)
 * [Scrutinizer](https://scrutinizer-ci.com/)
+	- static code analysis + build + deploy
+	- only php, python, ruby
 * [Coveralls](https://coveralls.io/)
+	- Test coverage
 * [Codecov](https://codecov.io/)
+	- Test coverage
 
 ## HTML
 * favicon
