@@ -1,0 +1,56 @@
+## [Karma](http://karma-runner.github.io/0.13/index.html)
+Karma is the number one JavaScript test runner developed by the AngularJS team which main purpose is to run unit tests. Karma is just a test runner, not a testing framework or assertion library. You can choose which testing framework and assertions libraries you want to use in combination with Karma by configuring [plug-ins](http://karma-runner.github.io/0.13/config/plugins.html). Karma [starts a test server](http://karma-runner.github.io/0.13/intro/how-it-works.html) which will instruct all configured [browsers](http://karma-runner.github.io/0.13/config/browsers.html) to load the source and test code. Each browsers then executes the tests and reports the results to the server. The test server collects and analyzes the results and notifies the developer on the command line. Karma can be configured to watch all source and test files to automatically rerun the tests in all browsers when anything changes. Both real and headless browsers can be used to run tests. By running the tests in real browsers all browser features such as developer tools can be used, which can be useful for debugging purposes.
+
+### [Installation](http://karma-runner.github.io/0.13/intro/installation.html)
+``` bash
+npm install -D karma
+```
+
+### [Configuration](http://karma-runner.github.io/0.13/config/configuration-file.html)
+An initial configuration file can quickly be [initialized](http://karma-runner.github.io/0.13/intro/configuration.html) using following command.
+``` bash
+karma init karma.conf.js
+```
+
+* `basePath`  
+The root path location used to resolve all relative paths.
+* `browsers`  
+A list of [browsers](http://karma-runner.github.io/0.13/config/browsers.html) to use to run the tests. When Karma starts, it will automatically start all configured browsers.
+* `files`  
+A list of [files](http://karma-runner.github.io/0.13/config/files.html) to load in the browser. The order of the files determines the order in which the files get loaded in the browser. Multiple files matching a pattern are loaded in alphabetical order and each file is only loaded once.
+* `frameworks`  
+A list of test [frameworks](http://karma-runner.github.io/0.13/config/plugins.html) such as jasmine, mocha, qunit, ... to use, make sure they are installed locally using npm.
+* `logLevel`  
+Set the logging level: `config.LOG_DISABLE`, `config.LOG_ERROR`, `config.LOG_WARN`, `config.LOG_INFO`, `config.LOG_DEBUG`
+* `plugins`  
+A list of [plugins](http://karma-runner.github.io/0.13/config/plugins.html) to load. Make sure the plugin is installed locally using npm.
+* `port`  
+The port on which the web server will be listening, default `9876`.
+* `preprocessors`  
+A list of [preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html) to apply to your files before running them. Make sure the preprocessors are installed locally using npm.
+* `reporters`  
+A list of reporters to use, make sure to install them using npm.
+
+### Run Tests
+To run the tests execute the following command.
+``` bash
+karma start <path/to/karma.conf.js>
+```
+By default, Karma will look for the `karma.conf.js` file in the current directory. Some configurations defined in the configuration file can be overruled using command line options.
+``` bash
+karma start my.conf.js --log-level debug --single-run
+```
+
+### Troubleshooting
+If karma tests seem to run very slow, make sure the Karma tab is active in the browser. Browsers give inactive tabs minimum resources.
+
+## Links
+* [gulp-karma](https://github.com/karma-runner/gulp-karma)
+* [chutzpah](https://github.com/mmanela/chutzpah)
+* [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
+* [Full spectrum testing with AngularJS and Karma](http://www.yearofmoo.com/2013/01/full-spectrum-testing-with-angularjs-and-karma.html)
+* [ngDescribe](https://github.com/kensho/ng-describe)
+* [Istanbul](https://github.com/gotwarlost/istanbul)
+* [LazyAss](https://github.com/bahmutov/lazy-ass)
+* [check-more-types](https://github.com/kensho/check-more-types)
+* [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)

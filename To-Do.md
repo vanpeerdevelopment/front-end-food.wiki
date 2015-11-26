@@ -1,6 +1,5 @@
 ## Testing
 * Test Runners
-	- [Karma](http://karma-runner.github.io/0.13/index.html)
 	- [Protractor](https://angular.github.io/protractor/#/)
 * Test Frameworks
 	- [Jasmine](http://jasmine.github.io/)
@@ -10,9 +9,7 @@
 	- [AssertJS](http://angular.github.io/assert/) 
 	- [sinon](http://sinonjs.org/)
 	- [Chai](http://chaijs.com/)
-* [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
-* [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)
-
+	
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
 	- static code analysis
