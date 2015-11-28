@@ -1,5 +1,7 @@
 ## [Karma](http://karma-runner.github.io/0.13/index.html)
-Karma is the number one JavaScript test runner developed by the AngularJS team which main purpose is to run unit tests. Karma is just a test runner, not a testing framework or assertion library. You can choose which testing framework and assertions libraries you want to use in combination with Karma by configuring [plug-ins](http://karma-runner.github.io/0.13/config/plugins.html). Karma [starts a test server](http://karma-runner.github.io/0.13/intro/how-it-works.html) which will instruct all configured [browsers](http://karma-runner.github.io/0.13/config/browsers.html) to load the source and test code. Each browsers then executes the tests and reports the results to the server. The test server collects and analyzes the results and notifies the developer on the command line. Karma can be configured to watch all source and test files to automatically rerun the tests in all browsers when anything changes. Both real and headless browsers can be used to run tests. By running the tests in real browsers all browser features such as developer tools can be used, which can be useful for debugging purposes.
+Karma is the number one JavaScript test runner developed by the AngularJS team which main purpose is to run unit tests. Karma is a test runner, not a testing framework or assertion library. You can choose which testing framework and assertions libraries you want to use in combination with Karma by configuring [plug-ins](http://karma-runner.github.io/0.13/config/plugins.html). 
+
+Karma [starts a test server](http://karma-runner.github.io/0.13/intro/how-it-works.html) which will instruct all configured [browsers](http://karma-runner.github.io/0.13/config/browsers.html) to load the source and test code. Each browser then executes the tests and reports the results to the server. The test server collects and analyzes the results and notifies the developer on the command line. Karma can be configured to watch all source and test files to automatically rerun the tests in all browsers when anything changes. Both real and headless browsers can be used to run tests. By running the tests in real browsers features such as developer tools can be used, which can be useful for debugging purposes.
 
 ### [Installation](http://karma-runner.github.io/0.13/intro/installation.html)
 ``` bash
@@ -30,6 +32,8 @@ The port on which the web server will be listening, default `9876`.
 A list of [preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html) to apply to your files before running them. Make sure the preprocessors are installed locally using npm.
 * `reporters`  
 A list of reporters to use, make sure to install them using npm.
+* `singleRun`  
+When true Karma will run all tests once and exit with code `0` or `1` depending on test failures.
 
 ### Run Tests
 To run the tests execute the following command.
@@ -54,3 +58,4 @@ If karma tests seem to run very slow, make sure the Karma tab is active in the b
 * [LazyAss](https://github.com/bahmutov/lazy-ass)
 * [check-more-types](https://github.com/kensho/check-more-types)
 * [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)
+* [John Papa's Style Guide](https://github.com/johnpapa/angular-styleguide#testing)

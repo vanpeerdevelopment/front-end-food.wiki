@@ -7,8 +7,8 @@
 	- [QUnit](https://qunitjs.com/)
 * Libraries
 	- [AssertJS](http://angular.github.io/assert/) 
-	- [sinon](http://sinonjs.org/)
 	- [Chai](http://chaijs.com/)
+	- [sinon](http://sinonjs.org/)
 	
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
