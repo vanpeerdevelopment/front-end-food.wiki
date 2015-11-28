@@ -48,6 +48,9 @@ karma start my.conf.js --log-level debug --single-run
 ### Troubleshooting
 If karma tests seem to run very slow, make sure the Karma tab is active in the browser. Browsers give inactive tabs minimum resources.
 
+## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
+Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test configuration.
+
 ## Links
 * [gulp-karma](https://github.com/karma-runner/gulp-karma)
 * [chutzpah](https://github.com/mmanela/chutzpah)
