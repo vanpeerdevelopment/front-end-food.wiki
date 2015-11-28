@@ -46,6 +46,13 @@ Configuration parameters for npm can be defined on different places (listed high
   4. built-in `{prefix}/lib/node_modules/npm/npmrc`
 4. default configuration
 
+## Peer Dependencies
+Npm modules can have peer dependencies. Prior to version 3, peer dependencies would always be installed when missing and raise exceptions when incompatible versions would be installed. This changed since version 3. The developer is responsible to install the peer dependencies manually before installing the actual module. If you install a module with a peer dependency that is not installed you get following error message. 
+
+```
+UNMET PEER DEPENDENCY dependency@*
+```
+
 ## Cache
 When a version of a package is downloaded it will be cached in `~/.npm`. If the same version of the package is installed again the package will be retrieved from the cache. Over time the cache might get quite large, clearing it with `npm cache clean` occasionally might be useful.
 
