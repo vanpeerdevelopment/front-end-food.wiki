@@ -36,18 +36,19 @@ A list of reporters to use, make sure to install them using npm.
 When true Karma will run all tests once and exit with code `0` or `1` depending on test failures.
 
 ### [Browsers](http://karma-runner.github.io/0.13/config/browsers.html)
-To automatically start certain browsers to run your tests, add the browser you would like to use to `browsers` in `karma.conf.js`. The browser names are case sensitive, make sure to use exactly the same name as in the documentation. Karma will need a launcher for the browser in order to be able to auto-capture the browser when running the tests. Install the [Karma launcher](https://www.npmjs.com/browse/keyword/karma-launcher) using npm.
+To automatically start certain browsers to run your tests, add the browser you would like to use to `browsers` in `karma.conf.js`. The browser names are case sensitive, make sure to use exactly the same name as in the documentation. Karma will need a launcher for the browser in order to be able to auto-capture the browser when running the tests. Install the [Karma launcher](https://www.npmjs.com/browse/keyword/karma-launcher) using npm. I prefer to run the unit tests using [PhantomJS](http://phantomjs.org/) to avoid having a browser window open all the during development and to avoid needing to install a browser on Travis. 
 
 ``` bash
-npm install -D karma-firefox-launcher
+npm install -D phantomjs
+npm install -D karma-phantomjs-launcher
 ```
 
 ``` js
 module.exports = function configure(config) {
     config.set({
         ...
-        browsers: ["Firefox"],
-        plugins: ["karma-firefox-launcher"]
+        browsers: ["PhantomJS"],
+        plugins: ["karma-phantomjs-launcher"]
         ...
     });
 };
@@ -56,11 +57,11 @@ module.exports = function configure(config) {
 If you forget to add the launcher to the `plugins` section. If you don't you could get the following error message.
 
 ```
-Can not load "Firefox", it is not registered!
+Can not load "PhantomJS", it is not registered!
 Perhaps you are missing some plugin?
 ```
 
-It is also possible to manually capture a browser. You can do this by going to the url `http://<hostname>:<port>`. This might be handy to connect the browser of your phone or tablet on the same network to Karma and run the tests on there too. It can also be useful to debug in a real browser when Karma is configured to test only in [PhantomJS](http://phantomjs.org/).
+It is also possible to manually capture a browser. You can do this by going to the url `http://<hostname>:<port>`. This might be handy to connect the browser of your phone or tablet on the same network to Karma and run the tests on there too. It can also be useful to debug in a real browser when Karma is configured to test only in PhantomJS.
 
 ### Frameworks
 You need to configure which testing `frameworks` you're using in `karma.conf.js`. The name of the framework is case sensitive so be careful. Install the according [Karma adapter](https://npmjs.org/browse/keyword/karma-adapter) using npm.
@@ -132,12 +133,10 @@ If karma tests seem to run very slow, make sure the Karma tab is active in the b
 ### To Do
 1. Use chai
 2. Use sinon
-3. Runt test on Travis
-4. Use PhantomJS
-5. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
-6. Import app code to test
-7. Use in gulp watch
-8. Write app test
+3. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
+4. Import app code to test
+5. Use in gulp watch
+6. Write app test
 
 ## [Mocha](http://mochajs.org/)
 Mocha is a testing framework which can be used in combination with Karma and Protractor to write your tests in a behavior driven development (BDD) style.

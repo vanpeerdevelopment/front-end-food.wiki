@@ -1,6 +1,5 @@
 ## Testing
-* Test Runners
-	- [Protractor](https://angular.github.io/protractor/#/)
+* [Protractor](https://angular.github.io/protractor/#/)
 	
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
