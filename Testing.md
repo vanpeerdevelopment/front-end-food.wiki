@@ -96,7 +96,28 @@ If karma tests seem to run very slow, make sure the Karma tab is active in the b
 4. Use PhantomJS
 5. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
 6. Import app code to test
-7. Write app test
+7. Use in gulp watch
+8. Write app test
+
+## [Mocha](http://mochajs.org/)
+Mocha is a testing framework which can be used in combination with Karma and Protractor to write your tests in a behavior driven development (BDD) style.
+
+### [QUnit vs Jasmine vs tape vs Mocha](http://www.techtalkdc.com/which-javascript-test-library-should-you-use-qunit-vs-jasmine-vs-mocha/)
+Several other testing frameworks exist, all with their own set of pros and cons. A code comparison can be found [here](https://github.com/thegrtman/javascript-test-framework-comparison).
+
+#### [QUnit](https://qunitjs.com/)
+QUnit is the oldest testing library of the four listed here. As mentioned in [this post](http://www.techtalkdc.com/which-javascript-test-library-should-you-use-qunit-vs-jasmine-vs-mocha/) it has quite a large userbase and good support but lacks some other things such as a fluent syntax, easy configuration, hard to use in combination with assertion libraries, easy asynchronous testing,...
+
+#### [Jasmine](http://jasmine.github.io/)
+Jasmine is the most used [behavior driven](http://jasmine.github.io/2.3/introduction.html#section-Standalone_Distribution) testing framework. It's easy to configure and has a nice fluent api. Using 3rd party libraries is possible but not really necessary because the built-in [assertions](http://jasmine.github.io/2.3/introduction.html#section-Expectations) and [spies](http://jasmine.github.io/2.3/introduction.html#section-Spies) are quite good. As of version 2 it also better supports testing [asynchronous functions](http://jasmine.github.io/2.3/introduction.html#section-Asynchronous_Support).
+
+#### [Tape](https://github.com/substack/tape)
+I came across Tape when reading [this article](https://medium.com/javascript-scene/why-i-use-tape-instead-of-mocha-so-should-you-6aa105d8eaf4#.xrht5vbly) which advocates using tape instead of Mocha. Tape is a really lightweight testing framework.
+
+#### [Mocha](http://mochajs.org/)
+Mocha is one of the newer BDD testing frameworks. It's similar to Jasmine, but doesn't have built-in assertions or spies. You can configure which libraries you want to use.
+
+Mocha is being used in this project as testing framework because it looks pretty promising, easy to configure, has a nice fluent API and good support for testing asynchronous functions. I also quite like the separation of concerns, it just focuses on being a testing framework. Use Karma as test runner to configure which browser to run your tests in, which preprocessing to do, which reporting to provide. Use Mocha as a testing framework supporting you in writing nice behavior driven tests. Use an assertion library such as Chai to write your expectations and use a spying library such as Sinon to provide mocking.
 
 ## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
 Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test configuration.
@@ -112,3 +133,4 @@ Make sure to also lint your test files, after all it's also code you need to mai
 * [check-more-types](https://github.com/kensho/check-more-types)
 * [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)
 * [John Papa's Style Guide](https://github.com/johnpapa/angular-styleguide#testing)
+* [Client Side Testing with Mocha and Karma](https://sean.is/writing/client-side-testing-with-mocha-and-karma/)

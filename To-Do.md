@@ -1,10 +1,6 @@
 ## Testing
 * Test Runners
 	- [Protractor](https://angular.github.io/protractor/#/)
-* Test Frameworks
-	- [Jasmine](http://jasmine.github.io/)
-	- [Mocha](https://mochajs.org/)
-	- [QUnit](https://qunitjs.com/)
 * Libraries
 	- [AssertJS](http://angular.github.io/assert/) 
 	- [Chai](http://chaijs.com/)
