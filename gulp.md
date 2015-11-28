@@ -287,6 +287,44 @@ please comment at https://github.com/Kagami/gulp-ng-annotate/issues/26
 (you can mute this warning with `gulpWarnings: false` option)
 ```
 
+## [karma](https://www.npmjs.com/package/karma)
+Running test as part of your build is crucial to avoid regression. Karma is a test runner which can run all your tests and report whether all tests succeeded. It is possible to [use Karma directly](https://github.com/karma-runner/gulp-karma) using its API without an additional gulp plug-in.
+
+When running the tests as part of the build we ask karma to create a new server. We pass it an options object telling Karma the location of the `karma.conf.js` file and to run all tests a single time. Next the server is started to run all tests configured in `karma.conf.js`. `__dirname` is a [node global](https://nodejs.org/docs/latest/api/globals.html) returning the directory of the script that currently is being executed. In this case the gulp build is being executed and the project root is returned.
+
+``` js
+/* global __dirname */
+
+import gulp from "gulp";
+import karma from "karma";
+
+gulp.task("test", callback => {
+    new karma.Server({
+        configFile: `${__dirname}/test/unit/karma.conf.js`,
+        singleRun: true
+    },
+    callback)
+    .start();
+});
+```
+
+During development it is also very handy to have the tests running continuously in the background. Whenever a source or test file is changed the tests are executed again. This can be achieved with the following gulp task. By default the `autoWatch` Karma option is enabled. All files defined in `karma.conf.js` are watched for changes.
+
+``` js
+/* global __dirname */
+
+import gulp from "gulp";
+import karma from "karma";
+
+gulp.task("test", callback => {
+    new karma.Server({
+        configFile: `${__dirname}/test/unit/karma.conf.js`
+    },
+    callback)
+    .start();
+});
+```
+
 ## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
 `gulp-eslint` lets you lint your JavaScript code as part of your build. All JavaScript source code is piped through the `eslint` function. This way it will use the `.eslintrc` configuration file(s) of the project. Then the results are formatted using the default `eslint` formatter and sent to the `gulp` log. `eslint.failAfterError()` lets the build fail when a lint error occurred after linting all files. If you want faster feedback it is also possible to let the build fail after the first lint error with `eslint.failOnError()`.
 

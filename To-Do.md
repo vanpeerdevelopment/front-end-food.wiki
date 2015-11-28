@@ -1,10 +1,6 @@
 ## Testing
 * Test Runners
 	- [Protractor](https://angular.github.io/protractor/#/)
-* Libraries
-	- [AssertJS](http://angular.github.io/assert/) 
-	- [Chai](http://chaijs.com/)
-	- [sinon](http://sinonjs.org/)
 	
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)

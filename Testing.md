@@ -1,5 +1,5 @@
 ## [Karma](http://karma-runner.github.io/0.13/index.html)
-Karma is the number one JavaScript test runner developed by the AngularJS team which main purpose is to run unit tests. Karma is a test runner, not a testing framework or assertion library. You can choose which testing framework and assertions libraries you want to use in combination with Karma by configuring [plug-ins](http://karma-runner.github.io/0.13/config/plugins.html). 
+Karma is the number one JavaScript test runner developed by the AngularJS team which main purpose is to run unit tests. Karma is a test runner, not a testing framework or assertion library. You can choose which testing framework and assertions libraries you want to use in combination with Karma by configuring [plug-ins](http://karma-runner.github.io/0.13/config/plugins.html). An alternative unit test runner is [Chutzpah](https://github.com/mmanela/chutzpah).
 
 Karma [starts a test server](http://karma-runner.github.io/0.13/intro/how-it-works.html) which will instruct all configured [browsers](http://karma-runner.github.io/0.13/config/browsers.html) to load the source and test code. Each browser then executes the tests and reports the results to the server. The test server collects and analyzes the results and notifies the developer on the command line. Karma can be configured to watch all source and test files to automatically rerun the tests in all browsers when anything changes. Both real and headless browsers can be used to run tests. By running the tests in real browsers features such as developer tools can be used, which can be useful for debugging purposes.
 
@@ -130,10 +130,9 @@ karma start my.conf.js --log-level debug --single-run
 If karma tests seem to run very slow, make sure the Karma tab is active in the browser. Browsers give inactive tabs minimum resources.
 
 ### To Do
-1. Setup basic karma test with Firefox
-2. Use in gulp build
+1. Use chai
+2. Use sinon
 3. Runt test on Travis
-3. Use in gulp watch
 4. Use PhantomJS
 5. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
 6. Import app code to test
@@ -160,12 +159,15 @@ Mocha is one of the newer BDD testing frameworks. It's similar to Jasmine. It ca
 
 Mocha is being used in this project as testing framework because it looks pretty promising, easy to configure, has a nice fluent API and good support for testing asynchronous functions. I also quite like the separation of concerns, it just focuses on being a testing framework. Use Karma as test runner to configure which browser to run your tests in, which preprocessing to do, which reporting to provide. Use Mocha as a testing framework supporting you in writing nice behavior driven tests. Use an assertion library such as Chai to write your expectations and use a spying library such as Sinon to provide mocking.
 
+### Installation
+``` bash
+npm install -D mocha
+```
+
 ## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
-Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test configuration.
+Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test linting configuration.
 
 ## Links
-* [gulp-karma](https://github.com/karma-runner/gulp-karma)
-* [chutzpah](https://github.com/mmanela/chutzpah)
 * [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
 * [Full spectrum testing with AngularJS and Karma](http://www.yearofmoo.com/2013/01/full-spectrum-testing-with-angularjs-and-karma.html)
 * [ngDescribe](https://github.com/kensho/ng-describe)
