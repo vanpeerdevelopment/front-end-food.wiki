@@ -88,6 +88,33 @@ throw error('No provider for "' + name + '"!');
 Error: No provider for "framework:mocha"! (Resolving: framework:mocha)
 ```
 
+### Reporters
+It is possible to configure custom [reporters](https://npmjs.org/browse/keyword/karma-reporter) to report the test results in a certain way. Some reporters such as [nyan](https://www.npmjs.com/package/karma-nyan-reporter) can be used to report the test results to you on the command line in a pretty or more organized way. Other reporters report the test results in a way it can be interpreted by services such as [coveralls](https://coveralls.io/) to calculate code coverage. 
+
+By default you can choose between the `dots` and `progress` reporters. To get another output install the [reporter](https://www.npmjs.com/search?q=karma-reporter) using npm and add it to `reporters` in `karma.conf.js`.
+
+```
+npm install -D karma-mocha-reporter
+```
+
+``` js
+module.exports = function configure(config) {
+    config.set({
+    	...
+        reporters: ["mocha"],
+        plugins: ["karma-mocha-reporter"]
+        ...
+    });
+};
+```
+
+Don't forget to add the reporter to `plugins` to avoid following warning.
+
+```
+Can not load "mocha", it is not registered!
+Perhaps you are missing some plugin?
+```
+
 ### Run Tests
 To run the tests execute the following command.
 ``` bash
@@ -129,7 +156,7 @@ Jasmine is the most used [behavior driven](http://jasmine.github.io/2.3/introduc
 I came across Tape when reading [this article](https://medium.com/javascript-scene/why-i-use-tape-instead-of-mocha-so-should-you-6aa105d8eaf4#.xrht5vbly) which advocates using tape instead of Mocha. Tape is a really lightweight testing framework.
 
 #### [Mocha](http://mochajs.org/)
-Mocha is one of the newer BDD testing frameworks. It's similar to Jasmine, but doesn't have built-in assertions or spies. You can configure which libraries you want to use.
+Mocha is one of the newer BDD testing frameworks. It's similar to Jasmine. It can also be used with Karma and Protractor. But it doesn't have built-in assertions or spies. Instead you can configure which libraries you want to use.
 
 Mocha is being used in this project as testing framework because it looks pretty promising, easy to configure, has a nice fluent API and good support for testing asynchronous functions. I also quite like the separation of concerns, it just focuses on being a testing framework. Use Karma as test runner to configure which browser to run your tests in, which preprocessing to do, which reporting to provide. Use Mocha as a testing framework supporting you in writing nice behavior driven tests. Use an assertion library such as Chai to write your expectations and use a spying library such as Sinon to provide mocking.
 
