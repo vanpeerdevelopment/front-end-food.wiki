@@ -69,14 +69,23 @@ You need to configure which testing `frameworks` you're using in `karma.conf.js`
 ``` bash
 npm install -D mocha
 npm install -D karma-mocha
+
+npm install -D chai
+npm install -D karma-chai
 ```
 
 ``` js
 module.exports = function configure(config) {
     config.set({
     	...
-        frameworks: ["mocha"],
-        plugins: ["karma-mocha"]
+        frameworks: [
+        	"mocha", 
+        	"chai"
+        ],
+        plugins: [
+        	"karma-mocha",
+        	"karma-chai"
+        ]
         ...
     });
 };
@@ -130,14 +139,6 @@ karma start my.conf.js --log-level debug --single-run
 ### Troubleshooting
 If karma tests seem to run very slow, make sure the Karma tab is active in the browser. Browsers give inactive tabs minimum resources.
 
-### To Do
-1. Use chai
-2. Use sinon
-3. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
-4. Import app code to test
-5. Use in gulp watch
-6. Write app test
-
 ## [Mocha](http://mochajs.org/)
 Mocha is a testing framework which can be used in combination with Karma and Protractor to write your tests in a behavior driven development (BDD) style.
 
@@ -163,16 +164,66 @@ Mocha is being used in this project as testing framework because it looks pretty
 npm install -D mocha
 ```
 
+## [Chai](http://chaijs.com/)
+Many different assertion libraries can be used in combination with Mocha. The only requirement Mocha has for an assertion library is that it throws an error when an assertion fails.
+
+### Alternatives
+* [Should.js](http://shouldjs.github.io/)
+	- Syntax: should
+	- Decent userbase
+	- `a.should.be.eql(b);`
+* [expect.js](https://github.com/Automattic/expect.js)
+	- Syntax: expect
+	- Decent userbase
+	- `expect(a).to.eql(b)`
+* [better-assert](https://github.com/tj/better-assert)
+	- Syntax: assert
+	- Small userbase
+	- `assert(a === b`)
+* [Unexpected](http://unexpected.js.org/)
+	- Syntax: expect
+	- Small userbase
+	- `expect(a, 'to be', b)`
+* [Chai](http://chaijs.com/)
+	- Syntax: should, expect, assert
+	- Huge userbase
+
+My personal preference when writing behavior driven tests is the should syntax. It exactly expresses what you want to test.
+
+``` js
+describe('Array', () => {
+  describe('#indexOf()', () => {
+    it('should return -1 when the value is not present', () => {
+    	[1, 2, 3].indexOf(5).should.equal(-1);
+    });
+  });
+});
+```
+
+In this project Chai with [should syntax](http://chaijs.com/api/bdd/) will be used. Chai is the most popular and active assertion library with a nice fluent api and a huge set of extra [plug-ins](http://chaijs.com/plugins). 
+
+### Installation
+``` bash
+npm install -D chai
+```
+
 ## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
 Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test linting configuration.
 
 ## Links
-* [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
 * [Full spectrum testing with AngularJS and Karma](http://www.yearofmoo.com/2013/01/full-spectrum-testing-with-angularjs-and-karma.html)
-* [ngDescribe](https://github.com/kensho/ng-describe)
-* [Istanbul](https://github.com/gotwarlost/istanbul)
-* [LazyAss](https://github.com/bahmutov/lazy-ass)
-* [check-more-types](https://github.com/kensho/check-more-types)
+* [Client Side Testing with Mocha and Karma](https://sean.is/writing/client-side-testing-with-mocha-and-karma/)
 * [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)
 * [John Papa's Style Guide](https://github.com/johnpapa/angular-styleguide#testing)
-* [Client Side Testing with Mocha and Karma](https://sean.is/writing/client-side-testing-with-mocha-and-karma/)
+* [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
+* [LazyAss](https://github.com/bahmutov/lazy-ass)
+* [check-more-types](https://github.com/kensho/check-more-types)
+* [ngDescribe](https://github.com/kensho/ng-describe)
+* [Istanbul](https://github.com/gotwarlost/istanbul)
+
+### To Do
+1. Use sinon
+2. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
+3. Import app code to test
+4. Use in gulp watch
+5. Write app test
