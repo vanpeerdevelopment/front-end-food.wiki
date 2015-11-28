@@ -35,10 +35,50 @@ A list of reporters to use, make sure to install them using npm.
 * `singleRun`  
 When true Karma will run all tests once and exit with code `0` or `1` depending on test failures.
 
+### [Browsers](http://karma-runner.github.io/0.13/config/browsers.html)
+To automatically start certain browsers to run your tests, add the browser you would like to use to `browsers` in `karma.conf.js`. 
+
+``` js
+module.exports = function configure(config) {
+    config.set({
+        ...
+        browsers: ["Firefox"],
+        ...
+    });
+};
+```
+
+Make sure you've got the according [Karma launcher](https://www.npmjs.com/browse/keyword/karma-launcher) installed using npm. Karma will use this launcher to auto-capture the browser to run the tests.
+
+``` bash
+npm install -D karma-firefox-launcher
+```
+
+If you're getting an error message when starting Karma that it could not load the browser because it is not registered, add the launcher to the `plugins` configuration in `karma.conf.js`.
+
+```
+Can not load "Firefox", it is not registered!
+Perhaps you are missing some plugin?
+```
+
+``` js
+module.exports = function configure(config) {
+    config.set({
+        ...
+        browsers: ["Firefox"],
+        plugins: ["karma-firefox-launcher"]
+        ...
+    });
+};
+```
+
+It is also possible to manually capture a browser. You can do this by going to the url `http://<hostname>:<port>`. This might be handy to connect the browser of your phone or tablet on the same network to Karma and run the tests on there too. It can also be useful to debug in a real browser when Karma is configured to test only in [PhantomJS](http://phantomjs.org/).
+
 ### Run Tests
 To run the tests execute the following command.
 ``` bash
 karma start <path/to/karma.conf.js>
+node_modules/karma/bin/karma start <path/to/karma.conf.js> 
 ```
 By default, Karma will look for the `karma.conf.js` file in the current directory. Some configurations defined in the configuration file can be overruled using command line options.
 ``` bash
@@ -47,6 +87,16 @@ karma start my.conf.js --log-level debug --single-run
 
 ### Troubleshooting
 If karma tests seem to run very slow, make sure the Karma tab is active in the browser. Browsers give inactive tabs minimum resources.
+
+### To Do
+1. Setup basic karma test with Firefox
+2. Use in gulp build
+3. Runt test on Travis
+3. Use in gulp watch
+4. Use PhantomJS
+5. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
+6. Import app code to test
+7. Write app test
 
 ## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
 Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test configuration.
