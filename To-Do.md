@@ -2,6 +2,7 @@
 * [Protractor](https://angular.github.io/protractor/#/)
 * Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
 * Import app code to test
+* Clean .eslintrc for tests
 * Use in gulp watch
 * Write app test
 * [LazyAss](https://github.com/bahmutov/lazy-ass)

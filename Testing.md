@@ -73,8 +73,8 @@ npm install -D karma-mocha
 npm install -D chai
 npm install -D sinon
 npm install -D sinon-chai
-// karma-sinon-chai uses fixed dependencies
-// karma-chai-sinon uses peer dependencies => control over version
+# karma-sinon-chai uses fixed dependencies
+# karma-chai-sinon uses peer dependencies => control over version
 npm install -D karma-chai-sinon
 ```
 
