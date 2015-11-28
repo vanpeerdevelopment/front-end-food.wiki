@@ -71,7 +71,11 @@ npm install -D mocha
 npm install -D karma-mocha
 
 npm install -D chai
-npm install -D karma-chai
+npm install -D sinon
+npm install -D sinon-chai
+// karma-sinon-chai uses fixed dependencies
+// karma-chai-sinon uses peer dependencies => control over version
+npm install -D karma-chai-sinon
 ```
 
 ``` js
@@ -80,11 +84,11 @@ module.exports = function configure(config) {
     	...
         frameworks: [
         	"mocha", 
-        	"chai"
+        	"chai-sinon"
         ],
         plugins: [
         	"karma-mocha",
-        	"karma-chai"
+        	"karma-chai-sinon"
         ]
         ...
     });
@@ -207,6 +211,33 @@ In this project Chai with [should syntax](http://chaijs.com/api/bdd/) will be us
 npm install -D chai
 ```
 
+## [Sinon](http://sinonjs.org/)
+Sinon provides spies, mocks and stubs fore JavaSript tests.
+
+### Installation
+``` bash
+npm install -D sinon
+```
+
+### Usage
+When just installing Sinon it is not possible to use the Chai should syntax to express your assertions. The normal syntax is as follows.
+
+``` js
+sinon.assertCalledWith(mySpy, "foo");
+```
+
+You could express his using Chai should syntax as follows.
+
+``` js
+mySpy.calledWith("foo").should.be.ok;
+```
+
+But that looks a bit weird. It is better to use the [sinon-chai](http://chaijs.com/plugins/sinon-chai) plugin. Then it is possible to write your test as follows.
+
+``` js
+mySpy.should.have.been.calledWith("foo");
+```
+
 ## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
 Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test linting configuration.
 
@@ -216,14 +247,3 @@ Make sure to also lint your test files, after all it's also code you need to mai
 * [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)
 * [John Papa's Style Guide](https://github.com/johnpapa/angular-styleguide#testing)
 * [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
-* [LazyAss](https://github.com/bahmutov/lazy-ass)
-* [check-more-types](https://github.com/kensho/check-more-types)
-* [ngDescribe](https://github.com/kensho/ng-describe)
-* [Istanbul](https://github.com/gotwarlost/istanbul)
-
-### To Do
-1. Use sinon
-2. Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
-3. Import app code to test
-4. Use in gulp watch
-5. Write app test

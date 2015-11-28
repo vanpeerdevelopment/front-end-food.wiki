@@ -1,5 +1,13 @@
 ## Testing
 * [Protractor](https://angular.github.io/protractor/#/)
+* Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
+* Import app code to test
+* Use in gulp watch
+* Write app test
+* [LazyAss](https://github.com/bahmutov/lazy-ass)
+* [check-more-types](https://github.com/kensho/check-more-types)
+* [ngDescribe](https://github.com/kensho/ng-describe)
+* [Istanbul](https://github.com/gotwarlost/istanbul)
 	
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
