@@ -36,29 +36,10 @@ A list of reporters to use, make sure to install them using npm.
 When true Karma will run all tests once and exit with code `0` or `1` depending on test failures.
 
 ### [Browsers](http://karma-runner.github.io/0.13/config/browsers.html)
-To automatically start certain browsers to run your tests, add the browser you would like to use to `browsers` in `karma.conf.js`. 
-
-``` js
-module.exports = function configure(config) {
-    config.set({
-        ...
-        browsers: ["Firefox"],
-        ...
-    });
-};
-```
-
-Make sure you've got the according [Karma launcher](https://www.npmjs.com/browse/keyword/karma-launcher) installed using npm. Karma will use this launcher to auto-capture the browser to run the tests.
+To automatically start certain browsers to run your tests, add the browser you would like to use to `browsers` in `karma.conf.js`. The browser names are case sensitive, make sure to use exactly the same name as in the documentation. Karma will need a launcher for the browser in order to be able to auto-capture the browser when running the tests. Install the [Karma launcher](https://www.npmjs.com/browse/keyword/karma-launcher) using npm.
 
 ``` bash
 npm install -D karma-firefox-launcher
-```
-
-If you're getting an error message when starting Karma that it could not load the browser because it is not registered, add the launcher to the `plugins` configuration in `karma.conf.js`.
-
-```
-Can not load "Firefox", it is not registered!
-Perhaps you are missing some plugin?
 ```
 
 ``` js
@@ -72,7 +53,40 @@ module.exports = function configure(config) {
 };
 ```
 
+If you forget to add the launcher to the `plugins` section. If you don't you could get the following error message.
+
+```
+Can not load "Firefox", it is not registered!
+Perhaps you are missing some plugin?
+```
+
 It is also possible to manually capture a browser. You can do this by going to the url `http://<hostname>:<port>`. This might be handy to connect the browser of your phone or tablet on the same network to Karma and run the tests on there too. It can also be useful to debug in a real browser when Karma is configured to test only in [PhantomJS](http://phantomjs.org/).
+
+### Frameworks
+You need to configure which testing `frameworks` you're using in `karma.conf.js`. The name of the framework is case sensitive so be careful. Install the according [Karma adapter](https://npmjs.org/browse/keyword/karma-adapter) using npm.
+
+``` bash
+npm install -D mocha
+npm install -D karma-mocha
+```
+
+``` js
+module.exports = function configure(config) {
+    config.set({
+    	...
+        frameworks: ["mocha"],
+        plugins: ["karma-mocha"]
+        ...
+    });
+};
+```
+
+If you don't add the adapter to the `plugins` section it is possible you get the following error message.
+
+```
+throw error('No provider for "' + name + '"!');
+Error: No provider for "framework:mocha"! (Resolving: framework:mocha)
+```
 
 ### Run Tests
 To run the tests execute the following command.
