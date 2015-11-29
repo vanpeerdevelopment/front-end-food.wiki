@@ -46,7 +46,7 @@ Babel can't support all ES2015 features by just transpiling them into ES5 code. 
 npm install -S babel-polyfill
 ```
 
-Now the polyfill can be found in `dist/polyfill.js` in the npm release. Move it to the place where your gulp build will search for non-bower dependencies and load it in your `index.html` before all Babel transpiled code is loaded.
+Now the polyfill can be found in `dist/polyfill.js` in the npm release. Instruct your gulp build to also process the polyfill in the `node_modules` folder and load it in your `index.html` before all Babel transpiled code is loaded.
 
 ``` html
 <html>
