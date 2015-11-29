@@ -5,8 +5,6 @@
 * Clean .eslintrc for tests
 * Use in gulp watch
 * Write app test
-* [LazyAss](https://github.com/bahmutov/lazy-ass)
-* [check-more-types](https://github.com/kensho/check-more-types)
 * [ngDescribe](https://github.com/kensho/ng-describe)
 * [Istanbul](https://github.com/gotwarlost/istanbul)
 	
