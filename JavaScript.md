@@ -154,23 +154,7 @@ gulp.task("build:app:js", () => {
 The `babel-polyfill` has to be loaded the same way as for CommonJS.
 
 #### [Module Loading](https://github.com/ModuleLoader/es6-module-loader/blob/master/docs/production-workflows.md)
-Both the `es6-module-loader` and `system.js` need to be loaded the same way as for CommonJS too. To be able to use `System.register` it is necessary to load the `system-register-only` script in `index.html`. This is part of `system.js` which was installed using bower. `system-register-only` is not part of the `main` configuration of `system.js`, [override](https://github.com/vanpeerdevelopment/front-end-food/wiki/Bower#overrides) this. Add the library to `index.html` after `babel-polyfill` but before loading the application.
-
-``` html
-<html>
-<head>...</head>
-<body>
-    ...
-    <!-- vendor -->
-    <script type="text/javascript" src="vendor/babel-polyfill.js"></script>
-    <script type="text/javascript" src="vendor/es6-module-loader.js"></script>
-    <script type="text/javascript" src="vendor/system.js"></script>
-    <script type="text/javascript" src="vendor/system-register-only.js"></script>
-    <!-- load app -->
-    <script type="text/javascript" src="..."></script>
-</body>
-</html>
-```
+Both the `es6-module-loader` and `system.js` need to be loaded the same way as for CommonJS too.
 
 #### Load the Application
 The only thing that's left to be done is loading the application. First load the transpiled Babel code. The script will be executed and all modules will be registered using `System.register`. Then simply import the main `app.module` and automatic Angular bootstrapping and you're up and running. There is no need anymore to configure the SystemJS `baseURL` because `System.register` doesn't load the modules with XHR request, but just with an inline script. This makes it CSP compatible. Because of the same reason it is also not necessary anymore to manually bootstrap Angular and concatenating the JavaScript files is also possible.
@@ -184,7 +168,6 @@ The only thing that's left to be done is loading the application. First load the
     <script type="text/javascript" src="vendor/babel-polyfill.js"></script>
     <script type="text/javascript" src="vendor/es6-module-loader.js"></script>
     <script type="text/javascript" src="vendor/system.js"></script>
-    <script type="text/javascript" src="vendor/system-register-only.js"></script>
     <!-- load app -->
     <script type="text/javascript" src="app/app.js"></script>
     <script type="text/javascript">
