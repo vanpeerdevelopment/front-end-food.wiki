@@ -290,7 +290,9 @@ please comment at https://github.com/Kagami/gulp-ng-annotate/issues/26
 ## [karma](https://www.npmjs.com/package/karma)
 Running test as part of your build is crucial to avoid regression. Karma is a test runner which can run all your tests and report whether all tests succeeded. It is possible to [use Karma directly](https://github.com/karma-runner/gulp-karma) using its API without an additional gulp plug-in.
 
-When running the tests as part of the build we ask karma to create a new server. We pass it an options object telling Karma the location of the `karma.conf.js` file and to run all tests a single time. Next the server is started to run all tests configured in `karma.conf.js`. `__dirname` is a [node global](https://nodejs.org/docs/latest/api/globals.html) returning the directory of the script that currently is being executed. In this case the gulp build is being executed and the project root is returned.
+When running tests as part of the build, Karma can only be started when the app is entirely built. There are two reasons for this. The first reason is that the Karma tests themselves are written in ES2015 and first need to be transpiled by the gulp build before they can be executed. Karma will run the tests in the `dist` folder which are transpiled by gulp-babel. The second reason is that it is best to run the tests against the exact same code used in production. So the source code that is loaded to run the Karma tests against is the transpiled, minified, concatenated source code available in the `dist` folder.
+
+To run the tests a new Karma test server instance is created. An options object is passed telling Karma the location of the `karma.conf.js` file and to run all tests a single time. Next the server is started to run all tests configured in `karma.conf.js`. `__dirname` is a [node global](https://nodejs.org/docs/latest/api/globals.html) returning the directory of the script that currently is being executed. In this case the gulp build is being executed and thus the project root is returned.
 
 ``` js
 /* global __dirname */
@@ -298,17 +300,24 @@ When running the tests as part of the build we ask karma to create a new server.
 import gulp from "gulp";
 import karma from "karma";
 
-gulp.task("test", callback => {
-    new karma.Server({
-        configFile: `${__dirname}/test/unit/karma.conf.js`,
-        singleRun: true
-    },
-    callback)
-    .start();
-});
+gulp.task("build", ["build:app"], testSingleRun);
+gulp.task("build:app", ["build:app:src", "build:app:test"]);
+
+let testSingleRun = test(true);
+
+let test = singleRunEnabled => {
+    return callback => {
+        new karma.Server({
+            configFile: `${__dirname}/test/unit/karma.conf.js`,
+            singleRun: singleRunEnabled
+        },
+        callback)
+        .start();
+    };
+};
 ```
 
-During development it is also very handy to have the tests running continuously in the background. Whenever a source or test file is changed the tests are executed again. This can be achieved with the following gulp task. By default the `autoWatch` Karma option is enabled. All files defined in `karma.conf.js` are watched for changes.
+During development it is also very handy to have the tests running continuously in the background. Before starting the Karma test server the source and test files have to be built by gulp and the necessary watches have to be set up. If the test server would start earlier it is possible the source and test files aren't available yet and the initial tests could fail. Whenever a source or test file is changed the gulp watches will reprocess the source and test files and update them in the `dist` folder. The changes in the `dist` folder will trigger Karma to run all tests again.
 
 ``` js
 /* global __dirname */
@@ -316,13 +325,22 @@ During development it is also very handy to have the tests running continuously 
 import gulp from "gulp";
 import karma from "karma";
 
-gulp.task("test", callback => {
-    new karma.Server({
-        configFile: `${__dirname}/test/unit/karma.conf.js`
-    },
-    callback)
-    .start();
-});
+gulp.task("dev", ["build:app", "watch:app"], testWatch);
+gulp.task("build:app", ["build:app:src", "build:app:test"]);
+gulp.task("watch:app", ["watch:app:src", "watch:app:test"]);
+
+let testWatch = test(false);
+
+let test = singleRunEnabled => {
+    return callback => {
+        new karma.Server({
+            configFile: `${__dirname}/test/unit/karma.conf.js`,
+            singleRun: singleRunEnabled
+        },
+        callback)
+        .start();
+    };
+};
 ```
 
 ## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
