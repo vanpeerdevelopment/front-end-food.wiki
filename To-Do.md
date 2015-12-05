@@ -1,10 +1,5 @@
 ## Testing
 * [Protractor](https://angular.github.io/protractor/#/)
-* Write tests in ES6 ([preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html))
-* Import app code to test
-* Clean .eslintrc for tests
-* Use in gulp watch
-* Write app test
 * [ngDescribe](https://github.com/kensho/ng-describe)
 * [Istanbul](https://github.com/gotwarlost/istanbul)
 	
