@@ -16,27 +16,27 @@ karma init karma.conf.js
 
 * `basePath`  
 The root path location used to resolve all relative paths.
-* `browsers`  
-A list of [browsers](http://karma-runner.github.io/0.13/config/browsers.html) to use to run the tests. When Karma starts, it will automatically start all configured browsers.
 * `files`  
 A list of [files](http://karma-runner.github.io/0.13/config/files.html) to load in the browser. The order of the files determines the order in which the files get loaded in the browser. Multiple files matching a pattern are loaded in alphabetical order and each file is only loaded once.
+* `preprocessors`  
+A list of [preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html) to apply to your files before loading them in the browser. Make sure the preprocessors are installed locally using npm.
+* `browsers`  
+A list of [browsers](http://karma-runner.github.io/0.13/config/browsers.html) to use to run the tests. When Karma starts, it will automatically start all configured browsers.
 * `frameworks`  
-A list of test [frameworks](http://karma-runner.github.io/0.13/config/plugins.html) such as jasmine, mocha, qunit, ... to use, make sure they are installed locally using npm.
-* `logLevel`  
-Set the logging level: `config.LOG_DISABLE`, `config.LOG_ERROR`, `config.LOG_WARN`, `config.LOG_INFO`, `config.LOG_DEBUG`
+A list of test [frameworks](http://karma-runner.github.io/0.13/config/plugins.html) such as jasmine, mocha, qunit, ... to use. Make sure they are installed locally using npm.
+* `reporters`  
+A list of reporters to use. Make sure to install them using npm.
 * `plugins`  
 A list of [plugins](http://karma-runner.github.io/0.13/config/plugins.html) to load. Make sure the plugin is installed locally using npm.
 * `port`  
 The port on which the web server will be listening, default `9876`.
-* `preprocessors`  
-A list of [preprocessors](http://karma-runner.github.io/0.13/config/preprocessors.html) to apply to your files before running them. Make sure the preprocessors are installed locally using npm.
-* `reporters`  
-A list of reporters to use, make sure to install them using npm.
+* `logLevel`  
+Set the logging level: `config.LOG_DISABLE`, `config.LOG_ERROR`, `config.LOG_WARN`, `config.LOG_INFO`, `config.LOG_DEBUG`
 * `singleRun`  
 When true Karma will run all tests once and exit with code `0` or `1` depending on test failures.
 
 ### [Browsers](http://karma-runner.github.io/0.13/config/browsers.html)
-To automatically start certain browsers to run your tests, add the browser you would like to use to `browsers` in `karma.conf.js`. The browser names are case sensitive, make sure to use exactly the same name as in the documentation. Karma will need a launcher for the browser in order to be able to auto-capture the browser when running the tests. Install the [Karma launcher](https://www.npmjs.com/browse/keyword/karma-launcher) using npm. I prefer to run the unit tests using [PhantomJS](http://phantomjs.org/) to avoid having a browser window open all the during development and to avoid needing to install a browser on Travis. 
+To automatically start certain browsers to run your tests, add the browser you would like to use to `browsers` in `karma.conf.js`. The browser names are case sensitive, make sure to use exactly the same name as in the documentation. Karma will need a launcher for the browser in order to be able to auto-capture the browser when running the tests. Install the [Karma launcher](https://www.npmjs.com/browse/keyword/karma-launcher) using npm. I prefer to run the unit tests using [PhantomJS](http://phantomjs.org/) to avoid having a browser window open all the time during development and to avoid needing to install a real browser on Travis. 
 
 ``` bash
 npm install -D phantomjs
@@ -54,7 +54,7 @@ module.exports = function configure(config) {
 };
 ```
 
-If you forget to add the launcher to the `plugins` section. If you don't you could get the following error message.
+If you forget to add the launcher to the `plugins` section you could get the following error message.
 
 ```
 Can not load "PhantomJS", it is not registered!
@@ -122,7 +122,7 @@ module.exports = function configure(config) {
 };
 ```
 
-Don't forget to add the reporter to `plugins` to avoid following warning.
+Don't forget to add the reporter to `plugins` to avoid the 	following warning.
 
 ```
 Can not load "mocha", it is not registered!
@@ -150,7 +150,7 @@ Mocha is a testing framework which can be used in combination with Karma and Pro
 Several other testing frameworks exist, all with their own set of pros and cons. A code comparison can be found [here](https://github.com/thegrtman/javascript-test-framework-comparison).
 
 #### [QUnit](https://qunitjs.com/)
-QUnit is the oldest testing library of the four listed here. As mentioned in [this post](http://www.techtalkdc.com/which-javascript-test-library-should-you-use-qunit-vs-jasmine-vs-mocha/) it has quite a large userbase and good support but lacks some other things such as a fluent syntax, easy configuration, hard to use in combination with assertion libraries, easy asynchronous testing,...
+QUnit is the oldest testing library of the four listed here. As mentioned in [this post](http://www.techtalkdc.com/which-javascript-test-library-should-you-use-qunit-vs-jasmine-vs-mocha/) it has quite a large userbase and good support but lacks some other things such as a fluent syntax, easy configuration, easy asynchronous testing, ... It is also hard to use in combination with assertion libraries.
 
 #### [Jasmine](http://jasmine.github.io/)
 Jasmine is the most used [behavior driven](http://jasmine.github.io/2.3/introduction.html#section-Standalone_Distribution) testing framework. It's easy to configure and has a nice fluent api. Using 3rd party libraries is possible but not really necessary because the built-in [assertions](http://jasmine.github.io/2.3/introduction.html#section-Expectations) and [spies](http://jasmine.github.io/2.3/introduction.html#section-Spies) are quite good. As of version 2 it also better supports testing [asynchronous functions](http://jasmine.github.io/2.3/introduction.html#section-Asynchronous_Support).
@@ -161,7 +161,7 @@ I came across Tape when reading [this article](https://medium.com/javascript-sce
 #### [Mocha](http://mochajs.org/)
 Mocha is one of the newer BDD testing frameworks. It's similar to Jasmine. It can also be used with Karma and Protractor. But it doesn't have built-in assertions or spies. Instead you can configure which libraries you want to use.
 
-Mocha is being used in this project as testing framework because it looks pretty promising, easy to configure, has a nice fluent API and good support for testing asynchronous functions. I also quite like the separation of concerns, it just focuses on being a testing framework. Use Karma as test runner to configure which browser to run your tests in, which preprocessing to do, which reporting to provide. Use Mocha as a testing framework supporting you in writing nice behavior driven tests. Use an assertion library such as Chai to write your expectations and use a spying library such as Sinon to provide mocking.
+Mocha is being used in this project as testing framework because it looks pretty promising, easy to configure, has a nice fluent API and good support for testing asynchronous functions. I also quite like the separation of concerns. It just focuses on being a testing framework. Use Karma as test runner to configure which browser to run your tests in, which preprocessing to do, which reporting to provide. Use Mocha as a testing framework supporting you in writing nice behavior driven tests. Use an assertion library such as Chai to write your expectations and use a spying library such as Sinon to provide mocking.
 
 ### Installation
 ``` bash
@@ -239,7 +239,7 @@ mySpy.should.have.been.calledWith("foo");
 ```
 
 ## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
-Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific test linting configuration.
+Make sure to also lint your test files, after all it's also code you need to maintain. Linting tests might catch some silly mistakes which could lead to bad tests. You can add an `.eslintrc` configuration file in the test folder to overwrite or add some specific linting configuration for tests.
 
 ## Links
 * [Full spectrum testing with AngularJS and Karma](http://www.yearofmoo.com/2013/01/full-spectrum-testing-with-angularjs-and-karma.html)
