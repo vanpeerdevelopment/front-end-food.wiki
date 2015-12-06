@@ -1,7 +1,3 @@
-## Testing
-* [Protractor](https://angular.github.io/protractor/#/)
-* [ngDescribe](https://github.com/kensho/ng-describe)
-	
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
 	- static code analysis

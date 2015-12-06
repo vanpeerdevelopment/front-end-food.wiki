@@ -470,3 +470,4 @@ Make sure to also lint your test files, after all it's also code you need to mai
 * [Testing AngularJS ES 6](https://medium.com/@tomastrajan/proper-testing-of-angular-js-applications-with-es6-modules-8cf31113873f#.bkapcj56k)
 * [John Papa's Style Guide](https://github.com/johnpapa/angular-styleguide#testing)
 * [Unit Testing](http://slides.com/bahmutov/ng-describe#/)
+* [ngDescribe](https://github.com/kensho/ng-describe)
