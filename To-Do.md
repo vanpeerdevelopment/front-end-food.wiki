@@ -1,7 +1,6 @@
 ## Testing
 * [Protractor](https://angular.github.io/protractor/#/)
 * [ngDescribe](https://github.com/kensho/ng-describe)
-* [Istanbul](https://github.com/gotwarlost/istanbul)
 	
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
@@ -14,10 +13,6 @@
 * [Scrutinizer](https://scrutinizer-ci.com/)
 	- static code analysis + build + deploy
 	- only php, python, ruby
-* [Coveralls](https://coveralls.io/)
-	- Test coverage
-* [Codecov](https://codecov.io/)
-	- Test coverage
 
 ## HTML
 * favicon
