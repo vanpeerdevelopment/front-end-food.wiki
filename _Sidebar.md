@@ -14,4 +14,5 @@
 3. [GitHub Integrations](https://github.com/integrations)
   1. [Travis CI](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI)
   2. [Dependency Management](https://github.com/vanpeerdevelopment/front-end-food/wiki/Dependency-Management)
+  3. [Code Coverage](https://github.com/vanpeerdevelopment/front-end-food/wiki/Code-Coverage)
 4. [To Do](https://github.com/vanpeerdevelopment/front-end-food/wiki/To-Do)
