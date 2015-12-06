@@ -38,5 +38,6 @@
 * gulp: [csslint](https://www.npmjs.com/package/gulp-csslint), [autoprefixer](https://github.com/postcss/autoprefixer), [csscomb](https://github.com/koistya/gulp-csscomb)
 
 ## Posts
+* Update readme: technologies, how to run it
 * Front-end Project Directory
 * angulerNewRouter setup
