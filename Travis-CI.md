@@ -9,6 +9,7 @@
 ### [Customizing the build](http://docs.travis-ci.com/user/customizing-the-build/)
 ### Lifecyle
 A Travis build has a fixed lifecycle which has the following phases.
+
 1. `before_install`: 
 In this phase typically additional packages, such as Ubuntu packages are installed which are required by the build. In this phase you install services which are required to set up your general project environment. Some more information on what's possible can be found [here](http://docs.travis-ci.com/user/installing-dependencies/).
 2. `install`: all build required dependencies are installed, e.g. using `npm install`
