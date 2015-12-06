@@ -150,7 +150,7 @@ The `karma-babel-preprocessor` makes it possible to transpile all source and tes
 
 Install `karma-babel-preprocessor` using `npm` and add it to `karma.config.js` `plugins` section.
 
-To be able to use all ES2015 features a polyfill has to be used. Add `node_modules/babel-polyfill/dist/polyfill.js` to the `files` section before any transpiled code. To make use of ES2015 modules a module loader has to be loaded. [SystemJS](https://github.com/systemjs/systemjs) will be used in this case. Add `bower_components/es6-module-loader/dist/es6-module-loader.src.js` and `bower_components/system.js/dist/system.src.js` to the `files` section before any transpiled code.
+To be able to use all ES2015 features a polyfill has to be loaded. Add `node_modules/babel-polyfill/dist/polyfill.js` to the `files` section before any transpiled code. To make use of ES2015 modules a module loader has to be loaded. [SystemJS](https://github.com/systemjs/systemjs) will be used in this case. Add `bower_components/es6-module-loader/dist/es6-module-loader.src.js` and `bower_components/system.js/dist/system.src.js` to the `files` section before any transpiled code.
 
 Add the ES2015 source (`src/app/**/*.js`) and test (`test/unit/**/*.spec.js`) files to the `files` section and transpile them using `karma-babel-preprocessor` by adding them to the `preprocessors` section.
 
@@ -207,7 +207,7 @@ module.exports = function configure(config) {
 };
 ```
 
-Using this configuration all source and test code can be written in ES2015. All code will be transpiled to ES5 and modules will be converted into SystemJS modules before Karma loads it into a browser. There is only one small problem with this configuration, no single test will run. Normally Karma runs its test by loading all scripts defined in the `files` section in a browser. This way all tests are executed and the results are reported to the Karma server. But by using SystemJS all scripts are handled as modules and the only thing the transpiled code does is registering the entire script with SystemJS as shown below.
+Using this configuration all source and test code can be written in ES2015. All code will be transpiled to ES5 and modules will be converted into SystemJS modules before Karma loads it into a browser. There is only one small problem with this configuration, no single test will run. Normally Karma runs its test by loading all scripts defined in the `files` section in a browser. This way all tests are executed and the results are reported to the Karma server. But by using SystemJS all scripts are handled as modules and the only thing the transpiled code does when executed is registering the entire script with SystemJS as shown below.
 
 ``` js
 System.register("home/home.controller.spec", ["home/home.controller"], 
@@ -279,7 +279,91 @@ To execute the actual test code the module has to be [manually imported](https:/
 ```
 
 ### [gulp-babel](https://www.npmjs.com/package/gulp-babel)
-Instead of transpiling all code in karma with a preprocessor its better and easier to do this in gulp before starting the tests. This way all transpiling is handled in one single place. Also the exact transpiled code in production can be tested. This keeps the karma config file small and focused.
+Instead of transpiling all source and test code using `karma-babel-preprocessor` it is also possible to use `gulp-babel` during the gulp build to do this. This way all transpiling happens in one single place, the gulpfile. It also makes the Karma configuration much shorter and easier. The tests will now test exactly the code that will go to production.
+
+Before starting the test as part of the build first transpile the source and test code and process the vendor libraries. Next start a Karma server with your configuration file.
+
+``` js
+/* global __dirname */
+
+import gulp from "gulp";
+import sourceMaps from "gulp-sourcemaps";
+import babel from "gulp-babel";
+import karma from "karma";
+
+gulp.task("build", ["build:app", "build:vendor"], testSingleRun);
+gulp.task("build:app", ["build:app:src", "build:app:test"]);
+
+gulp.task("build:app:src", () => {
+    return gulp
+        .src(["src/app/**/*.js"])
+        .pipe(sourceMaps.init())
+        .pipe(babel({
+            moduleIds: true,
+            presets: ["es2015"],
+            plugins: ["transform-es2015-modules-systemjs"]
+        }))
+        ...
+        .pipe(sourceMaps.write("./"))
+        .pipe(gulp.dest("./dist/src/app/"));
+});
+
+gulp.task("build:app:test", () => {
+    return gulp
+        .src(["test/unit/**/*.spec.js"])
+        .pipe(sourceMaps.init())
+        .pipe(babel({
+            moduleIds: true,
+            presets: ["es2015"],
+            plugins: ["transform-es2015-modules-systemjs"]
+        }))
+        ...
+        .pipe(sourceMaps.write("./"))
+        .pipe(gulp.dest("./dist/test/unit/"));
+});
+
+gulp.task("build:vendor", [...]);
+
+let testSingleRun = test(true);
+let test = singleRunEnabled => {
+    return callback => {
+        new karma.Server({
+            configFile: `${__dirname}/test/unit/karma.conf.js`,
+            singleRun: singleRunEnabled
+        },
+        callback)
+        .start();
+    };
+};
+```
+
+The configuration file is now much simpler. `polyfill`, `es6-module-loader` and `system.js` are loaded from the `dist` folder to be able to use all ES2015 features and modules. Next all gulp transpiled source and test modules residing in the `dist` folder are loaded in the `files` section. Also all sourcemaps are loaded to be able to debug tests in the browser. Make sure to set `included` to false, this way the sourcemaps aren't loaded using a `<script>` tag. Loading sourcemaps as scripts would lead to errors since a sourcemap is just JSON not JavaScrip code. Due to a [bug](https://phabricator.babeljs.io/T6766) in babel 6 sourcemaps aren't working as they should. 
+
+``` js
+/* global module*/
+
+module.exports = function configure(config) {
+    config.set({
+        ...
+        files: [
+            "dist/src/vendor/polyfill.min.js",
+            "dist/src/vendor/es6-module-loader.min.js",
+            "dist/src/vendor/system.min.js",
+            "dist/src/app/**/*.js",
+            "dist/test/unit/**/*.spec.js",
+            {
+                pattern: "dist/**/*.js.map",
+                watched: false,
+                included: false
+            },
+            "test/unit/karma.bootstrap.js"
+        ],
+        ...
+    });
+};
+```
+
+At last `test/unit/karma.bootstrap.js` is loaded to import all test modules and to execute all test code inside them. This is the same as for the `karma-babel-preprocessor` configuration. The only difference is that the test files are now located in `/base/dist/test/unit/**/*.spec.js` instead of in `/base/test/unit/**/*.spec.js`. This needs to be taken into account in the `isTestFile` and `toTestName` functions.
 
 
 ## [Mocha](http://mochajs.org/)
