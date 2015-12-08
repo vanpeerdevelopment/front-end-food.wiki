@@ -10,7 +10,7 @@
 `sudo apt-get install sublime-text`
 
 ### Upgrade to Sublime Text 3
-After a couple of weeks of using Sublime Text 2 I couldn't open it anymore because it kept crashing on startup. That's when I decided to upgrade to Sublime Text 3. You can enable formating on save in the settings `HtmlPrettify - Set Plugin options`. It is also possible to override the default formatting settings and to specify which file extensions to apply the formatting to.
+After a couple of weeks of using Sublime Text 2 I couldn't open it anymore because it kept crashing on startup. That's when I decided to upgrade to Sublime Text 3.
 
 1. Remove Sublime Text 2  
 `sudo apt-get remove sublime-text`
@@ -108,10 +108,12 @@ GitGutter is a great package which will show small icons in the gutter indicatio
 JSONLint will annotate issues in your JSON files.
 
 ### [HTML-CSS-JS Prettify](https://packagecontrol.io/packages/HTML-CSS-JS%20Prettify)
-This package adds a formatter for HTMJ, CSS, JavaScript and JSON to you Sublime Text. It makes use of some Node based packages so it is necessary to have Node.js installed. Use `CTRL + SHIFT + H` to prettify a file. To have decent formatting of `<script>` in html change the following option.
+This package adds a formatter for HTML, CSS, JavaScript and JSON to you Sublime Text. It makes use of some Node based packages so it is necessary to have Node.js installed. Use `CTRL + SHIFT + H` to prettify a file. To have decent formatting of `<script>` in html change the following option.
 ``` json
 "indent_scripts": "normal"
 ```
+
+You can enable formating on save in the settings `HtmlPrettify - Set Plugin options`. It is also possible to override the default formatting settings and to specify which file extensions to apply the formatting to.
 
 ### [Travis YML Lint](https://packagecontrol.io/packages/Travis%20YML%20Lint)
 This package adds functionality to validate your `.travis.yml` files against [http://lint.travis-ci.org/](http://lint.travis-ci.org/) using `CTRL + ALT + T`. This key binding however opens the terminal in linux so it's better to override it with a user defined one, e.g. `CTRL + ALT + Y`.
