@@ -103,6 +103,22 @@ gulp.task("default", (callback) => {
 });
 ```
 
+## [gulp-plumber](https://www.npmjs.com/package/gulp-plumber)
+When during the execution of a gulp tasks something goes wrong and results in an error, the entire task will be stopped. The task will stop accepting any new data. This is particularly annoying when you are developing and have set up some watches to reload your changes in a browser. When saving a file in the middle of an edit it is most likely you have introduced some compilation problems. If then a watch is triggered, e.g. transpiling JavaScript, the task will error and stop accepting any more data. To avoid this make use of the [`plumber`](https://gist.github.com/floatdrop/8269868) plug-in. Pipe all data from `gulp.src` immediately through plumber.
+
+``` js
+import gulp from "gulp";
+import plumber from "gulp-plumber";
+
+gulp
+	.src("src")
+    .pipe(plumber())
+    .pipe(...)
+    .pipe(gulp.dest("dest");
+```
+
+By adding `plumber` to a task it is possible the task doesn't stop with an error anymore when a fault occurs. E.g. when transpiling a test file with a compilation problem, the test file will be skipped and these tests will not run. Make sure to cover such cases by having lint setup on all JavaScript files and by having a good set of unit and end-to-end tests. When using `plumber` always think twice what will happen in case of errors and whether there is a different test or task that will cover a potential error that is 'eaten' by `plumber`.
+
 ## [gulp-babel](https://www.npmjs.com/package/gulp-babel)
 `gulp-babel` allows you to write ES2015 code while browsers don't even fully support it yet. Babel will transpile your code to ES5 so browser understand your ES2015 scripts. To be able to transpile using gulp and Babel make sure you've got [`gulp-babel`](https://www.npmjs.com/package/gulp-babel) and [`babel-preset-es2015`](https://www.npmjs.com/package/babel-preset-es2015) installed as a project dependency using npm. In your `gulpfile` you can pipe all your JavaScript code through Babel, which is configured with the `es2015` preset. This will automatically enable all ES2015 babel plug-ins. 
 
