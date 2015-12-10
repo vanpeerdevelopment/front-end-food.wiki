@@ -426,6 +426,12 @@ gulp.task("serve", () => {
 });
 ```
 
+When running the gulp build it is possible you get a warning setting up some [watches failed](https://github.com/gulpjs/gulp/issues/217). This is due to a limit in the number of files a user can watch in linux. You can set this limit with following command.
+
+``` bash
+echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
+```
+
 ## [gulp-gh-pages](https://www.npmjs.com/package/gulp-gh-pages)
 gulp-gh-pages is a gulp plug-in that makes it possible to publish your static web pages to [GitHub pages](https://pages.github.com/) just by running a simple gulp task.  
 
