@@ -1,3 +1,20 @@
+## Tasks
+* Protractor Wiki
+	- control flow
+	- page objects
+	- ES2015
+	- chai as promised export
+* Protractor
+ 	- gulp
+	- es6
+	- modules (bootstrap script)
+	- chai as promised export (config)
+	- Page Object class (page)
+* Protractor QA
+* Protractor SauceLabs, BrowserStack
+* Write all unit tests
+* Code Coverage
+
 ## Code Analysis
 * [Code Climate](https://codeclimate.com/)
 	- static code analysis
