@@ -1,5 +1,4 @@
 ## Tasks
-* Protractor QA
 * Protractor SauceLabs, BrowserStack
 * Write all unit tests
 * Code Coverage

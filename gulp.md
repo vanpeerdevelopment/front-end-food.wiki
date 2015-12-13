@@ -422,6 +422,24 @@ gulp.task("test:e2e:server:stop", () => {
 });
 ```
 
+## [gulp-protractor-qa](https://www.npmjs.com/package/gulp-protractor-qa)
+`gulp-protractor-qa` is a great tool which gives you fast feedback about the locators used in your protractor tests. `protractor-qa` gets as input both the protractor test sources and the application html pages. It will check whether it can find a match for each locator used in the test sources in the application's html pages. If it can't find a match `protractor-qa` will give a warning. This is especially great during development. You'll get immediate feedback whether or not you're breaking some tests with your new changes. 
+
+If the protractor tests are written in ES2015 make sure to tell protractor to watch the transpiled sources in `dist`, since it is not able to parse ES2015.
+
+``` js
+import gulp from "gulp";
+import protractorQA from "gulp-protractor-qa";
+
+gulp.task("protractor-qa", () => {
+	 protractorQA.init({
+        runOnce: true,
+        testSrc: "dist/test/e2e/**/*.js",
+        viewSrc: "src/app/**/*.html"
+    });
+});
+```
+
 ## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
 `gulp-eslint` lets you lint your JavaScript code as part of your build. All JavaScript source code is piped through the `eslint` function. This way it will use the `.eslintrc` configuration file(s) of the project. Then the results are formatted using the default `eslint` formatter and sent to the `gulp` log. `eslint.failAfterError()` lets the build fail when a lint error occurred after linting all files. If you want faster feedback it is also possible to let the build fail after the first lint error with `eslint.failOnError()`.
 
