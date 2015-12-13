@@ -1,7 +1,8 @@
 ## Tasks
 * Protractor Wiki
-	- control flow
 	- page objects
+		+ https://github.com/SeleniumHQ/selenium/wiki/PageObjects
+		+ http://www.protractortest.org/#/page-objects
 	- ES2015
 	- chai as promised export
 * Protractor
