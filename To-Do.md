@@ -1,18 +1,12 @@
 ## Tasks
 * Protractor Wiki
-	- page objects
-		+ https://github.com/SeleniumHQ/selenium/wiki/PageObjects
-		+ http://www.protractortest.org/#/page-objects
-	- ES2015
-	- chai as promised export
+	- gulp protractor
+	- travis
 * Protractor
  	- gulp
-	- es6
-	- modules (bootstrap script)
-	- chai as promised export (config)
-	- Page Object class (page)
-* Protractor QA
+ 	- Travis
 * Protractor SauceLabs, BrowserStack
+* Protractor QA
 * Write all unit tests
 * Code Coverage
 

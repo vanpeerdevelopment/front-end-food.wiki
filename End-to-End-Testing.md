@@ -133,6 +133,119 @@ You can add `browser.pause()` in your end-to-end test to activate the debugger. 
 
 
 ## Protractor ES2015
+### Transpiling
+Transpile all end-to-end JavaScript code with Babel using SystemJS as module system. When all code is transpiled it is concatenated in one big file and written to the `dist` folder.
+
+``` js
+import gulp from "gulp";
+import babel from "gulp-babel";
+import concat from "gulp-concat";
+
+gulp.task("build:app:test:e2e", () => {
+    return gulp
+        .src("test/e2e/**/*.js")
+        .pipe(babel({
+            moduleIds: true,
+            presets: ["es2015"],
+            plugins: ["transform-es2015-modules-systemjs"]
+        }))
+        .pipe(concat("e2e.js"))
+        .pipe("dist/test/e2e/");
+});
+```
+
+### Module Loading
+After transpiling, all end-to-end JavaScript code is converted to ES5. To be able to run this transpiled code you need to load the `babel-polyfill`. Transpiling the code wrapped all test code with `system.register`. To be able to execute `e2e.js` you need to first load `es6-module-loader` and `system.js`. Now it is possible to execute `e2e.js`. The only thing this will do is register all the files together with their `imports` and `exports` with SystemJS. Loading all those files before running the protractor tests can be done using the `beforeLaunch` hook. With the NodeJs `require` function you can synchronously import the necessary files.
+
+``` js
+/* protractor.conf.js */
+
+exports.config = {
+		...
+    beforeLaunch: function beforeLaunch() {
+        require("dist/src/vendor/polyfill.min.js");
+        require("dist/src/vendor/es6-module-loader.min.js");
+        require("dist/src/vendor/system.min.js");
+        require("dist/test/e2e/e2e.js");
+    },
+    ...
+};
+```
+
+### Running the Tests
+Now that all protractor test code is transpiled and registered with SystemJS, the tests themselves need to be executed. This can be done by loading one `protractor.bootstrap.js` file which will bootstrap all other test files. The bootstrap file will `import` all end-to-end test files with SystemJS. This will return a promise for each test file which will resolve once the test is entirely executed. To wait until all tests finish before ending the bootstrap script, all test promises are collected using `Promise.all` and this combined promise is returned. Mocha's [asynchronous support](http://mochajs.org/#asynchronous-code) will automatically wait for the promise to resolve before stopping the bootstrap script.
+
+``` js
+/* protractor.conf.js */
+
+exports.config = {
+		...
+    specs: ["protractor.bootstrap.js"],
+    ...
+};
+```
+
+```js 
+/* protractor.bootstrap.js */
+
+describe("protractor", function() {
+    it("should bootstrap", function() {
+        return Promise.all([
+            System.import("spec/e2e.spec")
+        ]);
+    });
+});
+```
+
+### Page Objects
+To make the tests really readable you can make use of the [page object pattern](https://github.com/SeleniumHQ/selenium/wiki/PageObjects). Each page in the application is represented by a [page class](http://www.protractortest.org/#/page-objects) which will provide all actions and assertions possible on this page.
+
+``` js
+import HomePage from "page/home.page";
+
+describe("Application", () => {
+    it("should have a title", () => {
+        HomePage
+            .open()
+            .assertBrowserTitle();
+    });
+});
+```
+
+``` js
+/* page/home.page.js */
+
+import expect from "config/chai.config";
+
+export default class HomePage {
+
+    constructor() {
+        browser.get("");
+    }
+
+    assertBrowserTitle() {
+        expect(browser.getTitle()).to.eventually.equal("Front End Food");
+        return this;
+    }
+
+    static open() {
+        return new HomePage();
+    }
+}
+```
+
+### Chai Configuration
+As mentioned in the frameworks section it is possible to use Mocha as testing framework in combination with `chai-as-promised`. To do this you need to configure `chai` to use `chai-as-promised` and use the resulting `expect` function as assertion function. To avoid needing to do this in every test file it is possible to create a separate configuration file for this and export the resulting `expect` function. Now it can be imported wherever necessary without duplicating the configuration.
+
+``` js
+/* config/chai.config.js */
+
+let chai = require("chai");
+let chaiAsPromised = require("chai-as-promised");
+
+chai.use(chaiAsPromised);
+export default chai.expect;
+```
 
 
 ## [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
