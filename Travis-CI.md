@@ -82,6 +82,28 @@ The default command to run the build is `npm test`, you can specify in you `pack
 	[script: npm test] 		<- default script command
 	script: gulp build 		<- custom gulp script command
 
+## GUI Testing
+When testing an application you normally have a set of end-to-end tests which click through the application like a real user would do. To be able to run this kind of tests on Travis you need to set up a virtual display before running the build. The tool used for this job is [`xvfb`](https://docs.travis-ci.com/user/gui-and-headless-browsers/#Using-xvfb-to-Run-Tests-That-Require-a-GUI).
+
+``` yaml
+before_script:
+    - export DISPLAY=:99.0
+    - sh -e /etc/init.d/xvfb start
+    - sleep 3 # give xvfb some time to start
+```
+
+When end-to-end testing a web application you need a browser. By default an old firefox version is installed on every Travis instance. It is possible to install a specific version using the [firefox addon](https://docs.travis-ci.com/user/firefox/). The addon will update firefox before any of the travis lifecycle steps are executed.
+
+``` yaml
+# install latest version
+addons:
+    firefox: latest
+
+# install v39.0
+addons:
+    firefox: 39.0
+```
+
 ## Apps
 A [chrome add-on](https://chrome.google.com/webstore/detail/my-travis/ddlafmkcenhiahiikbgjemcbdengmjbg) is available to monitor your Travis CI build statuses. Once added you'll quickly be able to check the current status of your builds.
 
@@ -89,7 +111,6 @@ A [chrome add-on](https://chrome.google.com/webstore/detail/my-travis/ddlafmkcen
 * [`.travis.yml` validation](http://lint.travis-ci.org/)
 * [Documentation](http://docs.travis-ci.com/)
 * [Setting up services and databases](http://docs.travis-ci.com/user/database-setup/)
-* [GUI and headless browser testing](http://docs.travis-ci.com/user/gui-and-headless-browsers/)
 * [Using docker in builds](http://docs.travis-ci.com/user/docker/)
 * [Language guides](http://docs.travis-ci.com/user/language-specific/)
 * [Deployment guides](http://docs.travis-ci.com/user/deployment/)

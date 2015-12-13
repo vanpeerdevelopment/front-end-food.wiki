@@ -1,10 +1,6 @@
 ## Tasks
-* Protractor Wiki
-	- travis
-* Protractor
- 	- Travis
-* Protractor SauceLabs, BrowserStack
 * Protractor QA
+* Protractor SauceLabs, BrowserStack
 * Write all unit tests
 * Code Coverage
 
