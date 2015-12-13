@@ -1,9 +1,7 @@
 ## Tasks
 * Protractor Wiki
-	- gulp protractor
 	- travis
 * Protractor
- 	- gulp
  	- Travis
 * Protractor SauceLabs, BrowserStack
 * Protractor QA

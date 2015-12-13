@@ -314,23 +314,28 @@ To run the tests a new Karma test server instance is created. An options object 
 /* global __dirname */
 
 import gulp from "gulp";
+import runSequence from "run-sequence";
 import karma from "karma";
 
-gulp.task("build", ["build:app"], testSingleRun);
+gulp.task("build", callback => {
+    runSequence(
+        ...
+        ["build:app", "build:vendor", ...],
+        "test:unit",
+        ...
+        callback);
+});
 gulp.task("build:app", ["build:app:src", "build:app:test"]);
 
-let testSingleRun = test(true);
-
-let test = singleRunEnabled => {
-    return callback => {
-        new karma.Server({
+gulp.task("test:unit", callback => {
+    new karma.Server(
+        {
             configFile: `${__dirname}/test/unit/karma.conf.js`,
-            singleRun: singleRunEnabled
+            singleRun: true
         },
         callback)
-        .start();
-    };
-};
+    .start();
+});
 ```
 
 During development it is also very handy to have the tests running continuously in the background. Before starting the Karma test server the source and test files have to be built by gulp and the necessary watches have to be set up. If the test server would start earlier it is possible the source and test files aren't available yet and the initial tests could fail. Whenever a source or test file is changed the gulp watches will reprocess the source and test files and update them in the `dist` folder. The changes in the `dist` folder will trigger Karma to run all tests again.
@@ -339,24 +344,82 @@ During development it is also very handy to have the tests running continuously 
 /* global __dirname */
 
 import gulp from "gulp";
+import runSequence from "run-sequence";
 import karma from "karma";
 
-gulp.task("dev", ["build:app", "watch:app"], testWatch);
-gulp.task("build:app", ["build:app:src", "build:app:test"]);
+gulp.task("dev", callback => {
+    runSequence(
+        "build",
+        ["watch:app", "watch:vendor", "watch:test:unit", "serve"],
+        callback);
+});
 gulp.task("watch:app", ["watch:app:src", "watch:app:test"]);
 
-let testWatch = test(false);
-
-let test = singleRunEnabled => {
-    return callback => {
-        new karma.Server({
+gulp.task("watch:test:unit", callback => {
+    new karma.Server(
+        {
             configFile: `${__dirname}/test/unit/karma.conf.js`,
-            singleRun: singleRunEnabled
+            singleRun: false
         },
         callback)
-        .start();
-    };
-};
+    .start();
+});
+```
+
+## [gulp-protractor](https://www.npmjs.com/package/gulp-protractor)
+The protractor end-to-end tests can only be started when the entire app is built because a web server running the application needs to be started to test against and because the test code which is written in ES2015 needs to be transpiled before it can be executed. 
+
+Before starting the end-to-end tests a web server running the application is started. Next the protractor tests are executed and at last the webserver is stopped.
+
+``` js
+import gulp from "gulp";
+import runSequence from "run-sequence";
+import browserSync from "browser-sync";
+import protractorLib from "gulp-protractor";
+
+const protractor = protractorLib.protractor;
+
+gulp.task("build", callback => {
+    runSequence(
+        ...
+        ["build:app", "build:vendor", ...],
+        "test:e2e",
+        ...
+        callback);
+});
+
+gulp.task("test:e2e", callback => {
+    runSequence(
+    	"test:e2e:server:start", 
+    	"test:e2e:protractor", 
+    	"test:e2e:server:stop", 
+    	callback);
+});
+
+gulp.task("test:e2e:server:start", callback => {
+    browserSyncServer.init(
+        {
+            open: false,
+            server: {
+                baseDir: "dist/src"
+            }
+        },
+        callback
+    );
+});
+
+gulp.task("test:e2e:protractor", () => {
+    return gulp
+        .src("test/e2e/protractor.bootstrap.js")
+        .pipe(protractor({
+            configFile: "test/e2e/protractor.conf.js"
+        }))
+        .on("error", err => { throw err; });
+});
+
+gulp.task("test:e2e:server:stop", () => {
+    browserSyncServer.exit();
+});
 ```
 
 ## [gulp-eslint](https://www.npmjs.com/package/gulp-eslint)
