@@ -1,5 +1,7 @@
 ## Tasks
-* Protractor SauceLabs, BrowserStack
+* SauceLabs, BrowserStack
+	- Karma
+	- Protractor
 * Write all unit tests
 * Code Coverage
 
