@@ -2,6 +2,7 @@
 * SauceLabs, BrowserStack
 	- Karma
 	- Protractor
+		+ http://dev.topheman.com/setup-travis-ci-saucelabs-for-protractor/
 * Disable Angular html5Mode since it requires [server config](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode)
 * Write all unit tests
 * Code Coverage

@@ -12,8 +12,9 @@
   7. [Style Checking and Linting](https://github.com/vanpeerdevelopment/front-end-food/wiki/Style-Checking-and-Linting)
   8. [Unit Testing](https://github.com/vanpeerdevelopment/front-end-food/wiki/Unit-Testing)
   9. [End to End Testing](https://github.com/vanpeerdevelopment/front-end-food/wiki/End-to-End-Testing)
-3. [GitHub Integrations](https://github.com/integrations)
+3. Integrations
   1. [Travis CI](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI)
   2. [Dependency Management](https://github.com/vanpeerdevelopment/front-end-food/wiki/Dependency-Management)
   3. [Code Coverage](https://github.com/vanpeerdevelopment/front-end-food/wiki/Code-Coverage)
+  4. [Sauce Labs](https://github.com/vanpeerdevelopment/front-end-food/wiki/Sauce-Labs)
 4. [To Do](https://github.com/vanpeerdevelopment/front-end-food/wiki/To-Do)
