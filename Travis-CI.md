@@ -59,7 +59,7 @@ Sometimes it is necessary to put some sensitive private data in the `.travis.yml
 `gem install travis`
 2. Change directory to your project directory to use the correct public key  
 `cd project`
-3. Use the `ecntrypt` command  
+3. Use the `encrypt` command  
 `travis encrypt PASSWORD=secret`
 4. Put the result in the `env` section of `.travis.yml`  
 `env:`  
