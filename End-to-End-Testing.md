@@ -48,6 +48,14 @@ sudo apt-get install oracle-java8-installer
 node_modules/protractor/bin/webdriver-manager start
 ```
 
+Manually updating webdriver after installing protractor with `npm` is easy to forget. To avoid having to do this manually every time a clean `npm install`is done you can add the update as a `postinstall` script to `package.json`. This way webdriver will be updated automatically after doing `npm install`.
+
+``` json
+"scripts": {
+	"postinstall": "node_modules/protractor/bin/webdriver-manager update"
+}
+```
+
 ### [Configuration](https://github.com/angular/protractor/blob/master/docs/referenceConf.js)
 * `seleniumAddress`  
 The address of a running Selenium server to connect to.
