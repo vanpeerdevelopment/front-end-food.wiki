@@ -45,6 +45,8 @@ app.config($locationProvider => $locationProvider.html5Mode(true));
 </head>
 ```
 
+By enabling html5Mode it isn't possible anymore to refresh pages or to go directly to a certain url in the application. A `404` will be returned saying the page can not be found. To make this work some [server side rewrites](https://github.com/angular-ui/ui-router/wiki/Frequently-Asked-Questions#how-to-configure-your-server-to-work-with-html5mode) need to be done.
+
 ## Dependency Injection
 Angular's `$injector` has three different ways to know which services to [inject](https://docs.angularjs.org/guide/di#dependency-annotation) into functions.
 
