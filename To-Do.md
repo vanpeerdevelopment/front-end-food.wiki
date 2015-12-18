@@ -3,7 +3,7 @@
 	- Karma
 	- Protractor
 		+ http://dev.topheman.com/setup-travis-ci-saucelabs-for-protractor/
-* Write all unit tests
+* Write about ngDeannotate in unit tests
 * Code Coverage
 
 ## Code Analysis
