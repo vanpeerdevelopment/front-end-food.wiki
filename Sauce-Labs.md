@@ -88,7 +88,7 @@ Next add a karma configuration for Sauce Labs which imports the common configura
 When the Karma tests are started using `karma-sauce-launcher` a [Sauce Connect](https://wiki.saucelabs.com/display/DOCS/Using+Sauce+Connect+for+Testing+Behind+the+Firewall+or+on+Localhost) tunnel is created between the continuous integration server and Sauce Labs. The `username` and `accessKey` are used to connect to the correct account. The `tunnelIdentifier` is used as id for this tunnel. The tunnel is necessary to make it possible for the Sauce Connect browser to connect to the Karma server started on the continuous integration server.
 
 ``` js
-/* karma.saucelabs.config.js */
+/* karma.ci.config.js */
 
 var KarmaConfigBuilder = require("./karma.common.config");
 
@@ -108,7 +108,7 @@ var browsers = {
 };
 
 var sauceLabsConfig = {
-    username: <username>,
+    username: process.env.SAUCE_USERNAME,
     accessKey: process.env.SAUCE_ACCESS_KEY,
     build: `<project name> (Travis #${process.env.TRAVIS_BUILD_NUMBER})`,
     testName: "<project name> Unit Tests",
@@ -137,9 +137,9 @@ import karma from "karma";
 
 let karmaConfigFile = () => {
     if(process.env.CI) {
-        return `${__dirname}/test/unit/config/karma.saucelabs.config.js`;
+        return `${__dirname}/test/unit/config/karma.ci.config.js`;
     }
-    return `${__dirname}/test/unit/config/karma.phantomjs.config.js`;
+    return `${__dirname}/test/unit/config/karma.local.config.js`;
 };
 
 let unitTest = (singleRun, callback) => {
@@ -157,12 +157,13 @@ gulp.task("test:unit", callback => {
 });
 ```
 
-As a last step make sure to make the `SAUCE_ACCESS_KEY` environment variable available during the Travis build by adding it to `.travis.yml` as a [secure environment variable](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI#encrypting-variables).
+As a last step make sure to make `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` environment variables available during the Travis build by adding it to `.travis.yml` as a [secure environment variable](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI#encrypting-variables).
 
 ``` yml
 ...
 env:
     global:
+    	- SAUCE_USERNAME=vanpeerdevelopment
         - secure: "..."
 ...
 ```
