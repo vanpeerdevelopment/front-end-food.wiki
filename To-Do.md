@@ -1,8 +1,5 @@
 ## Tasks
-* SauceLabs, BrowserStack
-	- Karma
-	- Protractor
-		+ http://dev.topheman.com/setup-travis-ci-saucelabs-for-protractor/
+* [SauceLabs Protractor](http://dev.topheman.com/setup-travis-ci-saucelabs-for-protractor/)
 * Code Coverage
 
 ## Code Analysis

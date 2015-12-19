@@ -6,35 +6,163 @@ My favorite service is Sauce Labs because it is totally free for [open source](h
 
 
 ## [karma-sauce-launcher](https://www.npmjs.com/package/karma-sauce-launcher)
-[Unit Test in real browsers](https://blog.codecentric.de/en/2014/11/testing-javascript-karma-and-saucelabs/)
-2. Remember username and access key
-3. Install [karma-sauce-launcher](https://www.npmjs.com/package/karma-sauce-launcher)
-4. Copy current karma config
-5. Configure karma ([example](https://github.com/angular/angular.js/blob/master/karma-shared.conf.js))
-  1. Browsers:
-  	1. Remove phantomjs
-  	2. Add all browser names you want to test, will be references in customLaunchers
-  2. Add [customLaunchers](https://saucelabs.com/platforms/) for all browser names you just added 
-  	  1. base: SauceLabs
-  	  2. browserName
-  	  3. version
-  	  4. platform
-  	  5. deviceOrientation: portrait, landscape
-  3. sauceLabs: config properties shared across all browsers
-  	1. username: default process.env.SAUCE_USERNAME
-  	2. accesKey: default process.env.SAUCE_ACCESS_KEY
-  	3. [connectOpions](https://github.com/bermi/sauce-connect-launcher#advanced-usage): options to send to sauce connect
-  	4. build: id of the build, set by CI
-  	5. testName: name of the unit test group
-  	6. tunnelIdentifier: id of sauce connect tunnel
-  	7. tags: for filtering in sauce labs account
-  4. reporters: add sauceLabs to report test results to saucelabs
-  5. plugins
-    1. remove karma-phantomjs-launcher
-    2. add karma-sauce-launcher
-  6. singleRun: true
-  7. Concurrency: 5
-  8. captureTimeout
-6. Travis
-  1. add accesKey as secure env variable and use in conf file
-  2. use correct karma.conf file in gulpfile based on CI env var
+When running unit tests locally it is interesting to run them using [PhantomJS](http://phantomjs.org/). This way the local build is not dependent on certain browsers being installed. But in reality the JavaScript code won't be executed in PhantomJS, but in real browsers. So it is safer to run unit tests in those real browsers. To make sure all unit tests are executed in real browsers, the continuous integration server will integrate with Sauce Labs and run the unit tests across a set of different browsers. To get it all working following [blog post](https://blog.codecentric.de/en/2014/11/testing-javascript-karma-and-saucelabs/) and the [`karma-sauce-launcher`](https://www.npmjs.com/package/karma-sauce-launcher) documentation are good starting points.
+
+As a first step install `karma-sauce-launcher`.
+``` bash
+npm install -D karma-sauce-launcher
+```
+
+Now a karma configuration file for executing all tests on Sauce Labs needs to be created. It will be very similar to the local configuration file. To avoid duplicating all configuration, extract the common configuration in a separate file. All defaults are configured in this file. It is possible to adapt or extend this default configuration with the provided builder API.
+
+``` js
+/* karma.common.config.js */
+
+module.exports = function KarmaConfigBuilder() {
+    this.commonConfig = {
+        basePath: "...",
+        files: [...],
+        browsers: [],
+        frameworks: [...],
+        reporters: [...],
+        plugins: [...],
+        port: 9876
+    };
+
+    this.withBrowsers = function withBrowser(browsers) {
+        this.commonConfig.browsers = 
+        	this.commonConfig.browsers.concat(browsers);
+        return this;
+    };
+
+    this.withCustomLaunchers = function withCustomLaunchers(launchers) {
+        this.commonConfig.customLaunchers = launchers;
+        return this;
+    };
+
+    this.withSauceLabsConfig = function withSauceLabsConfig(config) {
+        this.commonConfig.sauceLabs = config;
+        return this;
+    };
+
+    this.withReporter = function withReporter(reporter) {
+        this.commonConfig.reporters.push(reporter);
+        return this;
+    };
+
+    this.withPlugin = function withPlugin(plugin) {
+        this.commonConfig.plugins.push(plugin);
+        return this;
+    };    
+
+    this.withConcurrency = function withConcurrency(concurrency) {
+        this.commonConfig.concurrency = concurrency;
+        return this;
+    };
+
+    this.withCaptureTimeout = function withCaptureTimeout(timeout) {
+        this.commonConfig.captureTimeout = timeout;
+        return this;
+    };
+
+    this.build = function build() {
+        return this.commonConfig;
+    };
+};
+```
+
+Next add a karma configuration for Sauce Labs which imports the common configuration as a base configuration.
+
+1. Configure all browsers the unit tests should be executed in.
+2. Configure the [custom launchers](https://www.npmjs.com/package/karma-sauce-launcher#customlaunchers-config-properties) for all defined browsers.
+3. Configure Sauce Labs [options](https://www.npmjs.com/package/karma-sauce-launcher#saucelabs-config-properties-shared-across-all-browsers). 
+	1. The access key will be available on Travis as a secure environment variable. 
+	2. The `build` option will be used to group all tests executed in the different browsers in the Sauce Labs dashboard.
+	3. The `testName`will be used as the name to group all unit tests per browser.
+	4. The `tunnelIdentifier` is the id for the Sauce Connect tunnel which will be used.
+4. The Sauce Labs reporter will make sure the Karma server will report the test results to Sauce Labs.
+5. Include the `karma-sauce-launcher` plugin.
+6. Concurrency is set at 5, this is the maximum concurrent vm's available with a free account on Sauce Labs.
+7. The browser capture timeout is increased to give the Sauce Labs browsers time to connect with the Karma server.
+
+When the Karma tests are started using `karma-sauce-launcher` a [Sauce Connect](https://wiki.saucelabs.com/display/DOCS/Using+Sauce+Connect+for+Testing+Behind+the+Firewall+or+on+Localhost) tunnel is created between the continuous integration server and Sauce Labs. The `username` and `accessKey` are used to connect to the correct account. The `tunnelIdentifier` is used as id for this tunnel. The tunnel is necessary to make it possible for the Sauce Connect browser to connect to the Karma server started on the continuous integration server.
+
+``` js
+/* karma.saucelabs.config.js */
+
+var KarmaConfigBuilder = require("./karma.common.config");
+
+var browsers = {
+    launchers: {
+        sauceLabsChrome45Linux: {
+            base: "SauceLabs",
+            browserName: "chrome",
+            version: "45",
+            platform: "Linux"
+        },
+        ...
+    },
+    names: function names() {
+        return Object.keys(this.launchers);
+    }
+};
+
+var sauceLabsConfig = {
+    username: <username>,
+    accessKey: process.env.SAUCE_ACCESS_KEY,
+    build: `<project name> (Travis #${process.env.TRAVIS_BUILD_NUMBER})`,
+    testName: "<project name> Unit Tests",
+    tunnelIdentifier: process.env.TRAVIS_JOB_NUMBER
+};
+
+module.exports = function configure(config) {
+    config.set(
+        new KarmaConfigBuilder()
+            .withBrowsers(browsers.names())					// (1)
+            .withCustomLaunchers(browsers.launchers)		// (2)
+            .withSauceLabsConfig(sauceLabsConfig)			// (3)
+            .withReporter("saucelabs")						// (4)
+            .withPlugin("karma-sauce-launcher")				// (5)
+            .withConcurrency(5)								// (6)
+            .withCaptureTimeout(200000)						// (7)
+            .build());
+};
+```
+  
+Next the `gulpfile` has to be adapted to use the correct Karma configuration file locally and on CI. When running on Travis the environment variable `CI` will be true. This can be used to identify on which environment the build is being executed.
+
+``` js
+import gulp from "gulp";
+import karma from "karma";
+
+let karmaConfigFile = () => {
+    if(process.env.CI) {
+        return `${__dirname}/test/unit/config/karma.saucelabs.config.js`;
+    }
+    return `${__dirname}/test/unit/config/karma.phantomjs.config.js`;
+};
+
+let unitTest = (singleRun, callback) => {
+    new karma.Server(
+        {
+            configFile: karmaConfigFile(),
+            singleRun
+        },
+        callback)
+    .start();
+};
+
+gulp.task("test:unit", callback => {
+    unitTest(true, callback);
+});
+```
+
+As a last step make sure to make the `SAUCE_ACCESS_KEY` environment variable available during the Travis build by adding it to `.travis.yml` as a [secure environment variable](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI#encrypting-variables).
+
+``` yml
+...
+env:
+    global:
+        - secure: "..."
+...
+```
