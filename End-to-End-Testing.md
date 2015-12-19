@@ -163,14 +163,16 @@ gulp.task("build:app:test:e2e", () => {
 ```
 
 ### Module Loading
-After transpiling, all end-to-end JavaScript code is converted to ES5. To be able to run this transpiled code you need to load the `babel-polyfill`. Transpiling the code wrapped all test code with `system.register`. To be able to execute `e2e.js` you need to first load `es6-module-loader` and `system.js`. Now it is possible to execute `e2e.js`. The only thing this will do is register all the files together with their `imports` and `exports` with SystemJS. Loading all those files before running the protractor tests can be done using the `beforeLaunch` hook. With the NodeJs `require` function you can synchronously import the necessary files.
+After transpiling, all end-to-end JavaScript code is converted to ES5. To be able to run this transpiled code you need to load the `babel-polyfill`. Transpiling the code wrapped all test code with `system.register`. To be able to execute `e2e.js` you need to first load `es6-module-loader` and `system.js`. Now it is possible to execute `e2e.js`. The only thing this will do is register all the files together with their `imports` and `exports` with SystemJS. Loading all those files before running the protractor tests can be done using the `onPrepare` hook. With the NodeJs `require` function you can synchronously import the necessary files.
+
+If `multiCapabilities` are being run the `onPrepare` will be executed for each capability before the tests are executed. This is an important difference with the `beforeLaunch` hook. This hook will only be executed once. Loading the libraries should be done for each capability, otherwise the tests will fail.
 
 ``` js
 /* protractor.conf.js */
 
 exports.config = {
 		...
-    beforeLaunch: function beforeLaunch() {
+    onPrepare: function onPrepare() {
         require("dist/src/vendor/polyfill.min.js");
         require("dist/src/vendor/es6-module-loader.min.js");
         require("dist/src/vendor/system.min.js");

@@ -77,15 +77,14 @@ Next add a karma configuration for Sauce Labs which imports the common configura
 2. Configure the [custom launchers](https://www.npmjs.com/package/karma-sauce-launcher#customlaunchers-config-properties) for all defined browsers.
 3. Configure Sauce Labs [options](https://www.npmjs.com/package/karma-sauce-launcher#saucelabs-config-properties-shared-across-all-browsers). 
 	1. The access key will be available on Travis as a secure environment variable. 
-	2. The `build` option will be used to group all tests executed in the different browsers in the Sauce Labs dashboard.
-	3. The `testName`will be used as the name to group all unit tests per browser.
-	4. The `tunnelIdentifier` is the id for the Sauce Connect tunnel which will be used.
+	2. `startConnect` is disabled since Travis will set up the [Sauce Connect](https://wiki.saucelabs.com/display/DOCS/Using+Sauce+Connect+for+Testing+Behind+the+Firewall+or+on+Localhost) tunnel. The tunnel makes it possible for the Sauce Labs browsers to connect to the Karma server running on Travis.
+	3. The `build` option will be used to group all tests executed in the different browsers in the Sauce Labs dashboard.
+	4. The `testName`will be used as the name to group all unit tests per browser.
+	5. The `tunnelIdentifier` is the id for the Sauce Connect tunnel which will be used.
 4. The Sauce Labs reporter will make sure the Karma server will report the test results to Sauce Labs.
 5. Include the `karma-sauce-launcher` plugin.
 6. Concurrency is set at 5, this is the maximum concurrent vm's available with a free account on Sauce Labs.
 7. The browser capture timeout is increased to give the Sauce Labs browsers time to connect with the Karma server.
-
-When the Karma tests are started using `karma-sauce-launcher` a [Sauce Connect](https://wiki.saucelabs.com/display/DOCS/Using+Sauce+Connect+for+Testing+Behind+the+Firewall+or+on+Localhost) tunnel is created between the continuous integration server and Sauce Labs. The `username` and `accessKey` are used to connect to the correct account. The `tunnelIdentifier` is used as id for this tunnel. The tunnel is necessary to make it possible for the Sauce Connect browser to connect to the Karma server started on the continuous integration server.
 
 ``` js
 /* karma.ci.config.js */
@@ -110,6 +109,7 @@ var browsers = {
 var sauceLabsConfig = {
     username: process.env.SAUCE_USERNAME,
     accessKey: process.env.SAUCE_ACCESS_KEY,
+    startConnect: false,
     build: `<project name> (Travis #${process.env.TRAVIS_BUILD_NUMBER})`,
     testName: "<project name> Unit Tests",
     tunnelIdentifier: process.env.TRAVIS_JOB_NUMBER
@@ -157,13 +157,39 @@ gulp.task("test:unit", callback => {
 });
 ```
 
-As a last step make sure to make `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` environment variables available during the Travis build by adding it to `.travis.yml` as a [secure environment variable](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI#encrypting-variables).
+As a last step make sure to make `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` environment variables available during the Travis build by adding it to `.travis.yml` as a [secure environment variable](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI#encrypting-variables). Also enable the Sauce Connect addon which will use those environment variables to set up a tunnel between Travis and Sauce Labs.
 
 ``` yml
 ...
+addons
+    sauce_connect: true
 env:
     global:
     	- SAUCE_USERNAME=vanpeerdevelopment
         - secure: "..."
 ...
 ```
+
+## [Protractor](http://www.protractortest.org/#/server-setup#remote-selenium-server)
+* Extract common protractor config in separate file (code)
+* configure saucelabs
+	- withSauceUsername
+	- withSauceAccessKey
+	- sauceSeleniumAddress defaults to ondemand.saucelabs.com:80/wd/hub, port 80 is ok because sauce connect tunnel on travis will be listening on this port and forwarding traffic to sauce connect selenium server
+	- add capabilities
+		+ browsername, version, os
+		+ build: used to group all tests executed in the different browsers in the Sauce Labs dashboard
+		+ name for the e2e test group for a browser
+		+ tunnelidentifier for the sauce connect tunnel
+	- maxSessions 5
+* Update gulpfile to select correct configfile (code)
+* Make sure SAUCE_USERNAME and SUACE_ACCESS_KEY are available as env vars on travis (code)
+* Manually set up the sauce connect tunnel with travis, protractor won't do this on itself like karma-sauce-launcer does by default, make sure to disable autostartup for karma now
+	addons:
+	  sauce_connect: true
+
+
+* http://www.protractortest.org/#/server-setup#remote-selenium-server
+* https://support.saucelabs.com/customer/portal/articles/2029412-running-protractor-tests-on-sauce-labs
+* http://dev.topheman.com/setup-travis-ci-saucelabs-for-protractor/
+* https://docs.travis-ci.com/user/sauce-connect/
