@@ -365,6 +365,66 @@ module.exports = function configure(config) {
 
 At last `test/unit/karma.bootstrap.js` is loaded to import all test modules and to execute all test code inside them. This is the same as for the `karma-babel-preprocessor` configuration. The only difference is that the test files are now located in `/base/dist/test/unit/**/*.spec.js` instead of in `/base/test/unit/**/*.spec.js`. This needs to be taken into account in the `isTestFile` and `toTestName` functions.
 
+### [ngAnnotate](https://github.com/olov/ng-annotate)
+When all source and test files are processed by gulp, they probably also passed through `ngAnnotate` to automatically annotate AngularJS dependency injections. `ngAnnotate` will transform a function into an array containing the names of the injected dependencies and the function itself.
+
+``` js
+// app.config.js - original
+
+$compileProvider => {
+    "ngInject";
+    $compileProvider.debugInfoEnabled(false);
+}
+```
+``` js
+// app.config.js - annotated, uglified, ...
+
+["$compileProvider",function(e){"ngInject";e.debugInfoEnabled(!1)}]
+```
+
+When importing a function that has passed through this pipe, it won't just return the function itself but the array. When not taking this into account during unit tests a test error will be reported which at first isn't very clear.
+
+``` js
+// app.config.spec.js
+
+import disableDebugInfo from "app.config";
+
+describe("disableDebugInfo", () => {
+    it("should disable debug info", () => {
+    		...
+        disableDebugInfo(compileProvider);
+        ...
+    });
+});
+```
+
+``` bash
+TypeError: 
+  '$compileProvider,function (e) {"ngInject";e.debugInfoEnabled(!1);}'
+  is not a function (evaluating 'disableDebugInfo(compileProvider)')
+```
+
+The cause is that the imported `disableDebugInfo` is an array, not just a function. The function that should be tested here is the last item in the array. So the problem can be solved by getting this last item and testing that. 
+
+``` js
+// app.config.spec.js
+
+import ngDeannotate from "util/testutil";
+import disableDebugInfo from "app.config";
+
+describe("disableDebugInfo", () => {
+    		...
+        ngDeannotate(disableDebugInfo)(compileProvider);
+        ...
+    });
+});
+```
+
+``` js
+// util/testutil.js
+
+export default ngAnnotated => ngAnnotated.slice(-1)[0];
+```
 
 ## [Mocha](http://mochajs.org/)
 Mocha is a testing framework which can be used in combination with Karma and Protractor to write your tests in a behavior driven development (BDD) style.
