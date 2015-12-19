@@ -187,7 +187,7 @@ env:
 * Manually set up the sauce connect tunnel with travis, protractor won't do this on itself like karma-sauce-launcer does by default, make sure to disable autostartup for karma now
 	addons:
 	  sauce_connect: true
-
+* testing on mobile not yet supported for protractor https://github.com/angular/protractor/blob/master/docs/mobile-setup.md
 
 * http://www.protractortest.org/#/server-setup#remote-selenium-server
 * https://support.saucelabs.com/customer/portal/articles/2029412-running-protractor-tests-on-sauce-labs
