@@ -157,7 +157,7 @@ gulp.task("test:unit", callback => {
 });
 ```
 
-As a last step make sure to make `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` environment variables available during the Travis build by adding it to `.travis.yml` as a [secure environment variable](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI#encrypting-variables). Also enable the Sauce Connect addon which will use those environment variables to set up a tunnel between Travis and Sauce Labs.
+As a last step make sure to make `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY` environment variables available during the Travis build by adding it to `.travis.yml` as a [secure environment variable](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI#encrypting-variables). Also enable the Sauce Connect addon which will use those environment variables to set up a tunnel between Travis and Sauce Labs. This tunnel makes it possible for Sauce Labs to connect to the Karma server started on Travis.
 
 ``` yml
 ...
@@ -171,25 +171,118 @@ env:
 ```
 
 ## [Protractor](http://www.protractortest.org/#/server-setup#remote-selenium-server)
-* Extract common protractor config in separate file (code)
-* configure saucelabs
-	- withSauceUsername
-	- withSauceAccessKey
-	- sauceSeleniumAddress defaults to ondemand.saucelabs.com:80/wd/hub, port 80 is ok because sauce connect tunnel on travis will be listening on this port and forwarding traffic to sauce connect selenium server
-	- add capabilities
-		+ browsername, version, os
-		+ build: used to group all tests executed in the different browsers in the Sauce Labs dashboard
-		+ name for the e2e test group for a browser
-		+ tunnelidentifier for the sauce connect tunnel
-	- maxSessions 5
-* Update gulpfile to select correct configfile (code)
-* Make sure SAUCE_USERNAME and SUACE_ACCESS_KEY are available as env vars on travis (code)
-* Manually set up the sauce connect tunnel with travis, protractor won't do this on itself like karma-sauce-launcer does by default, make sure to disable autostartup for karma now
-	addons:
-	  sauce_connect: true
-* testing on mobile not yet supported for protractor https://github.com/angular/protractor/blob/master/docs/mobile-setup.md
+Next to running your unit tests against a set of real browser, it is at least equally important to run all end-to-end tests in a variety of browsers and platforms. Protractor comes [out of the box](http://www.protractortest.org/#/server-setup#remote-selenium-server) with Sauce Labs support.
 
-* http://www.protractortest.org/#/server-setup#remote-selenium-server
-* https://support.saucelabs.com/customer/portal/articles/2029412-running-protractor-tests-on-sauce-labs
-* http://dev.topheman.com/setup-travis-ci-saucelabs-for-protractor/
-* https://docs.travis-ci.com/user/sauce-connect/
+Locally protractor will still run against a locally installed browser. On the continuous integration environment the tests will be executed on a variety of Sauce Labs browsers. Two different configuration files are necessary for both environments. To avoid configuration duplication, the common parts are extracted in a separate file. This common configuration will provide a builder API using which it is possible to adapt or extend the configuration.
+
+``` js
+/* protractor.common.config.js */
+
+module.exports = function ProtractorConfigBuilder() {
+    this.commonConfig = {
+        framework: "...",
+        onPrepare: function onPrepare() {...},
+        specs: [...]
+    };
+
+	this.withSauceUsername = function withSauceUsername(username) {
+        this.commonConfig.sauceUser = username;
+        return this;
+    };
+
+    this.withSauceAccessKey = function withSauceAccessKey(accessKey) {
+        this.commonConfig.sauceKey = accessKey;
+        return this;
+    };
+
+    this.withCapabilities = function withCapabilities(capabilities) {
+        this.commonConfig.multiCapabilities = capabilities;
+        return this;
+    };
+
+    this.withMaxSessions = function withMaxSessions(nbSessions) {
+        this.commonConfig.maxSessions = nbSessions;
+        return this;
+    };
+
+    this.build = function build() {
+        return this.commonConfig;
+    };
+};
+```
+
+Next add a protractor configuration file for the continuous integration environment which will [integrate with Sauce Labs](https://support.saucelabs.com/customer/portal/articles/2029412-running-protractor-tests-on-sauce-labs). It will be based on the common configuration file.
+
+1. The user name of the Sauce Labs account to run the tests with, available on Travis as an environment variable.
+2. The access key of the Sauce Labs account to run the tests with, available on Travis as a secure environment variable.
+3. Configure all the browsers to execute the tests in. Mobile browsers [aren't supported](https://github.com/angular/protractor/blob/master/docs/mobile-setup.md) yet by Protractor.
+  1. `browserName`, `version` and `os` identify the browser environment.
+  2. The `name` will be used as the name to group all end-to-end tests per browser.
+  3. The `build` option will be used to group all tests executed in the different browsers in the Sauce Labs dashboard. Use the same name as for the unit tests to group all tests of one build together.
+  4. The `tunnelIdentifier` is the id for the Sauce Connect tunnel which will be used. The tunnel will be [started by Travis](https://docs.travis-ci.com/user/sauce-connect/). Sauce Labs will use the tunnel to connect to he local web server running on Travis.
+4. The `maxSessions` option defines how many browsers will be tested in parallel.
+5. The `sauceSeleniumAddress` option is not set explicitly since this defaults to `ondemand.saucelabs.com:80/wd/hub`.  This is ok because the Sauce Connect tunnel will be listening on this port and forwarding traffic the selenium server on Sauce Connect.
+
+``` js
+/* protractor.ci.config.js */
+
+var ProtractorConfigBuilder = require("./protractor.common.config");
+
+var capabilities = [{
+    "browserName": "chrome",
+    "version": "45",
+    "os": "Linux",
+	"name": "<project name> E2E Tests",
+    "build": `<project name> (Travis #${process.env.TRAVIS_BUILD_NUMBER})`,
+    "tunnel-identifier": process.env.TRAVIS_JOB_NUMBER
+},
+...
+];
+
+exports.config = new ProtractorConfigBuilder()
+    .withSauceUsername(process.env.SAUCE_USERNAME)		// (1)
+    .withSauceAccessKey(process.env.SAUCE_ACCESS_KEY)	// (2)
+    .withMultiCapabilities(capabilities)				// (3)
+    .withMaxSessions(5)									// (4)
+    .build();
+```
+
+Now the `gulpfile` has to be updated the same way it was done for Karma. Use the CI configuration file on Travis.
+
+``` js
+import gulp from "gulp";
+import protractorLib from "gulp-protractor";
+
+const protractor = protractorLib.protractor;
+
+let protractorConfigFile = () => {
+    if(process.env.CI) {
+        return `${paths.testE2E}config/protractor.ci.config.js`;
+    }
+    return `${paths.testE2E}config/protractor.local.config.js`;
+};
+
+gulp.task("test:e2e:protractor", () => {
+    return gulp
+        .src(`${paths.testE2E}config/protractor.bootstrap.js`)
+        .pipe(protractor({
+            configFile: protractorConfigFile()
+        }))
+        .on("error", err => {
+            throw err;
+        });
+});
+```
+
+At last make sure to adapt the Travis file to include the Sauce Labs user name as environment variable and the access key as secure environment variable. Also enable the Sauce Connect addon. This addon will use the user name and access key to set up a secure [tunnel](http://dev.topheman.com/setup-travis-ci-saucelabs-for-protractor/) between Travis and Sauce Labs. Protractor isn't able to do this itself like `karma-sauce-launcher`. Make sure both Protractor and Karma are now using the tunnel set up by Travis.
+	
+``` yml
+...
+addons
+    sauce_connect: true
+env:
+    global:
+        - SAUCE_USERNAME=vanpeerdevelopment
+        - secure: "..."
+...
+```	
