@@ -1,6 +1,9 @@
 ## Tasks
-* Code Coverage
-* Code Analysis
+* Code Analysis (post)
+* Code Coverage (setup + post)
+* Readme - technologies, how to run it
+* Front-end Project Directory (post)
+* angulerNewRouter setup (post)
 
 ## HTML
 * favicon
@@ -19,8 +22,3 @@
 * [Sass](http://sass-lang.com/)
 * [Animations](http://docs.webplatform.org/wiki/css/properties/animations)
 * gulp: [csslint](https://www.npmjs.com/package/gulp-csslint), [autoprefixer](https://github.com/postcss/autoprefixer), [csscomb](https://github.com/koistya/gulp-csscomb)
-
-## Posts
-* Update readme: technologies, how to run it
-* Front-end Project Directory
-* angulerNewRouter setup
