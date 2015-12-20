@@ -14,7 +14,8 @@
   9. [End to End Testing](https://github.com/vanpeerdevelopment/front-end-food/wiki/End-to-End-Testing)
 3. Integrations
   1. [Travis CI](https://github.com/vanpeerdevelopment/front-end-food/wiki/Travis-CI)
-  2. [Dependency Management](https://github.com/vanpeerdevelopment/front-end-food/wiki/Dependency-Management)
-  3. [Code Coverage](https://github.com/vanpeerdevelopment/front-end-food/wiki/Code-Coverage)
-  4. [Sauce Labs](https://github.com/vanpeerdevelopment/front-end-food/wiki/Sauce-Labs)
+  2. [Sauce Labs](https://github.com/vanpeerdevelopment/front-end-food/wiki/Sauce-Labs)
+  3. [Dependency Management](https://github.com/vanpeerdevelopment/front-end-food/wiki/Dependency-Management)
+  4. [Code Coverage](https://github.com/vanpeerdevelopment/front-end-food/wiki/Code-Coverage)
+  5. [Code Analysis](https://github.com/vanpeerdevelopment/front-end-food/wiki/Code-Analysis)
 4. [To Do](https://github.com/vanpeerdevelopment/front-end-food/wiki/To-Do)
