@@ -1,5 +1,4 @@
 ## Tasks
-* Code Analysis (post)
 * Code Coverage (setup + post)
 * Readme - technologies, how to run it
 * Front-end Project Directory (post)
