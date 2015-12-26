@@ -1,8 +1,8 @@
 ## Tasks
-* Code Coverage (setup + post)
 * Readme - technologies, how to run it
 * Front-end Project Directory (post)
 * angulerNewRouter setup (post)
+* https://www.bithound.io/
 
 ## HTML
 * favicon
