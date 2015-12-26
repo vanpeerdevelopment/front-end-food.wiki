@@ -513,8 +513,43 @@ When running the gulp build it is possible you get a warning setting up some [wa
 echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
 ```
 
+## [gulp-coveralls](https://www.npmjs.com/package/gulp-coveralls)
+Reporting code coverage to a service like [coveralls](https://coveralls.io/) can help you identify parts of the code base which need some more testing attention. Using `gulp-coveralls` it is as easy as piping the `lcov.info` file, which is the result of running Karma with code coverage, to the coveralls plug-in. Under the hood `gulp-coveralls` uses [`coveralls`](https://www.npmjs.com/package/coveralls).
+
+To report code coverage after every successful build execute `gulp coverage` in the `after_success` step in `.travis.yml`. This will first run all unit tests using Karma with the coverage configuration. As a result the `lcov.info` file will be generated. This file can then be sent to Coveralls using the `gulp-coveralls` plug-in. No extra Travis configuration is needed to be able to send the report to Coveralls, because they both integrate out of the box. `coveralls` will make use of this seamless integration to publish the test coverage report.
+
+``` js
+import gulp from "gulp";
+import runSequence from "run-sequence";
+import karma from "karma";
+import coveralls from "gulp-coveralls";
+
+gulp.task("coverage", callback => {
+    runSequence(
+        "test:coverage",
+        "coveralls",
+        callback);
+});
+
+gulp.task("test:coverage", callback => {
+    new karma.Server(
+        {
+            configFile: `${__dirname}/test/config/karma.coverage.config.js`,
+            singleRun: true
+        },
+        callback)
+    .start();
+});
+
+gulp.task("coveralls", () => {
+    return gulp
+        .src("dist/test/unit/coverage/report/lcov.info")
+        .pipe(coveralls());
+});
+```
+
 ## [gulp-gh-pages](https://www.npmjs.com/package/gulp-gh-pages)
-gulp-gh-pages is a gulp plug-in that makes it possible to publish your static web pages to [GitHub pages](https://pages.github.com/) just by running a simple gulp task.  
+`gulp-gh-pages` is a gulp plug-in that makes it possible to publish your static web pages to [GitHub pages](https://pages.github.com/) just by running a simple gulp task.  
 
 ### Configuration
 First [create](https://help.github.com/articles/creating-project-pages-manually/) an orphan `gh-pages` branch for your project. Next install `gulp-gh-pages` and save it in your dev dependencies `npm install -D gulp-gh-pages`. Then define a deploy task in the `gulpfile`.
