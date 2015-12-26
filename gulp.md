@@ -514,9 +514,9 @@ echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo s
 ```
 
 ## [gulp-coveralls](https://www.npmjs.com/package/gulp-coveralls)
-Reporting code coverage to a service like [coveralls](https://coveralls.io/) can help you identify parts of the code base which need some more testing attention. Using `gulp-coveralls` it is as easy as piping the `lcov.info` file, which is the result of running Karma with code coverage, to the coveralls plug-in. Under the hood `gulp-coveralls` uses [`coveralls`](https://www.npmjs.com/package/coveralls).
+Reporting code coverage to a service like [coveralls](https://coveralls.io/) can help you identify parts of the code base which need some more testing attention. Using `gulp-coveralls` it is as easy as piping the `lcov.info` file, which is the result of running Karma with code coverage, to the coveralls plug-in.
 
-To report code coverage after every successful build execute `gulp coverage` in the `after_success` step in `.travis.yml`. This will first run all unit tests using Karma with the coverage configuration. As a result the `lcov.info` file will be generated. This file can then be sent to Coveralls using the `gulp-coveralls` plug-in. No extra Travis configuration is needed to be able to send the report to Coveralls, because they both integrate out of the box. `coveralls` will make use of this seamless integration to publish the test coverage report.
+To report code coverage after every successful build execute `gulp coverage` in the `after_success` step in `.travis.yml`. This will first run all unit tests using Karma with the [coverage configuration](https://github.com/vanpeerdevelopment/front-end-food/wiki/Code-Coverage). As a result the `lcov.info` file will be generated. This file can then be sent to Coveralls using the `gulp-coveralls` plug-in. No extra Travis configuration is needed to be able to send the report to Coveralls, because they both integrate out of the box. Under the hood `gulp-coveralls` uses [`coveralls`](https://www.npmjs.com/package/coveralls), which will make use of this Travis-Coveralls integration to publish the test coverage report to the correct repository.
 
 ``` js
 import gulp from "gulp";
