@@ -2,7 +2,7 @@
 * Readme - technologies, how to run it
 * Front-end Project Directory (post)
 * angulerNewRouter setup (post)
-* https://www.bithound.io/
+* Code coverage for ES0215 (setup + post)
 
 ## HTML
 * favicon
