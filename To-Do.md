@@ -1,5 +1,4 @@
 ## Tasks
-* Readme - technologies, how to run it
 * Front-end Project Directory (post)
 * angulerNewRouter setup (post)
 * Code coverage for ES0215 (setup + post)
