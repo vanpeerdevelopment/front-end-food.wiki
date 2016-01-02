@@ -1,7 +1,7 @@
 ## Tasks
 * Front-end Project Directory (post)
 * angulerNewRouter setup (post)
-* Code coverage for ES0215 (setup + post)
+* Code coverage for ES2015 (setup + post)
 
 ## HTML
 * favicon
