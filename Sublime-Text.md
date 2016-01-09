@@ -129,6 +129,9 @@ When the auto save package is enabled it will automatically save files when modi
 ### [AngularJS](https://packagecontrol.io/packages/AngularJS)
 The AngularJS package will add auto-completion for all Angular keywords as well as for custom directives and components. The shortcut `WIN + CTRL + L` allows you to search for the file containing the definition of a component. 
 
+### [Angular Material Snippets](https://packagecontrol.io/packages/Angular%20Material%20Snippets)
+This plug-in adds a set of angular material design snippets. Start typing `md-` and the set of available snippets is shown.
+
 ### [SublimeLinter](https://packagecontrol.io/packages/SublimeLinter)
 SublimeLinter is a linting framework for SublimeText 3. It doesn't contain any linter itself. These can be installed separately.
 #### [SublimeLinter-eslint](https://packagecontrol.io/packages/SublimeLinter-contrib-eslint)
