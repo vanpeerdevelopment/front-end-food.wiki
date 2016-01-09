@@ -236,6 +236,21 @@ gulp.task("build:app:js", () => {
 });
 ```
 
+## [gulp-cssnano](https://www.npmjs.com/package/gulp-cssnano)
+While the `gulp-uglify` reduces the size of JavaScript files, `gulp-cssnano` reduces the size of css files in the same way.
+
+```js
+import gulp from "gulp";
+import cssnano from "gulp-cssnano";
+
+gulp.task("build:app:css", () => {
+	return gulp
+		.src(["src/app/**/*.css"])
+		.pipe(cssnano())
+		.pipe(gulp.dest("dist/"));
+});
+```
+
 ## [gulp-rename](https://www.npmjs.com/package/gulp-rename)
 `gulp-rename` provides three different ways to change a filename. You can provide it a string which will be the new filename. It also accepts a function with as parameter path object. On this object you can change `dirname`, `basename` and `extname`. The last option is to pass an object on which you can set `dirname`, `basename`, `prefix`, `suffix` and `extname`.
 
