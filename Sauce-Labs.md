@@ -133,10 +133,11 @@ Next the `gulpfile` has to be adapted to use the correct Karma configuration fil
 
 ``` js
 import gulp from "gulp";
+import gutil from "gulp-util";
 import karma from "karma";
 
 let karmaConfigFile = () => {
-    if(process.env.CI) {
+    if(gutil.env.CI) {
         return `${__dirname}/test/unit/config/karma.ci.config.js`;
     }
     return `${__dirname}/test/unit/config/karma.local.config.js`;
@@ -251,12 +252,13 @@ Now the `gulpfile` has to be updated the same way it was done for Karma. Use the
 
 ``` js
 import gulp from "gulp";
+import gutil from "gulp-util";
 import protractorLib from "gulp-protractor";
 
 const protractor = protractorLib.protractor;
 
 let protractorConfigFile = () => {
-    if(process.env.CI) {
+    if(gutil.env.CI) {
         return `${paths.testE2E}config/protractor.ci.config.js`;
     }
     return `${paths.testE2E}config/protractor.local.config.js`;
