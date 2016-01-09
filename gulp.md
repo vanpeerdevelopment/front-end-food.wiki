@@ -49,6 +49,23 @@ Since gulp version 3.9.0 it is possible to write the `gulpfile` using ES2015. Gu
   1. package.json: `"babel": { "presets": ["es2015"] }`  
   2. .babelrc: `{ "presets": ["es2015"] }`
 
+## [gulp-util](https://www.npmjs.com/package/gulp-util)
+`gulp-util` groups a set of useful helper functions. One of them is `gulp-util.env` which can be used to parse command line arguments. The next example will uglify the JavaScript code if gulp is called with `production` as the `type` argument. This can be done as follows `gulp --type=production`. `gulp-util.env` can only be used to parse command line arguments. It [can not](https://github.com/gulpjs/gulp-util/issues/37) be used to retrieve environment variables. This should be done with `process.env`.
+
+``` js
+import gulp from "gulp";
+import gutil from "gulp-util";
+import uglify from "gulp-uglify";
+
+gulp.task("build:app:src:js", () => {
+	return gulp
+		.src("'src/**/*.js")
+		.pipe(gutil.env.type === "production" ? uglify() : gutil.noop())
+		.pipe(gulp.dest("dist/"));
+	}
+});
+```
+
 ## [del](https://www.npmjs.com/package/del) and [run-sequence](https://www.npmjs.com/package/run-sequence)
 Before starting the gulp build task it is a good idea to first clean the `dist` output directory. This can be done using the [`del` plug-in](https://www.npmjs.com/package/del). The `del` function support the use of `globs` and returns a promise which it will resolve upon completion.
 
@@ -57,7 +74,7 @@ import gulp from "gulp";
 import del from "del";
 
 gulp.task("clean", () => {
-    return del("dist/");
+	return del("dist/");
 });
 ```
 
@@ -93,13 +110,13 @@ import del from "del";
 import runSequence from "run-sequence";
 
 gulp.task("clean", () => {
-    return del("dist/");
+	return del("dist/");
 });
 
 gulp.task("build", [...]);
 
 gulp.task("default", (callback) => {
-    runSequence("clean", "build", callback);
+	runSequence("clean", "build", callback);
 });
 ```
 
@@ -112,9 +129,9 @@ import plumber from "gulp-plumber";
 
 gulp
 	.src("src")
-    .pipe(plumber())
-    .pipe(...)
-    .pipe(gulp.dest("dest");
+	.pipe(plumber())
+	.pipe(...)
+	.pipe(gulp.dest("dest");
 ```
 
 By adding `plumber` to a task it is possible the task doesn't stop with an error anymore when a fault occurs. E.g. when transpiling a test file with a compilation problem, the test file will be skipped and these tests will not run. Make sure to cover such cases by having lint setup on all JavaScript files and by having a good set of unit and end-to-end tests. When using `plumber` always think twice what will happen in case of errors and whether there is a different test or task that will cover a potential error that is 'eaten' by `plumber`.
@@ -127,12 +144,12 @@ import gulp from "'"gulp"'";
 import babel from "'"gulp-babel"'";
 
 gulp.task("'"build:app:js"'", () => {
-    return gulp
-        .src(["'"src/app/**/*.js"'"])
-        .pipe(babel({
-            presets: ["'"es2015"'"]
-        }))
-        .pipe(gulp.dest("'"dist/"'"));
+	return gulp
+		.src(["'"src/app/**/*.js"'"])
+		.pipe(babel({
+			presets: ["'"es2015"'"]
+		}))
+		.pipe(gulp.dest("'"dist/"'"));
 });
 ```
 
@@ -143,14 +160,14 @@ import gulp from "'"gulp"'";
 import babel from "'"gulp-babel"'";
 
 gulp.task("build:app:js", () => {
-    return gulp
-        .src(["src/app/**/*.js"])
-        .pipe(babel({
-            moduleIds: true,
-            presets: ["es2015"],
-            plugins: ["transform-es2015-modules-systemjs"]
-        }))
-        .pipe(gulp.dest("dist/"));
+	return gulp
+		.src(["src/app/**/*.js"])
+		.pipe(babel({
+			moduleIds: true,
+			presets: ["es2015"],
+			plugins: ["transform-es2015-modules-systemjs"]
+		}))
+		.pipe(gulp.dest("dist/"));
 });
 ```
 
@@ -162,10 +179,10 @@ import gulp from "gulp";
 import concat from "gulp-concat";
 
 gulp.task("build:app:js", () => {
-    return gulp
-        .src(["src/app/**/*.js"])
-        .pipe(concat("app.js"))
-        .pipe(gulp.dest("dist/"));
+	return gulp
+		.src(["src/app/**/*.js"])
+		.pipe(concat("app.js"))
+		.pipe(gulp.dest("dist/"));
 });
 ```
 
@@ -176,12 +193,12 @@ import gulp from "gulp";
 import concat from "gulp-concat";
 
 gulp.task("build:app:js", () => {
-    return gulp
-        .src(["src/app/**/*.js"])
-        .pipe(concat({
-        		path: "app/app.js"
-        	}))
-        .pipe(gulp.dest("dist/"));
+	return gulp
+		.src(["src/app/**/*.js"])
+		.pipe(concat({
+				path: "app/app.js"
+			}))
+		.pipe(gulp.dest("dist/"));
 });
 ```
 
@@ -195,12 +212,12 @@ import concat from "gulp-concat";
 import ngAnnotate from "gulp-ng-annotate";
 
 gulp.task("build:app:js", () => {
-    return gulp
-        .src(["src/app/**/*.js"])
-        .pipe(babel())
-        .pipe(concat("app.js"))
-     	.pipe(ngAnnotate())
-        .pipe(gulp.dest("dist/"));
+	return gulp
+		.src(["src/app/**/*.js"])
+		.pipe(babel())
+		.pipe(concat("app.js"))
+		.pipe(ngAnnotate())
+		.pipe(gulp.dest("dist/"));
 });
 ```
 
@@ -212,10 +229,10 @@ import gulp from "gulp";
 import uglify from "gulp-uglify";
 
 gulp.task("build:app:js", () => {
-    return gulp
-        .src(["src/app/**/*.js"])
-        .pipe(uglify())
-        .pipe(gulp.dest("dist/"));
+	return gulp
+		.src(["src/app/**/*.js"])
+		.pipe(uglify())
+		.pipe(gulp.dest("dist/"));
 });
 ```
 
@@ -229,14 +246,14 @@ import uglify from "gulp-uglify";
 import rename from "gulp-rename";
 
 gulp.task("build:app:js", () => {
-    return gulp
-        .src(["src/app/**/*.js"])
-        .pipe(concat("app.js"))
-        .pipe(uglify())
-        .pipe(rename({
-            suffix: ".min"
-        }))
-        .pipe(gulp.dest("dist/"));
+	return gulp
+		.src(["src/app/**/*.js"])
+		.pipe(concat("app.js"))
+		.pipe(uglify())
+		.pipe(rename({
+			suffix: ".min"
+		}))
+		.pipe(gulp.dest("dist/"));
 });
 ```
 
@@ -251,14 +268,14 @@ import rename from "gulp-rename";
 import extReplace from "gulp-ext-replace";
 
 gulp.task("build:vendor:js:bower", () => {
-    return gulp
-        .src(mainBowerFiles(...)
-        .pipe(extReplace(".js", ".src.js"))
-        .pipe(uglify())
-        .pipe(rename({
-            suffix: ".min"
-        }))
-        .pipe(gulp.dest("dist/vendor/"));
+	return gulp
+		.src(mainBowerFiles(...)
+		.pipe(extReplace(".js", ".src.js"))
+		.pipe(uglify())
+		.pipe(rename({
+			suffix: ".min"
+		}))
+		.pipe(gulp.dest("dist/vendor/"));
 });
 ```
 
@@ -277,18 +294,18 @@ import uglify from "gulp-uglify";
 import rename from "gulp-rename";
 
 gulp.task("build:app:js", () => {
-    return gulp
-        .src(["src/app/**/*.js"])
-        .pipe(sourceMaps.init())
-        .pipe(babel())
-        .pipe(concat("app.js"))
-        .pipe(ngAnnotate())
-        .pipe(uglify())
-        .pipe(rename({
-            suffix: ".min"
-        }))
-        .pipe(sourceMaps.write("./"))
-        .pipe(gulp.dest("dist/app/"));
+	return gulp
+		.src(["src/app/**/*.js"])
+		.pipe(sourceMaps.init())
+		.pipe(babel())
+		.pipe(concat("app.js"))
+		.pipe(ngAnnotate())
+		.pipe(uglify())
+		.pipe(rename({
+			suffix: ".min"
+		}))
+		.pipe(sourceMaps.write("./"))
+		.pipe(gulp.dest("dist/app/"));
 });
 ```
 
@@ -318,23 +335,23 @@ import runSequence from "run-sequence";
 import karma from "karma";
 
 gulp.task("build", callback => {
-    runSequence(
-        ...
-        ["build:app", "build:vendor", ...],
-        "test:unit",
-        ...
-        callback);
+	runSequence(
+		...
+		["build:app", "build:vendor", ...],
+		"test:unit",
+		...
+		callback);
 });
 gulp.task("build:app", ["build:app:src", "build:app:test"]);
 
 gulp.task("test:unit", callback => {
-    new karma.Server(
-        {
-            configFile: `${__dirname}/test/unit/karma.conf.js`,
-            singleRun: true
-        },
-        callback)
-    .start();
+	new karma.Server(
+		{
+			configFile: `${__dirname}/test/unit/karma.conf.js`,
+			singleRun: true
+		},
+		callback)
+	.start();
 });
 ```
 
@@ -348,21 +365,21 @@ import runSequence from "run-sequence";
 import karma from "karma";
 
 gulp.task("dev", callback => {
-    runSequence(
-        "build",
-        ["watch:app", "watch:vendor", "watch:test:unit", "serve"],
-        callback);
+	runSequence(
+		"build",
+		["watch:app", "watch:vendor", "watch:test:unit", "serve"],
+		callback);
 });
 gulp.task("watch:app", ["watch:app:src", "watch:app:test"]);
 
 gulp.task("watch:test:unit", callback => {
-    new karma.Server(
-        {
-            configFile: `${__dirname}/test/unit/karma.conf.js`,
-            singleRun: false
-        },
-        callback)
-    .start();
+	new karma.Server(
+		{
+			configFile: `${__dirname}/test/unit/karma.conf.js`,
+			singleRun: false
+		},
+		callback)
+	.start();
 });
 ```
 
@@ -380,45 +397,45 @@ import protractorLib from "gulp-protractor";
 const protractor = protractorLib.protractor;
 
 gulp.task("build", callback => {
-    runSequence(
-        ...
-        ["build:app", "build:vendor", ...],
-        "test:e2e",
-        ...
-        callback);
+	runSequence(
+		...
+		["build:app", "build:vendor", ...],
+		"test:e2e",
+		...
+		callback);
 });
 
 gulp.task("test:e2e", callback => {
-    runSequence(
-    	"test:e2e:server:start", 
-    	"test:e2e:protractor", 
-    	"test:e2e:server:stop", 
-    	callback);
+	runSequence(
+		"test:e2e:server:start", 
+		"test:e2e:protractor", 
+		"test:e2e:server:stop", 
+		callback);
 });
 
 gulp.task("test:e2e:server:start", callback => {
-    browserSyncServer.init(
-        {
-            open: false,
-            server: {
-                baseDir: "dist/src"
-            }
-        },
-        callback
-    );
+	browserSyncServer.init(
+		{
+			open: false,
+			server: {
+				baseDir: "dist/src"
+			}
+		},
+		callback
+	);
 });
 
 gulp.task("test:e2e:protractor", () => {
-    return gulp
-        .src("test/e2e/protractor.bootstrap.js")
-        .pipe(protractor({
-            configFile: "test/e2e/protractor.conf.js"
-        }))
-        .on("error", err => { throw err; });
+	return gulp
+		.src("test/e2e/protractor.bootstrap.js")
+		.pipe(protractor({
+			configFile: "test/e2e/protractor.conf.js"
+		}))
+		.on("error", err => { throw err; });
 });
 
 gulp.task("test:e2e:server:stop", () => {
-    browserSyncServer.exit();
+	browserSyncServer.exit();
 });
 ```
 
@@ -433,10 +450,10 @@ import protractorQA from "gulp-protractor-qa";
 
 gulp.task("protractor-qa", () => {
 	 protractorQA.init({
-        runOnce: true,
-        testSrc: "dist/test/e2e/**/*.js",
-        viewSrc: "src/app/**/*.html"
-    });
+		runOnce: true,
+		testSrc: "dist/test/e2e/**/*.js",
+		viewSrc: "src/app/**/*.html"
+	});
 });
 ```
 
@@ -448,10 +465,10 @@ import gulp from "gulp";
 import eslint from "gulp-eslint";
 
 gulp.task("lint", () => {
-    return gulp.src("src/app/**/*.js")
-        .pipe(eslint())
-        .pipe(eslint.format())
-        .pipe(eslint.failAfterError());
+	return gulp.src("src/app/**/*.js")
+		.pipe(eslint())
+		.pipe(eslint.format())
+		.pipe(eslint.failAfterError());
 });
 ```
 
@@ -461,14 +478,14 @@ The `main-bower-files` plug-in will read the `bower.json` file, go through the d
 ``` js
 import gulp from "gulp";
 import mainBowerFiles from "main-bower-files";
- 	
+	
 gulp.task("build:vendor:js:bower", () => {
-    return gulp
-        .src(mainBowerFiles({
-            checkExistence: true,
-            filter: "**/*.js"
-        }))
-        .pipe(gulp.dest("dist/vendor/"));
+	return gulp
+		.src(mainBowerFiles({
+			checkExistence: true,
+			filter: "**/*.js"
+		}))
+		.pipe(gulp.dest("dist/vendor/"));
 });
 ```
 
@@ -488,22 +505,22 @@ const browserSyncServer = browserSync.create("name");
 gulp.task("dev", ["build", "watch", "serve"])
 
 gulp.task("build", () => {
-    return gulp
-        .src("src/app/**/*")
-        .pipe(gulp.dest("dist/"));
+	return gulp
+		.src("src/app/**/*")
+		.pipe(gulp.dest("dist/"));
 });
 
 gulp.task("watch", () => {
-    gulp.watch("src/app/**/*", ["build"]);
+	gulp.watch("src/app/**/*", ["build"]);
 });
 
 gulp.task("serve", () => {
-    browserSyncServer.init({
-        server: {
-            baseDir: "dist/"
-        },
-        files: "dist/**/*"
-    });
+	browserSyncServer.init({
+		server: {
+			baseDir: "dist/"
+		},
+		files: "dist/**/*"
+	});
 });
 ```
 
@@ -525,26 +542,26 @@ import karma from "karma";
 import coveralls from "gulp-coveralls";
 
 gulp.task("coverage", callback => {
-    runSequence(
-        "test:coverage",
-        "coveralls",
-        callback);
+	runSequence(
+		"test:coverage",
+		"coveralls",
+		callback);
 });
 
 gulp.task("test:coverage", callback => {
-    new karma.Server(
-        {
-            configFile: `${__dirname}/test/config/karma.coverage.config.js`,
-            singleRun: true
-        },
-        callback)
-    .start();
+	new karma.Server(
+		{
+			configFile: `${__dirname}/test/config/karma.coverage.config.js`,
+			singleRun: true
+		},
+		callback)
+	.start();
 });
 
 gulp.task("coveralls", () => {
-    return gulp
-        .src("dist/test/unit/coverage/report/lcov.info")
-        .pipe(coveralls());
+	return gulp
+		.src("dist/test/unit/coverage/report/lcov.info")
+		.pipe(coveralls());
 });
 ```
 
@@ -559,9 +576,9 @@ import gulp from "gulp";
 import ghPages from "gulp-gh-pages";
 
 gulp.task("deploy", () => {
-    return gulp
-       	.src("./dist/**/*")
-       	.pipe(ghPages());
+	return gulp
+		.src("./dist/**/*")
+		.pipe(ghPages());
 });
 ```
 
@@ -572,14 +589,14 @@ To make it possible to push the web pages to GitHub pages after each successful 
 
 ``` yml
 env:
-   	- secure: "travis_encrypt(DEPLOY_TOKEN=access_token)"
+	- secure: "travis_encrypt(DEPLOY_TOKEN=access_token)"
    
 after_success:
-   	- git config --global user.name "user_name"
-    - git config --global user.email "user_email"
-    - git config --global credential.helper "store --file=${TRAVIS_BUILD_DIR}/.git-credentials"
-    - echo "https://user_name:${DEPLOY_TOKEN}@github.com" > ${TRAVIS_BUILD_DIR}/.git-credentials
-   	- gulp deploy
+	- git config --global user.name "user_name"
+	- git config --global user.email "user_email"
+	- git config --global credential.helper "store --file=${TRAVIS_BUILD_DIR}/.git-credentials"
+	- echo "https://user_name:${DEPLOY_TOKEN}@github.com" > ${TRAVIS_BUILD_DIR}/.git-credentials
+	- gulp deploy
 ```
 
 ### Links
