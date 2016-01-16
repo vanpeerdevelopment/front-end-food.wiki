@@ -51,17 +51,12 @@ bower install -S angular-material
 3. add ngMaterial as angular dependency in CoreModule
 export default angular.module("app.core", ["ngMaterial", ...]);
 
-4. <meta http-equiv="X-UA-Compatible" content="IE=edge"> -> to enable highest ie mode
-    <meta name="viewport" content="width=device-width, initial-scale=1"> -> to make it work on mobile
-
-
+4. <meta name="viewport" content="width=device-width, initial-scale=1"> -> to make it work on mobile
 
 ## To Do
 * favicon
 * [Bootstrap](http://getbootstrap.com/)
 * [Bootstrap angular](https://angular-ui.github.io/bootstrap/)
-* [Material Design](https://www.google.com/design/spec/material-design/introduction.html)
-* [Angular Material Design](https://material.angularjs.org/)
 * [Foundation](http://foundation.zurb.com/)
 * [Semantic UI](http://semantic-ui.com/)
 * [Bootstrap Material Design](https://fezvrasta.github.io/bootstrap-material-design/)

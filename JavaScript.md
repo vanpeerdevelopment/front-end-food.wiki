@@ -1,4 +1,4 @@
-On this page I'll collect all interesting information concerning [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript). The 
+On this page I'll collect all interesting information concerning [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
 
 ## ECMAScript 5
 ECMAScript 5 is the version of JavaScript that is currently supported in all 'modern' browsers.
@@ -102,7 +102,7 @@ The final thing that needs to be done is loading the Babel transpiled code by lo
 </html>
 ```
 
-First configure SystemJS with the base location of your JavaScript files, `baseURL`. This is necessary because CommonJS uses XHR request to fetch scripts it needs to load using `import` from the server. Then import the JavaScript file containing the definition of your main Angular module `app`. Make sure the entire application is wired together making use of ES2015 modules. This way all necessary JavaScript code is executed when loading your Angular `app` module. When the application is loaded a callback is added to [manually bootstrap angular](https://docs.angularjs.org/guide/bootstrap#manual-initialization) when the document is entirely loaded. It is not possible anymore to use `ng-app` to automatically load the application. Because CommonJS uses XHR request to fetch all the scripts it needs to load instead of just executing a script on the client side, Angular would bootstrap before the application modules are loaded.
+First configure SystemJS with the base location of your JavaScript files, `baseURL`. This is necessary because CommonJS uses XHR request to fetch scripts it needs to load using `import` from the server. Then import the JavaScript file containing the definition of your main Angular module `app`. Make sure the entire application is wired together making use of ES2015 modules. This way all necessary JavaScript code is executed when loading your Angular `app` module. When the application is loaded a callback is added to [manually bootstrap angular](https://docs.angularjs.org/guide/bootstrap#manual-initialization) when the document is entirely loaded. It is not possible anymore to use `ng-app` to automatically load the application because importing `app.module.js` happens asynchronously. `System.import` starts importing the module and returns a callback which it will notify when the module has finished loading. Only after the module is entirely loaded Angular can be bootstrapped. If Angular would start earlier it would bootstrap before all the application modules are loaded.
 
 ``` js
 /* app/app.bootstrap.js */
@@ -124,7 +124,6 @@ System
 #### Disadvantages
 When a module is imported using SystemJS and when the underlying module system is CommonJS an XHR request will be done to the server to fetch the module script. This has a couple drawbacks.
 * Not [CSP](http://www.html5rocks.com/en/tutorials/security/content-security-policy/) compatible
-* No automatic Angular bootstrap possible, Angular would load before the application is imported
 * Not possible to concatenate all JavaScript files because CommonJS needs to be able to fetch them individually
 * Not making use of [zebra striping](https://github.com/ModuleLoader/es6-module-loader/blob/master/docs/circular-references-bindings.md) for solving circular dependencies
 
@@ -157,10 +156,10 @@ The `babel-polyfill` has to be loaded the same way as for CommonJS.
 Both the `es6-module-loader` and `system.js` need to be loaded the same way as for CommonJS too.
 
 #### Load the Application
-The only thing that's left to be done is loading the application. First load the transpiled Babel code. The script will be executed and all modules will be registered using `System.register`. Then simply import the main `app.module` and automatic Angular bootstrapping and you're up and running. There is no need anymore to configure the SystemJS `baseURL` because `System.register` doesn't load the modules with XHR request, but just with an inline script. This makes it CSP compatible. Because of the same reason it is also not necessary anymore to manually bootstrap Angular and concatenating the JavaScript files is also possible.
+The only thing that's left to be done is loading the application. First load the transpiled Babel code. The script will be executed and all modules will be registered using `System.register`. Then manually bootstrap Angular by importing `app.bootstrap` which was also just registered.
 
 ``` html
-<html ng-app="app">
+<html>
 <head>...</head>
 <body>
     ...
@@ -171,15 +170,26 @@ The only thing that's left to be done is loading the application. First load the
     <!-- load app -->
     <script type="text/javascript" src="app/app.js"></script>
     <script type="text/javascript">
-        System.import("app.module");
+        System.import("app.bootstrap");
     </script>
 </body>
 </html>
 ```
 
+There is no need anymore to configure the SystemJS `baseURL` because `System.register` doesn't load the modules with XHR request. Angular still needs to be bootstrapped manually because importing the `app.module` still happens asynchronously.
+
+``` js
+System
+    .import("app.module")
+    .then(() =>
+        angular
+            .element(document)
+            .ready(() => angular.bootstrap(document, ["app"]))
+    );
+```
+
 #### Advantages
 When a module is imported using SystemJS and when the underlying module system is `System.register` all disadvantages of CommonJS are solved.
-* The modules are loaded as an inline script, this makes it [CSP](http://www.html5rocks.com/en/tutorials/security/content-security-policy/) compatible.
-* No manual Angular bootstrap needed anymore because the Angular configuration is loaded as a simple script without making XHR requests.
+* The modules are loaded without doing additional XHR requests, this makes it [CSP](http://www.html5rocks.com/en/tutorials/security/content-security-policy/) compatible.
 * All files can be concatenated because `System.register` does not need the file name to fetch it using XHR.
 * [zebra striping](https://github.com/ModuleLoader/es6-module-loader/blob/master/docs/circular-references-bindings.md) is used for solving circular dependencies. This is not really important because circular dependencies are rather a bad practice in Angular code.
