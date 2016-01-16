@@ -32,7 +32,7 @@ Several AngularJS modules exist which can be used to implement routing in your A
 *	[`ngNewRouter`](http://angular.github.io/router/)  
 `ngNewRouter` is the new router for AngularJS 2 and is also available for AngularJS 1.x. It's AngularJS answer to the shortcomings in `ngRoute`. It offers much the same functionality as `ui-router` but is component-based instead of state-based. Applications are build with components, which can contain components, which can contain components, ... `ngNewRouter` can be configured at runtime. Just inject the `$router` service in a controller and configure which path matches which component using `$router.config`. The template name and controller name will be derived based on defaults, which can be overridden by configuring the [`$componentLoaderProvider`](http://angular.github.io/router/). The `ng-viewport` directive is used to indicate where template should go. Multiple `ui-viewports` can be added to support sibling views. When a component is loaded the controller will be constructed, injecting all necessary dependencies. `ngNewRouter` adds a couple activation an deacivation [lifecycle hooks](http://angular.github.io/router/lifecycle). Whenever a component is loaded a new child router is created which can be injected into the component's controller to add new routing configuration. This way it is also possible to create nested views. Using `ng-link` it is possible to generate hrefs to components, possibly including route parameters. These parameters can be accessed using the `$routeParams` service. Jurgen Van de Moere has written a very nice [blog post](http://www.jvandemo.com/a-10-minute-primer-to-the-new-angular-router/#child-routers) explaining the new router and how to set it up.
 
-# [$location.html5Mode](https://docs.angularjs.org/guide/#hashbang-and-html5-modes)
+## [$location.html5Mode](https://docs.angularjs.org/guide/#hashbang-and-html5-modes)
 It is possible to [get rid of the hashtag](https://scotch.io/quick-tips/pretty-urls-in-angularjs-removing-the-hashtag) in Angular's URLs by enabling `html5Mode`. In browsers which support the [HTML5 history API](https://html.spec.whatwg.org/multipage/browsers.html#the-history-interface), URLs without hashtags will be used. In other browser Angular will fall back on the hashbang strategy. Besides nicer URLs Angular will also rewrite the URLs instead of reloading the page to keep a nicer history. All relative links in your application can now be written without the hashtag. You can enable this by configuring the `$locationProvider` and by setting the base path the `<head>` of your main html.
 
 ``` js
@@ -100,6 +100,22 @@ AngularJS creates some debug data by default in the `html` files, e.g. css class
 ``` js
 app.config($compileProvider => $compileProvider.debugInfoEnabled(false));
 ```
+
+## [ngCloak](https://docs.angularjs.org/api/ng/directive/ngCloak)
+When an Angular application is loading the HTML template can sometimes be seen in its uncompiled form for a short while. It will quickly disappear causing a short flicker effect. To avoid this the `ngCloak` directive can be used. It can be applied on any HTML element and it will hide this entire element until it is compiled. When the compiler is processing an element and it notices the `ngCloak` attribute it will remove `ngCloak` when the template is compiled. This way the HTML template will only be visible in its compiled form. Hiding the element is done with the following CSS which is embedded in the Angular JavaScript code.
+
+``` css
+[ng\:cloak], 
+[ng-cloak], 
+[data-ng-cloak], 
+[x-ng-cloak], 
+.ng-cloak, 
+.x-ng-cloak {
+  display: none !important;
+}
+```
+
+Normally Angular is only loaded at the end of the `<body>` element to avoid delaying the rendering of the DOM. But when Angular is loaded this late the CSS rule will also be loaded too late to avoid the flickering. To solve this the Angular code has to be loaded in the `<head>` or the CSS code has to be added to the application CSS file and loaded in `<head>`.
 
 ## [ngCsp](https://docs.angularjs.org/api/ng/directive/ngCsp)
 If you need to implement the [CSP rules](https://developer.mozilla.org/en-US/docs/Web/Security/CSP) make sure to add the `ng-csp` directive to your html's `body` tag. This will prevent Angular form using `eval` when parsing and will also stop injecting custom styles into the document. Make sure to manually add `angular-csp.css` to avoid stuff from breaking.
