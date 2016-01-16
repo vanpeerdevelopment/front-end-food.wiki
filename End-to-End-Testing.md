@@ -171,7 +171,7 @@ If `multiCapabilities` are being run the `onPrepare` will be executed for each c
 /* protractor.conf.js */
 
 exports.config = {
-		...
+	...
     onPrepare: function onPrepare() {
         require("dist/src/vendor/polyfill.min.js");
         require("dist/src/vendor/es6-module-loader.min.js");
@@ -189,7 +189,7 @@ Now that all protractor test code is transpiled and registered with SystemJS, th
 /* protractor.conf.js */
 
 exports.config = {
-		...
+	...
     specs: ["protractor.bootstrap.js"],
     ...
 };
@@ -255,6 +255,54 @@ let chaiAsPromised = require("chai-as-promised");
 
 chai.use(chaiAsPromised);
 export default chai.expect;
+```
+
+
+## [$timeout](http://www.protractortest.org/#/system-setup)
+When the tests start Protractor asks Angular to wait for the current page to be [synchronized](https://github.com/angular/protractor/blob/master/docs/timeouts.md). It will wait until all `$http` requests and `$timeout`s are completed. If the Angular application continuously polls using `$http` or `$timeout` the tests will timeout because the page never is synchronized. This problem for instance occurs when using [material Angular](https://material.angularjs.org).
+
+```
+Error: done() invoked with non-Error: Timed out waiting for Protractor to 
+synchronize with the page after 11 seconds. Please see 
+https://github.com/angular/protractor/blob/master/docs/faq.md. 
+The following tasks were pending: $timeout: function (){a=n,e.apply(d,c)}
+```
+
+This problem can be solved by [ignoring page synchronization](http://stackoverflow.com/questions/29966816/are-there-any-issues-using-angular-material-with-protractor-for-e2e-testing) by adding `browser.ignoreSynchronization = false` to the protractor configuration in the `onPrepare` block. It is possible actions will now be performed on pages while they're not yet completely loaded.
+
+``` js
+/* protractor.conf.js */
+
+exports.config = {
+	...
+    onPrepare: function onPrepare() {
+        ...
+        browser.ignoreSynchronization = true;
+    },
+    ...
+};
+```
+
+## Disable Animations
+To speed up the end-to-end tests [animations can be disabled](https://github.com/angular/angular.js/blob/master/protractor-shared-conf.js). This can be done by adding an [extra Angular module](http://angular.github.io/protractor/#/api?view=Protractor.prototype.addMockModule) which will disable animations in the protractor configuration.
+
+``` js
+/* protractor.conf.js */
+
+exports.config = {
+	...
+    onPrepare: function onPrepare() {
+        ...
+     	let disableNgAnimate = () =>
+      		angular
+      			.module('disableNgAnimate', [])
+      			.run(['$animate', function($animate) {
+        			$animate.enabled(false);
+      			}]);
+    	browser.addMockModule('disableNgAnimate', disableNgAnimate);
+    },
+    ...
+};
 ```
 
 
