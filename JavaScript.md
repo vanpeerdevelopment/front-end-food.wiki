@@ -1,5 +1,3 @@
-On this page I'll collect all interesting information concerning [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
-
 ## ECMAScript 5
 ECMAScript 5 is the version of JavaScript that is currently supported in all 'modern' browsers.
 
