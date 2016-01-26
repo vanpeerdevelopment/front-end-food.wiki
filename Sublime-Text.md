@@ -78,7 +78,7 @@ To preview the current markdown search `Markdown Preview` in the command palette
     { 
         "keys": ["alt+m"],
         "command": "markdown_preview", 
-        "args": {"target": browser", "parser": "github"} 
+        "args": {"target": "browser", "parser": "github"} 
     }
 
 To configure the package to parse your files as GitHub Flavored Markdown using the GitHub API add the following settings to your Markdown Preview user settings. It is necessary to add a GitHub token linked to your account if you want to use the GitHub API more than sixty times per day. You can create a token that just has public access to your account.
