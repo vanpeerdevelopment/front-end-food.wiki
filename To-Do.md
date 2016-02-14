@@ -1,7 +1,10 @@
 ## Tasks
+* Add Sublime [ES6](https://packagecontrol.io/packages/JavaScriptNext%20-%20ES6%20Syntax) syntax
+* Add sublimerge
 * Front-end Project Directory (post)
 * angulerNewRouter setup (post)
 * Code coverage for ES2015 (setup + post)
+* Replace f.lux with redshift
 
 ## CSS
 * [Less](http://lesscss.org/)
@@ -13,4 +16,5 @@
 * [React](https://facebook.github.io/react/)
 * [Redux](http://redux.js.org/)
 * [Ionic](http://ionicframework.com/)
+* [Angular 2](https://angular.io/)
 * Use npm: no bower, no gulp

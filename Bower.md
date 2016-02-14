@@ -13,6 +13,12 @@ A projects dependencies can be saved in a `bower.json` file. An initial `bower.j
 ### [resolutions](https://github.com/bower/spec/blob/master/json.md#resolutions)
 Dependency versions to automatically resolve with in case of conflicts
 
+``` json
+"resolutions": {
+	"angular": "1.5.0"
+}
+```
+
 ### [overrides](https://roots.io/using-bootstrap-with-bower-how-to-override-bower-packages/)
 When a package you install has no or an incorrect `main` configuration it is possible other tools depending on `bower-files` fail because they can't find the main entry point. It is possible to override the `main` of a package using `overrides` in your `bower.json`. 
 
@@ -60,3 +66,5 @@ List local packages and possible updates
 Search a package by name
 * `bower update <name>`  
 Update package to newest version according to `bower.json`
+* `bower install --config.interactive=false`  
+Install all bower dependencies in [non-interactive mode](http://bower.io/docs/api/#non-interactive-mode). Running in non-interactive mode will disable commands such as init, register, login. It will also cause the install command to fail in case of resolution conflicts. This command will also be executed when the `CI` environment variable is set.
