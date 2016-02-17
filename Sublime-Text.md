@@ -145,6 +145,25 @@ Make sure `eslint` is installed globally or locally using npm. If linting does n
 }
 ```
 
+## [Sublimerge](https://packagecontrol.io/packages/Sublimerge%20Pro)
+http://www.sublimerge.com/docs
+http://www.sublimerge.com
+add following to `~/.gitconfig` to use sublimerge as diff and merge tool
+``` bash
+[merge]
+	tool = sublimerge
+
+[mergetool "sublimerge"]
+	cmd = subl -n --wait \"$REMOTE\" \"$BASE\" \"$LOCAL\" \"$MERGED\" --command \"sublimerge_diff_views\"
+	trustExitCode = false
+
+[diff]
+	tool = sublimerge
+
+[difftool "sublimerge"]
+	cmd = subl -n --wait \"$REMOTE\" \"$LOCAL\" --command \"sublimerge_diff_views {\\\"left_read_only\\\": true, \\\"right_read_only\\\": true}\"
+```
+
 ## Tips
 ### Multiple Folder Project
 Sometimes you project exists of multiple folders which you want to see as root folder in your Sublime Text project window. To achieve this go to `Project -> Add Folder To Project ...` and add all necessary folders to your project.

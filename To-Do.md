@@ -1,6 +1,10 @@
 ## Tasks
 * Add Sublime [ES6](https://packagecontrol.io/packages/JavaScriptNext%20-%20ES6%20Syntax) syntax
 * Add sublimerge
+* ESLint 2
+	- new, deprecated rules
+	- parserOptions
+	- babel-eslint not needed
 * Front-end Project Directory (post)
 * angulerNewRouter setup (post)
 * Code coverage for ES2015 (setup + post)
